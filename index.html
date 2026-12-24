@@ -1595,6 +1595,179 @@
     .sol-table thead th { background: #EEE !important; color: #111 !important; }
   }
 
+  /* =====================================================================
+     [v9] 실제 이용자 후기 — 먹색·금색(#D4AF37) 명리학 톤 (Worker + KV 실데이터)
+     ===================================================================== */
+  .hero-rating {
+    display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+    margin-top: 14px; padding: 9px 18px; border-radius: 999px;
+    background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.4);
+    color: #F3DC96; font-family: var(--font-sans); font-size: 12.8px; font-weight: 600;
+    cursor: pointer; transition: background .2s, border-color .2s, transform .2s;
+  }
+  .hero-rating:hover { background: rgba(212, 175, 55, 0.16); border-color: #D4AF37; transform: translateY(-1px); }
+  .hero-rating-stars { color: #D4AF37; letter-spacing: 0.12em; font-size: 13.5px; }
+  .hero-rating.is-empty .hero-rating-stars { color: rgba(212, 175, 55, 0.45); }
+  .hero-rating-arrow { color: #D4AF37; font-size: 15px; line-height: 1; }
+
+  .ur-section { max-width: 920px; margin: 8px auto 64px; }
+  .ur-summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    padding: 24px 26px; border-radius: 20px;
+    background: radial-gradient(ellipse 70% 90% at 0% 0%, rgba(212,175,55,0.16), transparent 60%), linear-gradient(160deg, #1E1814 0%, #120E0C 100%);
+    border: 1px solid rgba(212, 175, 55, 0.48);
+    box-shadow: inset 0 0 0 4px #15110E, inset 0 0 0 5px rgba(212, 175, 55, 0.18), 0 16px 36px rgba(22, 18, 16, 0.16);
+    color: #F3ECE1;
+  }
+  .ur-summary-score { display: flex; align-items: center; gap: 16px; }
+  .ur-score {
+    font-family: var(--font-serif); font-size: 46px; font-weight: 900; line-height: 1;
+    color: #E8C55C; letter-spacing: -0.02em; min-width: 92px; text-align: center;
+  }
+  .ur-stars { color: #D4AF37; font-size: 20px; letter-spacing: 0.08em; line-height: 1.2; }
+  .ur-stars.is-empty { color: rgba(212, 175, 55, 0.38); }
+  .ur-count { margin-top: 5px; font-size: 12.8px; color: #D4C8B6; }
+  .ur-count strong { color: #F3DC96; }
+  .ur-write-toggle {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 13px 22px; border-radius: 999px; border: 1px solid rgba(245, 223, 152, 0.55);
+    background: linear-gradient(135deg, #D4AF37 0%, #B8892B 100%); color: #1A130C;
+    font-family: var(--font-sans); font-size: 14px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35); transition: transform .2s, box-shadow .2s;
+  }
+  .ur-write-toggle:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,0.45); }
+  .ur-form-wrap {
+    margin-top: 16px; padding: 24px 22px; border-radius: 18px; background: #FFFFFF;
+    border: 1.5px solid rgba(158, 120, 40, 0.42); box-shadow: 0 12px 30px rgba(45, 34, 18, 0.1);
+  }
+  .ur-form-wrap[hidden] { display: none; }
+  .ur-form-title { font-family: var(--font-serif); font-size: 19px; font-weight: 800; color: #161210; margin-bottom: 4px; }
+  .ur-form-sub { font-size: 12.8px; color: #6B5E50; margin-bottom: 18px; }
+  .ur-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .ur-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .ur-form-row .ur-field { margin-bottom: 0; }
+  .ur-field label { font-size: 12.8px; font-weight: 700; color: #3D352E; }
+  .ur-field label .ur-req { color: #9E1E1E; margin-left: 2px; }
+  .ur-field input[type="text"], .ur-field select, .ur-field textarea {
+    width: 100%; border: 1.5px solid rgba(158, 120, 40, 0.32); border-radius: 10px;
+    background: #FFFDF8; color: #161210; font-family: var(--font-sans); font-size: 14px;
+    padding: 12px 13px; outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .ur-field textarea { min-height: 118px; resize: vertical; line-height: 1.7; }
+  .ur-field input[type="text"]:focus, .ur-field select:focus, .ur-field textarea:focus {
+    border-color: #9E7828; box-shadow: 0 0 0 3px rgba(158, 120, 40, 0.14);
+  }
+  .ur-rating-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .ur-star-picker { display: inline-flex; gap: 2px; }
+  .ur-star-btn {
+    background: transparent; border: none; cursor: pointer; padding: 2px 3px;
+    font-size: 32px; line-height: 1; color: #D8CBB2; transition: transform .15s, color .15s;
+  }
+  .ur-star-btn:hover { transform: scale(1.12); }
+  .ur-star-btn.on { color: #D4AF37; text-shadow: 0 2px 8px rgba(212, 175, 55, 0.35); }
+  .ur-rating-label { font-size: 13px; font-weight: 700; color: #7D5B14; min-width: 110px; }
+  .ur-char-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #6B5E50; }
+  .ur-char-row .over { color: #9E1E1E; font-weight: 700; }
+  .ur-form-error {
+    display: none; margin: 2px 0 12px; padding: 10px 13px; border-radius: 10px;
+    background: #FDECEB; border: 1px solid #EFA7A2; color: #8C1A1A; font-size: 13px; font-weight: 600;
+  }
+  .ur-form-error.show { display: block; }
+  .ur-form-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .ur-submit-btn {
+    background: linear-gradient(135deg, #B52626 0%, #8A1919 100%); color: #FFFDF8;
+    border: 1px solid rgba(245, 223, 152, 0.35); border-radius: 10px;
+    padding: 13px 26px; font-family: var(--font-serif); font-size: 15px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(158, 30, 30, 0.28);
+  }
+  .ur-submit-btn:disabled { opacity: 0.6; cursor: wait; }
+  .ur-cancel-btn {
+    background: transparent; border: 1px solid rgba(158, 120, 40, 0.35); color: #5B4C3A;
+    border-radius: 10px; padding: 12px 18px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  }
+  .ur-form-note { margin-top: 10px; font-size: 11.8px; color: #7A6C5C; line-height: 1.6; }
+
+  .ur-filters { display: flex; flex-wrap: wrap; gap: 7px; margin: 22px 0 14px; }
+  .ur-filters[hidden] { display: none; }
+  .ur-filter-btn {
+    background: #FFFFFF; border: 1px solid rgba(158, 120, 40, 0.30); color: #5B4C3A;
+    border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    transition: all .15s;
+  }
+  .ur-filter-btn.active { background: #1E1814; color: #F3DC96; border-color: #1E1814; }
+  .ur-filter-btn span { opacity: 0.72; margin-left: 3px; font-weight: 600; }
+
+  .ur-list { display: flex; flex-direction: column; gap: 12px; }
+  .ur-card {
+    position: relative; background: #FFFFFF; border: 1px solid rgba(158, 120, 40, 0.24);
+    border-radius: 16px; padding: 20px 22px 18px; box-shadow: 0 6px 18px rgba(22, 18, 16, 0.045);
+  }
+  .ur-card::before {
+    content: "\201C"; position: absolute; top: 6px; right: 18px;
+    font-family: Georgia, serif; font-size: 54px; line-height: 1; color: rgba(212, 175, 55, 0.28); pointer-events: none;
+  }
+  .ur-card-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; padding-right: 34px; }
+  .ur-card-nick { font-family: var(--font-serif); font-size: 15px; font-weight: 800; color: #161210; }
+  .ur-card-badge {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: #F7EBCB; color: #7D5B14; border: 1px solid rgba(158, 120, 40, 0.32);
+  }
+  .ur-card-date { margin-left: auto; font-size: 11.5px; color: #8A7A65; }
+  .ur-card-stars { color: #D4AF37; font-size: 15px; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .ur-card-text { font-size: 14.2px; color: #2F2822; line-height: 1.78; white-space: pre-wrap; word-break: break-word; }
+  .ur-empty {
+    text-align: center; padding: 44px 20px; border-radius: 18px;
+    border: 1.5px dashed rgba(158, 120, 40, 0.42); background: #FFFDF8;
+  }
+  .ur-empty-mark {
+    width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(145deg, #A82020, #7F1515); color: #F5DF98;
+    font-family: var(--font-serif); font-size: 22px; font-weight: 900;
+    border: 1.5px solid #6E1111; box-shadow: inset 0 0 0 2px rgba(255,244,214,0.22);
+  }
+  .ur-empty p { font-family: var(--font-serif); font-size: 16px; font-weight: 700; color: #3D352E; line-height: 1.7; }
+  .ur-empty .ur-empty-sub { font-family: var(--font-sans); font-size: 12.8px; font-weight: 400; color: #7A6C5C; margin-top: 4px; }
+  .ur-empty-btn {
+    margin-top: 16px; padding: 11px 22px; border-radius: 999px; border: none; cursor: pointer;
+    background: #1E1814; color: #F3DC96; font-size: 13.5px; font-weight: 700;
+  }
+  .ur-loading, .ur-error { text-align: center; padding: 30px 16px; color: #6B5E50; font-size: 13.5px; }
+  .ur-retry-btn { margin-top: 10px; padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(158,120,40,0.4); background: #fff; cursor: pointer; font-weight: 700; color: #7D5B14; }
+  .ur-more-wrap { text-align: center; margin-top: 16px; }
+  .ur-more-btn {
+    padding: 11px 24px; border-radius: 999px; border: 1px solid rgba(158, 120, 40, 0.4);
+    background: #FFFFFF; color: #5B4C3A; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .ur-more-btn[hidden] { display: none; }
+  .ur-note { margin-top: 18px; text-align: center; font-size: 11.8px; color: #8A7A65; line-height: 1.65; }
+
+  .ur-result-prompt {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    margin: 18px 0 6px; padding: 18px 20px; border-radius: 16px;
+    background: linear-gradient(160deg, #1E1814 0%, #120E0C 100%);
+    border: 1px solid rgba(212, 175, 55, 0.45); color: #F3ECE1;
+  }
+  .ur-result-prompt strong { display: block; font-family: var(--font-serif); font-size: 16px; color: #F3DC96; margin-bottom: 3px; }
+  .ur-result-prompt span { font-size: 12.5px; color: #D4C8B6; }
+  .ur-result-prompt button {
+    padding: 11px 20px; border-radius: 999px; border: 1px solid rgba(245, 223, 152, 0.5);
+    background: linear-gradient(135deg, #D4AF37 0%, #B8892B 100%); color: #1A130C;
+    font-size: 13.5px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+  }
+  @media (max-width: 680px) {
+    .ur-summary { padding: 20px 18px; }
+    .ur-summary-score { gap: 12px; }
+    .ur-score { font-size: 38px; min-width: 74px; }
+    .ur-write-toggle { width: 100%; justify-content: center; }
+    .ur-form-row { grid-template-columns: 1fr; }
+    .ur-form-wrap { padding: 20px 16px; }
+    .ur-card { padding: 18px 16px 16px; }
+  }
+  @media print {
+    .ur-section, .ur-result-prompt, .hero-rating { display: none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -1642,6 +1815,11 @@
       <span>고급 명리 <strong>지장간 통근 · 조후용신 · 원국합충</strong></span>
       <span>선공개 <strong>제1장 무료 열람</strong></span>
     </div>
+    <button type="button" class="hero-rating is-empty" id="heroRating" onclick="scrollToEl('reviewsSection')" aria-label="실제 이용자 후기 보기">
+      <span class="hero-rating-stars" id="heroRatingStars" aria-hidden="true">☆☆☆☆☆</span>
+      <span id="heroRatingText">아직 등록된 후기가 없습니다 · 첫 번째 감명 후기를 남겨 주세요</span>
+      <span class="hero-rating-arrow" aria-hidden="true">›</span>
+    </button>
   </section>
 
   <!-- 3대 대표 상품 -->
@@ -2018,6 +2196,15 @@
 
     <!-- [v7] 열람 완료 후 다른 풀이 이어보기 업셀 배너 (renderResult에서 동적 렌더링) -->
     <div id="upsellContainer"></div>
+
+    <!-- [v9] 결과 화면 후기 작성 유도 -->
+    <div class="ur-result-prompt" id="urResultPrompt">
+      <div>
+        <strong>이 감명서는 어떠셨나요?</strong>
+        <span id="urResultPromptMeta">아직 등록된 후기가 없습니다 · 첫 번째 후기를 남겨 주세요</span>
+      </div>
+      <button type="button" onclick="openReviewFormFromResult()">✍ 후기 남기기</button>
+    </div>
   </section>
 
   <!-- 천명당이 다른 이유 3가지 (진정성 기반 안내) -->
@@ -2044,6 +2231,81 @@
         <p>유료 감명 생성 중 서버 지연이 발생하면 열람 코드는 절대 차감되지 않습니다. 열람을 마친 감명서는 PDF 파일로 기기에 평생 소장하고, 동일 사주는 언제든 재열람할 수 있습니다.</p>
       </div>
     </div>
+  </section>
+
+  <!-- 실제 이용자 후기 (하드코딩·더미 없음, Cloudflare Worker + KV 실데이터) -->
+  <section class="ur-section" id="reviewsSection" aria-labelledby="urTitle">
+    <div class="section-head">
+      <span class="section-kicker">REAL READER REVIEWS</span>
+      <h3 id="urTitle">실제 이용자 후기</h3>
+      <p>천명당 감명서를 직접 받아 본 분들이 남긴 솔직한 후기입니다. 지어낸 후기나 대필 후기는 올리지 않습니다.</p>
+    </div>
+
+    <div class="ur-summary">
+      <div class="ur-summary-score">
+        <div class="ur-score" id="urAvgScore">0.0</div>
+        <div>
+          <div class="ur-stars is-empty" id="urAvgStars" aria-hidden="true">☆☆☆☆☆</div>
+          <div class="ur-count" id="urSummaryCount">아직 등록된 후기가 없습니다</div>
+        </div>
+      </div>
+      <button type="button" class="ur-write-toggle" id="urWriteToggle" onclick="toggleReviewForm()">✍ 후기 작성하기</button>
+    </div>
+
+    <!-- 접이식 후기 작성 폼 -->
+    <div class="ur-form-wrap" id="urFormWrap" hidden>
+      <div class="ur-form-title">✍ 실제 이용 후기 남기기</div>
+      <div class="ur-form-sub">직접 경험하신 내용만 솔직하게 남겨 주세요. 등록된 후기는 바로 공개됩니다.</div>
+      <form id="urForm" novalidate onsubmit="submitReview(event)">
+        <div class="ur-form-row">
+          <div class="ur-field">
+            <label for="urNickname">닉네임 <span class="ur-req">*</span></label>
+            <input type="text" id="urNickname" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 부산에서 사주 본 직장인" />
+          </div>
+          <div class="ur-field">
+            <label for="urProduct">이용한 상품 <span class="ur-req">*</span></label>
+            <select id="urProduct" name="product">
+              <option value="free">무료 감명</option>
+              <option value="newyear">2027 신년운세</option>
+              <option value="love">속마음·연애 궁합</option>
+              <option value="lifetime">평생 사주 총운</option>
+            </select>
+          </div>
+        </div>
+        <div class="ur-field">
+          <label id="urRatingFieldLabel">별점 <span class="ur-req">*</span></label>
+          <div class="ur-rating-row" role="radiogroup" aria-labelledby="urRatingFieldLabel">
+            <div class="ur-star-picker" id="urStarPicker">
+              <button type="button" class="ur-star-btn" data-score="1" role="radio" aria-checked="false" aria-label="1점">★</button>
+              <button type="button" class="ur-star-btn" data-score="2" role="radio" aria-checked="false" aria-label="2점">★</button>
+              <button type="button" class="ur-star-btn" data-score="3" role="radio" aria-checked="false" aria-label="3점">★</button>
+              <button type="button" class="ur-star-btn" data-score="4" role="radio" aria-checked="false" aria-label="4점">★</button>
+              <button type="button" class="ur-star-btn" data-score="5" role="radio" aria-checked="false" aria-label="5점">★</button>
+            </div>
+            <span class="ur-rating-label" id="urRatingLabel">5점 · 정말 도움이 됐어요</span>
+          </div>
+        </div>
+        <div class="ur-field">
+          <label for="urContent">후기 내용 <span class="ur-req">*</span></label>
+          <textarea id="urContent" name="content" maxlength="300" placeholder="어떤 점이 좋았는지, 실제로 도움이 된 내용을 5자 이상 적어 주세요. (최대 300자)"></textarea>
+          <div class="ur-char-row"><span>솔직한 후기는 다른 분들에게 큰 도움이 됩니다.</span><span id="urCharCount">0 / 300</span></div>
+        </div>
+        <div class="ur-form-error" id="urFormError" role="alert"></div>
+        <div class="ur-form-actions">
+          <button type="submit" class="ur-submit-btn" id="urSubmitBtn">후기 등록하기</button>
+          <button type="button" class="ur-cancel-btn" onclick="closeReviewForm()">닫기</button>
+        </div>
+        <p class="ur-form-note">※ 광고·비방·개인정보가 담긴 글은 운영자가 확인 후 숨김 처리할 수 있습니다. 작성한 후기는 닉네임·상품·별점·내용·날짜만 공개됩니다.</p>
+      </form>
+    </div>
+
+    <div class="ur-filters" id="urFilters" role="tablist" aria-label="상품별 후기 필터" hidden></div>
+
+    <div class="ur-list" id="urList" aria-live="polite">
+      <div class="ur-loading" id="urLoading">후기를 불러오는 중…</div>
+    </div>
+    <div class="ur-more-wrap"><button type="button" class="ur-more-btn" id="urMoreBtn" onclick="showMoreReviews()" hidden></button></div>
+    <p class="ur-note">* 실제로 풀이를 받아 보신 분들이 직접 작성한 후기를 그대로 게시합니다.<br>운영자는 후기 내용을 임의로 조작하거나 삭제하지 않으며, 실제 후기가 없을 때는 빈 상태로 표시됩니다.</p>
   </section>
 
   <!-- 자주 묻는 질문 (FAQ) -->
@@ -2156,6 +2418,9 @@
 const CONFIG = {
   // ① Cloudflare Worker URL — 입력하면 AI 실시간 감명과 유료 열람이 바로 동작합니다.
   API_ENDPOINT: "https://statlab-saju-worker.aom100.workers.dev",
+
+  // ①-2 실제 이용자 후기 Worker (Cloudflare KV 저장·조회, 하드코딩 후기 없음)
+  REVIEWS_ENDPOINT: "https://cheonmyeong-reviews.aom100.workers.dev/reviews",
 
   // 결제 방식: "code" (스마트스토어 열람코드) | "toss" (토스페이먼츠) | "portone" (포트원 V2)
   PAYMENT_MODE: "code",
@@ -2871,6 +3136,7 @@ function initApp() {
   selectProduct("newyear", false);
   refreshVaultCount();
   setupFloatingObservers();
+  initReviews();
   restorePendingSessionIfAny();
 }
 
@@ -2989,6 +3255,8 @@ function selectProduct(prodId, shouldScroll) {
 
   document.getElementById("stickyTitle").textContent = p.name;
   document.querySelector("#mobileSticky .info span").textContent = `제1장 무료 선공개 · ${p.price}`;
+  const urProdSel = document.getElementById("urProduct");
+  if (urProdSel && typeof UR_PRODUCT_LABEL !== "undefined" && UR_PRODUCT_LABEL[prodId]) urProdSel.value = prodId;
   if (shouldScroll) scrollToEl("formSection");
 }
 
@@ -5487,7 +5755,7 @@ function getCopyableReportText() {
   if (!sec) return "";
   // 원본 DOM을 건드리지 않고 복제본에서 제외 대상을 지운 뒤 텍스트를 뽑는다.
   const clone = sec.cloneNode(true);
-  const dropSelectors = ["#upsellBanner"];
+  const dropSelectors = ["#upsellBanner", "#urResultPrompt"];
   // 미결제 상태에서는 유료 제2~6장 본문(과 페이월 안내)을 절대 복사 텍스트에 넣지 않는다(무료 제1장까지만 복사).
   if (!state.unlocked) dropSelectors.push("#paidChaptersContainer", "#paywallGate");
   dropSelectors.forEach(sel => { const el = clone.querySelector(sel); if (el) el.remove(); });
@@ -5525,6 +5793,434 @@ function printReport() {
   } catch (e) {
     showFeedback("미리보기 앱에서는 인쇄가 제한됩니다. Safari에서 열어주세요.");
   }
+}
+
+/* =========================================================================
+   9. 실제 이용자 후기 — Cloudflare Worker + KV (하드코딩·더미 후기 없음)
+   ========================================================================= */
+const UR_PRODUCTS = [
+  { key: "free", label: "무료 감명" },
+  { key: "newyear", label: "2027 신년운세" },
+  { key: "love", label: "속마음·연애 궁합" },
+  { key: "lifetime", label: "평생 사주 총운" }
+];
+const UR_PRODUCT_LABEL = { free: "무료 감명", newyear: "2027 신년운세", love: "속마음·연애 궁합", lifetime: "평생 사주 총운" };
+const UR_RATING_TEXT = { 1: "1점 · 별로였어요", 2: "2점 · 아쉬움이 컸어요", 3: "3점 · 보통이었어요", 4: "4점 · 도움이 됐어요", 5: "5점 · 정말 도움이 됐어요" };
+const UR_COOLDOWN_KEY = "CMD_REVIEW_COOLDOWN_UNTIL";
+const UR_COOLDOWN_MS = 30 * 1000;
+const UR_PAGE_SIZE = 5;
+
+const reviewState = {
+  loaded: false,
+  loading: false,
+  error: false,
+  reviews: [],
+  filter: "all",
+  visible: UR_PAGE_SIZE,
+  rating: 5,
+  submitting: false
+};
+
+function urEndpoint() {
+  return String(CONFIG.REVIEWS_ENDPOINT || "").trim();
+}
+
+function urStarsText(value) {
+  const full = Math.max(0, Math.min(5, Math.round(Number(value) || 0)));
+  return "★".repeat(full) + "☆".repeat(5 - full);
+}
+
+function urFormatDate(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}.${m}.${day}`;
+}
+
+// 서버가 HTML 엔티티로 이스케이프해 저장한 텍스트를 화면용 원문으로 되돌린 뒤
+// 항상 textContent로만 출력한다(XSS 이중 차단).
+function urUnescape(s) {
+  return String(s || "")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+}
+
+function urSummarize(list) {
+  let sum = 0;
+  const dist = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+  list.forEach(r => {
+    const v = Number(r.rating);
+    if (v >= 1 && v <= 5) { sum += v; dist[v] += 1; }
+  });
+  const count = list.length;
+  return { count, average: count ? Math.round((sum / count) * 10) / 10 : 0, distribution: dist };
+}
+
+function urEl(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function renderReviewSummary() {
+  const s = urSummarize(reviewState.reviews);
+  const avgEl = document.getElementById("urAvgScore");
+  const starsEl = document.getElementById("urAvgStars");
+  const countEl = document.getElementById("urSummaryCount");
+  const heroBtn = document.getElementById("heroRating");
+  const heroStars = document.getElementById("heroRatingStars");
+  const heroText = document.getElementById("heroRatingText");
+  const promptMeta = document.getElementById("urResultPromptMeta");
+  if (!avgEl || !starsEl || !countEl) return;
+
+  if (s.count > 0) {
+    const avgStr = s.average.toFixed(1);
+    avgEl.textContent = avgStr;
+    starsEl.textContent = urStarsText(s.average);
+    starsEl.classList.remove("is-empty");
+    countEl.textContent = "";
+    countEl.append("실제 이용자 후기 ", urEl("strong", "", `${s.count}건`), ` · 평균 ${avgStr}점 / 5`);
+    if (heroBtn) {
+      heroBtn.classList.remove("is-empty");
+      if (heroStars) heroStars.textContent = urStarsText(s.average);
+      if (heroText) heroText.textContent = `실제 이용자 후기 ${s.count}건 · 평균 ${avgStr}점`;
+    }
+    if (promptMeta) promptMeta.textContent = `실제 이용자 후기 ${s.count}건 · 평균 ${avgStr}점`;
+  } else {
+    avgEl.textContent = "0.0";
+    starsEl.textContent = "☆☆☆☆☆";
+    starsEl.classList.add("is-empty");
+    countEl.textContent = "아직 등록된 후기가 없습니다";
+    if (heroBtn) {
+      heroBtn.classList.add("is-empty");
+      if (heroStars) heroStars.textContent = "☆☆☆☆☆";
+      if (heroText) heroText.textContent = "아직 등록된 후기가 없습니다 · 첫 번째 감명 후기를 남겨 주세요";
+    }
+    if (promptMeta) promptMeta.textContent = "아직 등록된 후기가 없습니다 · 첫 번째 후기를 남겨 주세요";
+  }
+}
+
+function renderReviewFilters() {
+  const wrap = document.getElementById("urFilters");
+  if (!wrap) return;
+  wrap.textContent = "";
+  const all = reviewState.reviews;
+  if (all.length === 0) { wrap.hidden = true; return; }
+  wrap.hidden = false;
+  const items = [{ key: "all", label: "전체", count: all.length }].concat(
+    UR_PRODUCTS.map(p => ({ key: p.key, label: p.label, count: all.filter(r => r.product === p.key).length }))
+      .filter(p => p.count > 0)
+  );
+  if (reviewState.filter !== "all" && !items.some(it => it.key === reviewState.filter)) {
+    reviewState.filter = "all";
+  }
+  items.forEach(it => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ur-filter-btn" + (reviewState.filter === it.key ? " active" : "");
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", reviewState.filter === it.key ? "true" : "false");
+    b.append(document.createTextNode(it.label));
+    const sp = document.createElement("span");
+    sp.textContent = String(it.count);
+    b.append(sp);
+    b.addEventListener("click", () => {
+      reviewState.filter = it.key;
+      reviewState.visible = UR_PAGE_SIZE;
+      renderReviewFilters();
+      renderReviewList();
+    });
+    wrap.append(b);
+  });
+}
+
+function renderReviewList() {
+  const listEl = document.getElementById("urList");
+  const moreBtn = document.getElementById("urMoreBtn");
+  if (!listEl) return;
+  listEl.textContent = "";
+  if (moreBtn) moreBtn.hidden = true;
+
+  if (reviewState.loading && !reviewState.loaded) {
+    listEl.append(urEl("div", "ur-loading", "후기를 불러오는 중…"));
+    return;
+  }
+  if (reviewState.error) {
+    const box = urEl("div", "ur-error");
+    box.append(urEl("div", "", "후기를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."));
+    const btn = urEl("button", "ur-retry-btn", "다시 불러오기");
+    btn.type = "button";
+    btn.addEventListener("click", () => loadReviews(true));
+    box.append(btn);
+    listEl.append(box);
+    return;
+  }
+
+  const emptyState = () => {
+    const empty = urEl("div", "ur-empty");
+    empty.append(urEl("div", "ur-empty-mark", "命"));
+    const p = urEl("p", "");
+    p.append("아직 등록된 후기가 없습니다.", document.createElement("br"), "첫 번째 감명 후기를 남겨 주세요.");
+    empty.append(p);
+    empty.append(urEl("div", "ur-empty-sub", "실제 풀이를 받아 보신 분의 첫 후기를 기다리고 있습니다."));
+    const btn = urEl("button", "ur-empty-btn", "✍ 첫 번째 후기 작성하기");
+    btn.type = "button";
+    btn.addEventListener("click", () => toggleReviewForm(true));
+    empty.append(btn);
+    return empty;
+  };
+
+  if (reviewState.reviews.length === 0) {
+    listEl.append(emptyState());
+    return;
+  }
+
+  const filtered = reviewState.filter === "all"
+    ? reviewState.reviews
+    : reviewState.reviews.filter(r => r.product === reviewState.filter);
+
+  if (filtered.length === 0) {
+    const box = urEl("div", "ur-empty");
+    box.append(urEl("p", "", "이 상품에는 아직 등록된 후기가 없습니다."));
+    const btn = urEl("button", "ur-empty-btn", "✍ 이 상품 후기 작성하기");
+    btn.type = "button";
+    btn.addEventListener("click", () => toggleReviewForm(true));
+    box.append(btn);
+    listEl.append(box);
+    return;
+  }
+
+  const shown = filtered.slice(0, reviewState.visible);
+  shown.forEach(r => {
+    const card = urEl("article", "ur-card");
+    const head = urEl("div", "ur-card-head");
+    head.append(urEl("span", "ur-card-nick", urUnescape(r.nickname)));
+    head.append(urEl("span", "ur-card-badge", UR_PRODUCT_LABEL[r.product] || r.productLabel || ""));
+    head.append(urEl("span", "ur-card-date", urFormatDate(r.createdAt)));
+    card.append(head);
+    card.append(urEl("div", "ur-card-stars", urStarsText(r.rating)));
+    card.append(urEl("p", "ur-card-text", urUnescape(r.content)));
+    listEl.append(card);
+  });
+
+  const remaining = filtered.length - shown.length;
+  if (moreBtn && remaining > 0) {
+    moreBtn.hidden = false;
+    moreBtn.textContent = `후기 더 보기 (${remaining}건)`;
+  }
+}
+
+async function loadReviews(force) {
+  if (reviewState.loading) return;
+  if (reviewState.loaded && !force) return;
+  const endpoint = urEndpoint();
+  if (!endpoint) {
+    reviewState.loaded = true;
+    reviewState.error = true;
+    renderReviewSummary();
+    renderReviewFilters();
+    renderReviewList();
+    return;
+  }
+  reviewState.loading = true;
+  reviewState.error = false;
+  renderReviewList();
+  try {
+    const res = await fetch(endpoint, { method: "GET", cache: "no-store" });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || !data.ok || !Array.isArray(data.reviews)) throw new Error("bad response");
+    reviewState.reviews = data.reviews;
+    reviewState.loaded = true;
+    reviewState.error = false;
+  } catch (err) {
+    reviewState.loaded = true;
+    reviewState.error = true;
+  } finally {
+    reviewState.loading = false;
+    renderReviewSummary();
+    renderReviewFilters();
+    renderReviewList();
+  }
+}
+
+function showMoreReviews() {
+  reviewState.visible += UR_PAGE_SIZE;
+  renderReviewList();
+}
+
+function setReviewRating(n) {
+  const v = Math.max(1, Math.min(5, parseInt(n, 10) || 5));
+  reviewState.rating = v;
+  document.querySelectorAll("#urStarPicker .ur-star-btn").forEach(b => {
+    const score = Number(b.dataset.score);
+    b.classList.toggle("on", score <= v);
+    b.setAttribute("aria-checked", score === v ? "true" : "false");
+  });
+  const lbl = document.getElementById("urRatingLabel");
+  if (lbl) lbl.textContent = UR_RATING_TEXT[v];
+}
+
+function urUpdateCharCount() {
+  const contentEl = document.getElementById("urContent");
+  const counter = document.getElementById("urCharCount");
+  if (!contentEl || !counter) return;
+  const len = Array.from(contentEl.value).length;
+  counter.textContent = `${len} / 300`;
+  counter.classList.toggle("over", len > 300);
+}
+
+function urSetFormError(msg) {
+  const errEl = document.getElementById("urFormError");
+  if (!errEl) return;
+  errEl.textContent = msg;
+  errEl.classList.add("show");
+  try { errEl.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+}
+
+function toggleReviewForm(forceOpen) {
+  const wrap = document.getElementById("urFormWrap");
+  if (!wrap) return;
+  const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : wrap.hidden;
+  wrap.hidden = !shouldOpen;
+  const toggle = document.getElementById("urWriteToggle");
+  if (toggle) toggle.textContent = shouldOpen ? "✕ 작성 폼 닫기" : "✍ 후기 작성하기";
+  const errEl = document.getElementById("urFormError");
+  if (errEl && shouldOpen) { errEl.classList.remove("show"); errEl.textContent = ""; }
+  if (shouldOpen) {
+    const sel = document.getElementById("urProduct");
+    if (sel && UR_PRODUCT_LABEL[state.product]) sel.value = state.product;
+    setReviewRating(reviewState.rating || 5);
+    urUpdateCharCount();
+    setTimeout(() => {
+      const n = document.getElementById("urNickname");
+      if (n) n.focus({ preventScroll: true });
+    }, 250);
+  }
+}
+
+function closeReviewForm() {
+  toggleReviewForm(false);
+}
+
+function openReviewFormFromResult() {
+  const sel = document.getElementById("urProduct");
+  if (sel && UR_PRODUCT_LABEL[state.product]) sel.value = state.product;
+  toggleReviewForm(true);
+  scrollToEl("reviewsSection");
+  setTimeout(() => {
+    const c = document.getElementById("urContent");
+    if (c) c.focus({ preventScroll: true });
+  }, 500);
+}
+
+async function submitReview(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  if (reviewState.submitting) return;
+  const errEl = document.getElementById("urFormError");
+  if (errEl) { errEl.classList.remove("show"); errEl.textContent = ""; }
+
+  const nickEl = document.getElementById("urNickname");
+  const prodEl = document.getElementById("urProduct");
+  const contentEl = document.getElementById("urContent");
+  if (!nickEl || !prodEl || !contentEl) return;
+
+  const nickname = nickEl.value.replace(/\s+/g, " ").trim();
+  const product = prodEl.value;
+  const content = contentEl.value.replace(/\r\n?/g, "\n").trim();
+  const rating = reviewState.rating;
+  const nickLen = Array.from(nickname).length;
+  const contentLen = Array.from(content).length;
+
+  if (nickLen < 1 || nickLen > 20) {
+    urSetFormError("닉네임은 1~20자로 입력해 주세요.");
+    nickEl.focus({ preventScroll: true });
+    return;
+  }
+  if (!UR_PRODUCT_LABEL[product]) {
+    urSetFormError("이용한 상품을 선택해 주세요.");
+    prodEl.focus({ preventScroll: true });
+    return;
+  }
+  if (!(Number.isInteger(rating) && rating >= 1 && rating <= 5)) {
+    urSetFormError("별점은 1~5점 사이에서 선택해 주세요.");
+    return;
+  }
+  if (contentLen < 5 || contentLen > 300) {
+    urSetFormError("후기 내용은 5~300자로 입력해 주세요.");
+    contentEl.focus({ preventScroll: true });
+    return;
+  }
+
+  // 클라이언트 쿨다운 (30초)
+  let until = 0;
+  try { until = Number(localStorage.getItem(UR_COOLDOWN_KEY) || "0"); } catch (err) {}
+  if (until > Date.now()) {
+    const sec = Math.ceil((until - Date.now()) / 1000);
+    urSetFormError(`방금 후기를 등록하셨습니다. ${sec}초 후에 다시 작성해 주세요.`);
+    return;
+  }
+
+  const endpoint = urEndpoint();
+  if (!endpoint) {
+    urSetFormError("후기 저장소가 설정되지 않아 지금은 등록할 수 없습니다. 잠시 후 다시 시도해 주세요.");
+    return;
+  }
+
+  reviewState.submitting = true;
+  const btn = document.getElementById("urSubmitBtn");
+  if (btn) { btn.disabled = true; btn.textContent = "등록 중…"; }
+
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nickname, product, rating, content })
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || !data.ok || !data.review) {
+      urSetFormError((data && data.error) || "후기 등록에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+      return;
+    }
+
+    const saved = data.review;
+    reviewState.reviews = [saved].concat(reviewState.reviews.filter(r => r.id !== saved.id));
+    reviewState.loaded = true;
+    reviewState.error = false;
+    reviewState.filter = "all";
+    reviewState.visible = UR_PAGE_SIZE;
+    try { localStorage.setItem(UR_COOLDOWN_KEY, String(Date.now() + UR_COOLDOWN_MS)); } catch (err) {}
+
+    contentEl.value = "";
+    urUpdateCharCount();
+    toggleReviewForm(false);
+    renderReviewSummary();
+    renderReviewFilters();
+    renderReviewList();
+    showFeedback("✦ 소중한 후기가 등록되었습니다. 감사합니다!");
+  } catch (err) {
+    urSetFormError("네트워크 문제로 후기를 등록하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.");
+  } finally {
+    reviewState.submitting = false;
+    if (btn) { btn.disabled = false; btn.textContent = "후기 등록하기"; }
+  }
+}
+
+function initReviews() {
+  const picker = document.getElementById("urStarPicker");
+  if (picker) {
+    picker.addEventListener("click", ev => {
+      const b = ev.target.closest(".ur-star-btn");
+      if (b) setReviewRating(b.dataset.score);
+    });
+  }
+  const contentEl = document.getElementById("urContent");
+  if (contentEl) contentEl.addEventListener("input", urUpdateCharCount);
+  setReviewRating(5);
+  urUpdateCharCount();
+  loadReviews();
 }
 
 if (document.readyState === "loading") {
