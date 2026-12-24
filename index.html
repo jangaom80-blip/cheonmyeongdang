@@ -31,6 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<!-- 토스페이먼츠 공식 결제창 SDK v2 (가맹점 심사 대비 테스트 결제창 연동) -->
+<script src="https://js.tosspayments.com/v2/standard" async data-toss-sdk="1"></script>
 <style>
   :root {
     --bg-void: #0B0908;
@@ -1770,6 +1772,303 @@
     .ur-section, .ur-result-prompt, .hero-rating { display: none !important; }
   }
 
+  /* =====================================================================
+     [v10] PC 데스크톱 통합 공식 사이트 · 토스페이먼츠 가맹점 심사 대비 (2026-12-24)
+     - 데스크톱(960px+): 1160px 와이드 컨테이너 · 2단 히어로 / 4대 상품 쇼케이스 / 2단 입력 폼
+     - 어르신·고령 이용자도 읽기 편한 본문 16.5px · 큰 버튼 · 높은 대비
+     ===================================================================== */
+
+  /* 상단 서비스 이동 스트립 (모바일·태블릿 전용, 960px 이상에서는 숨김) */
+  .mobile-nav-strip {
+    display: none;
+    gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    padding: 8px 14px 10px; border-top: 1px solid rgba(158, 120, 40, 0.16);
+    scrollbar-width: none;
+  }
+  .mobile-nav-strip::-webkit-scrollbar { display: none; }
+  .mnav-pill {
+    flex: 0 0 auto; white-space: nowrap;
+    border: 1px solid rgba(158, 120, 40, 0.32); background: #FFFDF7; color: #4D443B;
+    border-radius: 999px; padding: 8px 13px; font-size: 13px; font-weight: 700;
+    font-family: var(--font-sans); text-decoration: none; cursor: pointer; line-height: 1.3;
+  }
+  .mnav-pill.active { background: #231C17; border-color: #231C17; color: #F5DF98; }
+  .nav-pill.nav-link { text-decoration: none; display: inline-flex; align-items: center; }
+
+  /* 히어로 2단 쇼케이스 (데스크톱에서만 표시) */
+  .hero-showcase { display: none; }
+
+  /* 상품 카드 — 디지털 콘텐츠 전달 방식 안내 */
+  .card-delivery {
+    display: flex; align-items: flex-start; gap: 6px; margin: -2px 0 12px;
+    font-size: 12.3px; color: #5C5145; font-weight: 700; line-height: 1.5; word-break: keep-all;
+  }
+  .card-delivery .cd-dot { width: 7px; height: 7px; margin-top: 5px; border-radius: 50%; background: #0E9F4E; flex-shrink: 0; }
+  a.product-card { text-decoration: none; color: inherit; }
+
+  /* 입력 폼 좌측 사이드(모바일에서는 자연스럽게 위로 쌓임) */
+  .form-side { min-width: 0; }
+  .form-side-card { display: none; }
+
+  /* 토스페이먼츠 테스트 결제 복귀 배너 */
+  .toss-return-banner {
+    display: none; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin: 18px 0 0; padding: 16px 20px; border-radius: 14px;
+    font-size: 14.5px; line-height: 1.65; word-break: keep-all;
+  }
+  .toss-return-banner.show { display: flex; }
+  .toss-return-banner > div:first-child { flex: 1 1 320px; min-width: 0; }
+  .toss-return-banner.is-success { background: #ECFDF3; border: 1.5px solid #34D399; color: #064E3B; }
+  .toss-return-banner.is-fail { background: #FEF2F2; border: 1.5px solid #F87171; color: #7F1D1D; }
+  .toss-return-banner strong { display: block; font-size: 16px; margin-bottom: 3px; }
+  .toss-return-meta {
+    margin-top: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px; opacity: .82; word-break: break-all;
+  }
+  .toss-return-close {
+    border: 1px solid currentColor; background: #FFFFFF; color: inherit;
+    border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 800; cursor: pointer;
+    font-family: var(--font-sans); white-space: nowrap;
+  }
+
+  /* 페이월 체크아웃 — 듀얼 결제(토스페이먼츠 결제창 + 네이버페이·스마트스토어) */
+  .paywall-product-facts {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 8px;
+    max-width: 640px; margin: 0 auto 16px;
+  }
+  .paywall-product-facts span {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12.5px; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+    background: #FDF7E7; border: 1px solid rgba(166, 124, 36, 0.34); color: #5A4716;
+  }
+  .checkout-title {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    font-family: var(--font-sans); font-size: 13.5px; font-weight: 800; letter-spacing: 0.06em;
+    color: #7A5410; margin: 20px auto 12px; max-width: 640px;
+  }
+  .checkout-title::before, .checkout-title::after {
+    content: ""; height: 1px; flex: 1; background: rgba(166, 124, 36, 0.34);
+  }
+  .checkout-grid {
+    display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start;
+    max-width: 640px; margin: 0 auto 10px;
+  }
+  .pay-option {
+    display: flex; flex-direction: column; gap: 10px;
+    background: #FFFDF8; border: 1.5px solid rgba(166, 124, 36, 0.34);
+    border-radius: 14px; padding: 16px 16px 15px; text-align: left;
+  }
+  .pay-option-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .pay-option-name { font-family: var(--font-serif); font-size: 18px; font-weight: 800; color: #1F1B18; }
+  .pay-option-desc { font-size: 13.3px; color: #4D443B; line-height: 1.65; word-break: keep-all; }
+  .pay-option-price { font-weight: 800; color: #8C1A1A; white-space: nowrap; }
+  .pay-badge {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800;
+    padding: 3px 10px; border-radius: 999px; letter-spacing: 0.02em; white-space: nowrap;
+  }
+  .pay-badge.is-live { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+  .pay-badge.is-test { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+  .toss-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 15px 18px; border-radius: 10px; border: none;
+    background: #1B64DA; color: #FFFFFF; font-family: var(--font-sans);
+    font-size: 16px; font-weight: 800; cursor: pointer; transition: background .2s, transform .2s;
+    box-shadow: 0 8px 20px rgba(27, 100, 218, 0.24);
+  }
+  .toss-btn:hover { background: #1450B4; transform: translateY(-1px); }
+  .toss-btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+  .toss-btn .toss-mark { background: #FFFFFF; color: #1B64DA; font-size: 11px; font-weight: 900; padding: 2px 6px; border-radius: 5px; letter-spacing: 0.02em; }
+  .pay-option .npay-btn { max-width: none; margin-bottom: 0; }
+  .code-input-row input { min-width: 0; }
+  .toss-widget-box { display: none; border-radius: 10px; }
+  .toss-widget-box.show { display: block; }
+  .toss-widget-methods { min-height: 110px; }
+  .toss-widget-agreement { min-height: 42px; margin-top: 6px; }
+  .toss-widget-status { display: none; font-size: 12.5px; color: #8C1A1A; font-weight: 700; line-height: 1.5; }
+  .toss-widget-status.show { display: block; }
+  .toss-test-note {
+    max-width: 640px; margin: 0 auto 10px; padding: 11px 15px; border-radius: 10px;
+    background: #FFFBEB; border: 1px dashed #E0B34A; color: #6B4C0E;
+    font-size: 12.8px; line-height: 1.65; word-break: keep-all; font-weight: 600;
+  }
+  .checkout-policy-links {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 8px;
+    margin: 2px auto 14px; font-size: 12.8px; color: #6E6256; font-weight: 600;
+  }
+  .checkout-policy-btn {
+    background: transparent; border: none; color: #6E4F12; text-decoration: underline;
+    text-underline-offset: 3px; font-size: 12.8px; font-weight: 800; cursor: pointer; font-family: var(--font-sans);
+  }
+
+  @media (max-width: 959px) {
+    .header-nav .nav-pill { display: none; }
+    .mobile-nav-strip { display: flex; }
+    #catalogSection, #formSection, #resultSection, #paidChaptersContainer, #paywallGate, #reviewsSection {
+      scroll-margin-top: 128px;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .container { max-width: 1160px; padding: 0 28px; }
+    .header-inner { max-width: 1160px; padding: 14px 28px; }
+    body { font-size: 16.5px; }
+    .iljin-bar { font-size: 13px; padding: 10px 18px; }
+    .brand-seal { width: 42px; height: 42px; font-size: 15px; }
+    .brand-text h1 { font-size: 22px; }
+    .brand-text span { font-size: 11px; }
+    .header-nav { gap: 4px; }
+    .header-nav .nav-pill { font-size: 14px; padding: 9px 11px; white-space: nowrap; }
+    .header-nav .nav-cta { font-size: 14px; padding: 10px 16px; white-space: nowrap; }
+    .vault-btn { font-size: 13.5px; padding: 9px 12px; white-space: nowrap; }
+
+    /* 히어로: 좌(카피) + 우(4대 풀이 쇼케이스) 2단 */
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
+      gap: 40px; align-items: center; text-align: left;
+      margin: 26px 0 40px; padding: 46px 44px 42px;
+    }
+    .hero-copy { min-width: 0; }
+    .hero-copy > br { display: none; }
+    .hero-badge { font-size: 13px; margin-bottom: 16px; }
+    .hero h2 { font-size: clamp(32px, 3.3vw, 44px); margin-bottom: 16px; }
+    .hero p.hero-sub { margin: 0 0 24px; max-width: 590px; font-size: 16.5px; line-height: 1.85; }
+    .hero-cta-row { justify-content: flex-start; margin-bottom: 22px; gap: 12px; }
+    .hero-btn-primary { font-size: 17.5px; padding: 16px 28px; }
+    .hero-btn-ghost { font-size: 15.5px; padding: 15px 22px; }
+    .trust-strip { justify-content: flex-start; font-size: 13.5px; gap: 10px 22px; padding: 12px 18px; }
+    .hero-rating { font-size: 13.5px; padding: 10px 18px; margin-top: 16px; }
+
+    .hero-showcase {
+      display: block; min-width: 0;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.38); border-radius: 18px;
+      padding: 22px 22px 18px;
+    }
+    .hs-kicker { display: block; font-size: 11px; letter-spacing: 0.18em; color: #D9B65A; font-weight: 800; margin-bottom: 4px; }
+    .hs-title { font-family: var(--font-serif); font-size: 21px; font-weight: 800; color: #FAF4E8; margin-bottom: 14px; }
+    .hs-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+    .hs-list li > button, .hs-list li > a {
+      display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+      padding: 10px 12px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(212, 175, 55, 0.28);
+      color: #F5EFE4; cursor: pointer; text-decoration: none; font-family: var(--font-sans);
+      transition: background .18s, border-color .18s, transform .18s;
+    }
+    .hs-list li > button:hover, .hs-list li > a:hover {
+      background: rgba(212, 175, 55, 0.18); border-color: #D4AF37; transform: translateX(2px);
+    }
+    .hs-ic {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      background: rgba(168, 36, 36, 0.32); border: 1px solid rgba(242, 109, 109, 0.52);
+      font-family: var(--font-serif); font-size: 17px; font-weight: 900; color: #F5DF98;
+    }
+    .hs-tx { flex: 1; min-width: 0; }
+    .hs-tx strong { display: block; font-size: 15.5px; font-weight: 800; color: #FAF4E8; }
+    .hs-tx em { display: block; font-style: normal; font-size: 12.5px; color: #D7CCBC; margin-top: 1px; }
+    .hs-go { color: #D4AF37; font-size: 22px; line-height: 1; }
+    .hs-foot {
+      display: flex; gap: 4px 14px; flex-wrap: wrap; font-size: 12px; color: #D7CCBC;
+      padding-top: 10px; border-top: 1px dashed rgba(212, 175, 55, 0.32);
+    }
+
+    /* 4대 대표 풀이 쇼케이스 — 데스크톱 4열 */
+    .section-head { margin: 30px 0 30px; }
+    .section-head h3 { font-size: 34px; }
+    .section-head p { font-size: 16px; }
+    .product-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .card-body { padding: 18px 18px 22px; }
+    .card-title { font-size: 20px; }
+    .card-hook { font-size: 14px; }
+    .card-tags span { font-size: 12px; }
+    .card-btn { font-size: 14.5px; padding: 14px 10px; }
+    .card-price-row { flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+    .price-left { gap: 5px; }
+    .discount-rate { font-size: 14px; white-space: nowrap; }
+    .sale-price { font-size: 19.5px; white-space: nowrap; }
+    .orig-price { font-size: 11.5px; white-space: nowrap; }
+    .free-pill { white-space: nowrap; padding: 2px 7px; font-size: 11px; }
+    .card-delivery { font-size: 12px; }
+
+    /* 입력 폼 — 좌(단계·풀이 선택) + 우(입력 필드) 2단 */
+    .form-shell { max-width: 1120px; }
+    .form-master-banner { padding: 26px 34px; gap: 22px; }
+    .form-master-avatar { width: 86px; height: 86px; min-width: 86px; min-height: 86px; }
+    .form-master-info .kicker { font-size: 13px; }
+    .form-master-info h4 { font-size: 25px; }
+    .form-master-info p { font-size: 15.5px; }
+    .form-body { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; padding: 30px 34px 34px; align-items: start; }
+    .form-side { position: sticky; top: 104px; display: flex; flex-direction: column; gap: 14px; }
+    .form-side .form-steps-bar {
+      grid-template-columns: 1fr; gap: 6px; padding: 14px 14px; border: 1px solid rgba(158, 120, 40, 0.22);
+      border-radius: 12px; text-align: left; font-size: 13px;
+    }
+    .form-side .form-steps-bar span { padding: 2px 4px; }
+    .form-side .product-switch-tabs { grid-template-columns: 1fr; gap: 8px; margin-bottom: 0; }
+    .form-side .switch-tab { text-align: left; padding: 14px 16px; font-size: 15.5px; }
+    .form-side-card {
+      display: block; background: #FAF6EC; border: 1px solid rgba(166, 124, 36, 0.3);
+      border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #4D443B; line-height: 1.65;
+    }
+    .form-side-card strong { display: block; color: #7A5410; font-size: 13.5px; margin-bottom: 5px; }
+    .form-side-card ul { margin: 0; padding-left: 16px; }
+    .form-side-card li { margin-bottom: 3px; }
+    .form-main { min-width: 0; }
+    .field label { font-size: 13.5px; }
+    .field input, .field select { height: 52px; font-size: 17px; }
+    .seg-control { height: 52px; }
+    .seg-btn { font-size: 15.5px; }
+    .form-group-title { font-size: 18px; }
+    .submit-btn { font-size: 20px; padding: 19px 20px; }
+    .form-note { font-size: 13px; }
+
+    /* 감명서 결과 — 와이드 가독성 */
+    .result-section { max-width: 1000px; }
+    .chapter-card { padding: 34px 40px; }
+    .chapter-prose { font-size: 17px; line-height: 1.98; }
+    .chapter-prose p { margin-bottom: 20px; }
+    .result-hero-meta h3 { font-size: 29px; }
+    .result-hero-meta p { font-size: 15px; }
+    .pillar-label { font-size: 12px; }
+    .pillar-submeta { font-size: 11.5px; }
+    .ms-box .val { font-size: 15px; }
+    .why-card p { font-size: 14.5px; }
+    .ur-section { max-width: 1040px; }
+    .review-text { font-size: 14.5px; }
+    .faq-q { font-size: 16.5px; }
+    .faq-a { font-size: 15px; }
+
+    /* 페이월 체크아웃 — 데스크톱 2열 카드 */
+    .paywall-gate { padding: 36px 34px 34px; }
+    .checkout-grid { grid-template-columns: 1fr 1fr; max-width: 880px; gap: 14px; }
+    .checkout-title { max-width: 880px; font-size: 14.5px; }
+    .toss-test-note { max-width: 880px; font-size: 13.2px; }
+    .paywall-product-facts { max-width: 880px; }
+    .paywall-toc { max-width: 640px; font-size: 14.5px; }
+    .paywall-steps { max-width: 880px; gap: 10px; }
+    .pw-step { font-size: 13.5px; padding: 12px 10px; }
+    .pw-step b { font-size: 14px; }
+    .paywall-gate .paywall-desc { font-size: 15.5px; max-width: 640px; }
+    .paywall-gate h4 { font-size: 28px; }
+    .refund-notice-box { max-width: 880px; font-size: 13.6px; }
+    .npay-assure-line { max-width: 880px; font-size: 13.6px; }
+    .code-unlock-box { max-width: 880px; }
+    .code-unlock-box p { font-size: 13.5px; }
+
+    /* 푸터 — 사업자 정보 가독성 */
+    .site-footer { font-size: 14px; line-height: 1.95; padding: 44px 28px 56px; }
+    .footer-policy-btn { font-size: 14px; padding: 4px 8px; }
+  }
+
+  /* 960~1199px 중간 데스크톱에서 상단 내비게이션 간격 보정 */
+  @media (min-width: 960px) and (max-width: 1199px) {
+    .header-inner { padding: 12px 18px; }
+    .header-nav { gap: 2px; }
+    .header-nav .nav-pill { font-size: 13px; padding: 8px 8px; }
+    .header-nav .nav-cta { font-size: 13px; padding: 9px 12px; }
+    .vault-btn { font-size: 12.5px; padding: 8px 9px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1790,53 +2089,79 @@
         <span>CHEONMYEONGDANG</span>
       </div>
     </button>
-    <nav class="header-nav">
-      <button type="button" class="nav-pill active" onclick="scrollToEl('catalogSection')">대표 풀이 3선</button>
-      <a class="nav-pill" href="name.html" style="text-decoration:none;">이름풀이</a>
-      <button type="button" class="nav-pill" onclick="scrollToEl('formSection')">사주 입력</button>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <button type="button" class="nav-pill nav-svc active" data-svc="newyear" onclick="navToProduct('newyear')">2027 신년운세</button>
+      <button type="button" class="nav-pill nav-svc" data-svc="lifetime" onclick="navToProduct('lifetime')">평생 사주 총운</button>
+      <button type="button" class="nav-pill nav-svc" data-svc="love" onclick="navToProduct('love')">연애·속마음 궁합</button>
+      <a class="nav-pill nav-svc nav-link" href="name.html">백운 선생 이름풀이</a>
+      <button type="button" class="nav-pill" onclick="scrollToEl('reviewsSection')">이용후기</button>
       <button type="button" class="vault-btn" onclick="openVault()">내 보관함 <span class="vault-count" id="vaultCount">0</span></button>
       <button type="button" class="nav-cta" onclick="scrollToEl('formSection')">무료 1장 보기</button>
     </nav>
   </div>
+  <!-- 모바일·태블릿 전용 서비스 이동 스트립 (960px 이상 데스크톱에서는 상단 내비게이션이 노출됩니다) -->
+  <nav class="mobile-nav-strip" aria-label="서비스 바로가기">
+    <button type="button" class="mnav-pill active" data-svc="newyear" onclick="navToProduct('newyear')">2027 신년운세</button>
+    <button type="button" class="mnav-pill" data-svc="lifetime" onclick="navToProduct('lifetime')">평생 사주 총운</button>
+    <button type="button" class="mnav-pill" data-svc="love" onclick="navToProduct('love')">연애·속마음 궁합</button>
+    <a class="mnav-pill" href="name.html">백운 선생 이름풀이</a>
+    <button type="button" class="mnav-pill" onclick="scrollToEl('reviewsSection')">이용후기</button>
+  </nav>
 </header>
 
 <main class="container">
+  <!-- 토스페이먼츠 결제창 복귀 안내 배너 (테스트 결제 결과 · 실제 열람 아님) -->
+  <div class="toss-return-banner" id="tossReturnBanner" role="status" aria-live="polite">
+    <div id="tossReturnBody"></div>
+    <button type="button" class="toss-return-close" onclick="dismissTossBanner()">확인</button>
+  </div>
+
   <section class="hero">
-    <div class="hero-ornament">天命</div><br>
-    <div class="hero-badge">✦ 2027 정미년(丁未) · 지장간 통근 &amp; 조후용신 정밀 만세력 ✦</div>
-    <h2>남들은 몰라도 사주팔자는<br><em>당신의 인생 흐름을 읽는 지도가 됩니다</em></h2>
-    <p class="hero-sub">
-      한국 천문 표준 음력·윤달 환산, 24절기 시간 경계, 지장간 통근·조후용신·원국 합충까지 정밀 계산합니다.
-      누구에게나 똑같이 찍어내는 복붙 운세가 아닌, <strong>오직 당신의 원국에서만 나오는 5,000자 심층 감명서</strong>를 받아보세요.
-    </p>
-    <div class="hero-cta-row">
-      <button type="button" class="hero-btn-primary" onclick="scrollToEl('formSection')">무료 제1장 감명 시작하기</button>
-      <button type="button" class="hero-btn-ghost" onclick="scrollToEl('catalogSection')">3대 풀이 먼저 보기</button>
+    <div class="hero-copy">
+      <div class="hero-ornament">天命</div><br>
+      <div class="hero-badge">✦ 2027 정미년(丁未) · 지장간 통근 &amp; 조후용신 정밀 만세력 ✦</div>
+      <h2>남들은 몰라도 사주팔자는<br><em>당신의 인생 흐름을 읽는 지도가 됩니다</em></h2>
+      <p class="hero-sub">
+        한국 천문 표준 음력·윤달 환산, 24절기 시간 경계, 지장간 통근·조후용신·원국 합충까지 정밀 계산합니다.
+        누구에게나 똑같이 찍어내는 복붙 운세가 아닌, <strong>오직 당신의 원국에서만 나오는 5,000자 심층 감명서</strong>를 받아보세요.
+      </p>
+      <div class="hero-cta-row">
+        <button type="button" class="hero-btn-primary" onclick="scrollToEl('formSection')">무료 제1장 감명 시작하기</button>
+        <button type="button" class="hero-btn-ghost" onclick="scrollToEl('catalogSection')">4대 풀이 먼저 보기</button>
+      </div>
+      <div class="trust-strip">
+        <span>정밀 만세력 <strong>1940~2027 음력·윤달·24절기</strong></span>
+        <span>고급 명리 <strong>지장간 통근 · 조후용신 · 원국합충</strong></span>
+        <span>선공개 <strong>제1장 무료 열람</strong></span>
+      </div>
+      <button type="button" class="hero-rating is-empty" id="heroRating" onclick="scrollToEl('reviewsSection')" aria-label="실제 이용자 후기 보기">
+        <span class="hero-rating-stars" id="heroRatingStars" aria-hidden="true">☆☆☆☆☆</span>
+        <span id="heroRatingText">아직 등록된 후기가 없습니다 · 첫 번째 감명 후기를 남겨 주세요</span>
+        <span class="hero-rating-arrow" aria-hidden="true">›</span>
+      </button>
     </div>
-    <div class="trust-strip">
-      <span>정밀 만세력 <strong>1940~2027 음력·윤달·24절기</strong></span>
-      <span>고급 명리 <strong>지장간 통근 · 조후용신 · 원국합충</strong></span>
-      <span>선공개 <strong>제1장 무료 열람</strong></span>
-    </div>
-    <button type="button" class="hero-rating is-empty" id="heroRating" onclick="scrollToEl('reviewsSection')" aria-label="실제 이용자 후기 보기">
-      <span class="hero-rating-stars" id="heroRatingStars" aria-hidden="true">☆☆☆☆☆</span>
-      <span id="heroRatingText">아직 등록된 후기가 없습니다 · 첫 번째 감명 후기를 남겨 주세요</span>
-      <span class="hero-rating-arrow" aria-hidden="true">›</span>
-    </button>
+    <aside class="hero-showcase" aria-label="천명당 4대 풀이 한눈에 보기">
+      <span class="hs-kicker">4 MASTER READINGS · 4대 풀이</span>
+      <h3 class="hs-title">네 가지 정통 풀이를 한 곳에서</h3>
+      <ul class="hs-list">
+        <li><button type="button" onclick="navToProduct('newyear')"><span class="hs-ic">年</span><span class="hs-tx"><strong>2027 정미년 신년운세</strong><em>청운 도사 · 5,900원 · 1장 무료</em></span><span class="hs-go" aria-hidden="true">›</span></button></li>
+        <li><button type="button" onclick="navToProduct('lifetime')"><span class="hs-ic">運</span><span class="hs-tx"><strong>평생 사주 총운</strong><em>칠성 할매 · 9,900원 · 1장 무료</em></span><span class="hs-go" aria-hidden="true">›</span></button></li>
+        <li><button type="button" onclick="navToProduct('love')"><span class="hs-ic">緣</span><span class="hs-tx"><strong>속마음·연애 궁합</strong><em>연화 보살 · 7,900원 · 1장 무료</em></span><span class="hs-go" aria-hidden="true">›</span></button></li>
+        <li><a href="name.html"><span class="hs-ic">名</span><span class="hs-tx"><strong>백운 선생 정통 성명학 이름풀이</strong><em>백운 선생 · 4,900원 · 1장 무료</em></span><span class="hs-go" aria-hidden="true">›</span></a></li>
+      </ul>
+      <div class="hs-foot">
+        <span>✦ 디지털 콘텐츠 (열람권)</span><span>✦ 결제 완료 후 웹 화면에서 즉시 열람</span><span>✦ PDF 저장 · 평생 보관</span>
+      </div>
+    </aside>
   </section>
 
-  <!-- 3대 대표 상품 -->
+  <!-- 4대 대표 상품 -->
   <section id="catalogSection">
     <div class="section-head">
-      <span class="section-kicker">THREE MASTER READINGS</span>
-      <h3>가장 많이 찾는 3대 대표 풀이</h3>
-      <p>원하시는 선생님의 풀이를 선택하시면 제1장 핵심 진단을 무료로 먼저 확인하실 수 있습니다.</p>
+      <span class="section-kicker">FOUR MASTER READINGS</span>
+      <h3>천명당 4대 대표 풀이</h3>
+      <p>사주 3종과 백운 선생의 정통 성명학 이름풀이 — 4가지 풀이 모두 제1장 핵심 진단을 무료로 먼저 확인하실 수 있습니다.</p>
     </div>
-
-    <a href="name.html" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 18px;padding:13px 18px;border:1px solid #D4AF37;border-radius:12px;background:rgba(212,175,55,0.10);color:#4D443B;text-decoration:none;font-size:13.5px;font-weight:600;line-height:1.5;">
-      <span>📛 신규 · <strong style="color:#8B1E1E;">정통 성명학 이름풀이</strong> — 음령오행·81수리 4격·사주 용신 보완도 무료 진단</span>
-      <span style="white-space:nowrap;color:#8B1E1E;font-weight:700;">바로 보기 →</span>
-    </a>
 
     <div class="product-grid">
       <article class="product-card selected" id="card-newyear" onclick="selectProduct('newyear', true)">
@@ -1863,6 +2188,7 @@
             </div>
             <span class="free-pill">1장 무료</span>
           </div>
+          <div class="card-delivery"><span class="cd-dot" aria-hidden="true"></span><span>디지털 콘텐츠 · 결제 완료 후 웹 화면에서 즉시 열람</span></div>
           <button type="button" class="card-btn" onclick="event.stopPropagation(); selectProduct('newyear', true);">2027 신년운세 무료 1장 보기</button>
         </div>
       </article>
@@ -1891,6 +2217,7 @@
             </div>
             <span class="free-pill">1장 무료</span>
           </div>
+          <div class="card-delivery"><span class="cd-dot" aria-hidden="true"></span><span>디지털 콘텐츠 · 결제 완료 후 웹 화면에서 즉시 열람</span></div>
           <button type="button" class="card-btn" onclick="event.stopPropagation(); selectProduct('lifetime', true);">평생 사주 총운 무료 1장 보기</button>
         </div>
       </article>
@@ -1918,9 +2245,40 @@
             </div>
             <span class="free-pill">1장 무료</span>
           </div>
+          <div class="card-delivery"><span class="cd-dot" aria-hidden="true"></span><span>디지털 콘텐츠 · 결제 완료 후 웹 화면에서 즉시 열람</span></div>
           <button type="button" class="card-btn" onclick="event.stopPropagation(); selectProduct('love', true);">속마음 궁합 무료 1장 보기</button>
         </div>
       </article>
+
+      <!-- 4번째 대표 풀이: 백운 선생 정통 성명학 이름풀이 (name.html) -->
+      <a class="product-card product-card-name" id="card-name" href="name.html" aria-label="백운 선생 정통 성명학 이름풀이 무료 1장 보기">
+        <div class="card-media">
+          <img src="baekun-card.jpg" alt="백운 선생 — 정통 성명학 이름풀이" loading="lazy" decoding="async" style="object-position: 50% 30%;">
+          <span class="card-badge-top">정통 성명학</span>
+          <span class="card-badge-hot">신규</span>
+          <div class="card-master-tag">
+            <span class="master-name">백운 선생</span>
+            <span class="master-role">정통 성명학 | 음령오행·81수리·사주 보완</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h4 class="card-title">정통 성명학 이름풀이</h4>
+          <p class="card-hook">한글 소리 음령오행과 한자 원획 81수리 4격, 타고난 사주 용신 보완까지 정밀 대조해 이름의 기운을 짚어드립니다.</p>
+          <div class="card-tags">
+            <span>#음령오행</span><span>#81수리4격</span><span>#사주용신보완</span>
+          </div>
+          <div class="card-price-row">
+            <div class="price-left">
+              <span class="discount-rate">51%</span>
+              <span class="sale-price">4,900원</span>
+              <span class="orig-price">9,900원</span>
+            </div>
+            <span class="free-pill">1장 무료</span>
+          </div>
+          <div class="card-delivery"><span class="cd-dot" aria-hidden="true"></span><span>디지털 콘텐츠 · 결제 완료 후 웹 화면에서 즉시 열람</span></div>
+          <span class="card-btn" style="display:block;text-align:center;">백운 선생 이름풀이 무료 1장 보기</span>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -1938,18 +2296,30 @@
         </div>
       </div>
 
-      <div class="form-steps-bar">
-        <span><b>01</b>풀이 선택</span>
-        <span><b>02</b>생년월일 입력</span>
-        <span><b>03</b>무료 1장 즉시 감명</span>
-      </div>
       <form class="form-body" id="sajuForm" novalidate onsubmit="handleAnalyze(event)">
-        <div class="product-switch-tabs">
-          <button type="button" class="switch-tab active" id="tab-newyear" onclick="selectProduct('newyear', false)">2027 신년운세</button>
-          <button type="button" class="switch-tab" id="tab-lifetime" onclick="selectProduct('lifetime', false)">평생 사주 총운</button>
-          <button type="button" class="switch-tab" id="tab-love" onclick="selectProduct('love', false)">속마음·연애 궁합</button>
+        <div class="form-side">
+          <div class="form-steps-bar">
+            <span><b>01</b>풀이 선택</span>
+            <span><b>02</b>생년월일 입력</span>
+            <span><b>03</b>무료 1장 즉시 감명</span>
+          </div>
+          <div class="product-switch-tabs">
+            <button type="button" class="switch-tab active" id="tab-newyear" onclick="selectProduct('newyear', false)">2027 신년운세</button>
+            <button type="button" class="switch-tab" id="tab-lifetime" onclick="selectProduct('lifetime', false)">평생 사주 총운</button>
+            <button type="button" class="switch-tab" id="tab-love" onclick="selectProduct('love', false)">속마음·연애 궁합</button>
+          </div>
+          <div class="form-side-card">
+            <strong>✦ 천명당 안심 안내</strong>
+            <ul>
+              <li>디지털 콘텐츠 (열람권)</li>
+              <li>결제 완료 후 웹 화면에서 즉시 열람</li>
+              <li>제1장 핵심 진단은 무료 선공개</li>
+              <li>오류 시 열람 코드 미차감 · PDF 평생 보관</li>
+            </ul>
+          </div>
         </div>
 
+        <div class="form-main">
         <div class="form-group-title">
           <span>✦ 본인 사주 정보</span>
           <span class="solar-preview-tag" id="userSolarPreview"></span>
@@ -2084,6 +2454,7 @@
         <div class="form-error-msg" id="formErrorMsg"></div>
         <button type="submit" class="submit-btn" id="submitBtnText">정밀 만세력 원국 뽑고 제1장 무료로 보기</button>
         <p class="form-note">입력하신 생년월일 정보는 외부에 무단 저장되지 않으며, 열람 완료 리포트는 본인 기기 보관함에 안전하게 보관됩니다.</p>
+        </div>
       </form>
     </div>
   </section>
@@ -2166,10 +2537,16 @@
         <p class="paywall-desc" id="paywallDesc"></p>
         <ul class="paywall-toc" id="paywallToc"></ul>
 
+        <div class="paywall-product-facts" aria-label="상품 및 전달 안내">
+          <span>✦ 디지털 콘텐츠 (열람권)</span>
+          <span>✦ 결제 완료 후 웹 화면에서 즉시 열람</span>
+          <span>✦ PDF 저장 · 내 보관함 평생 소장</span>
+        </div>
+
         <div class="paywall-steps">
-          <div class="pw-step"><b>① 네이버페이 결제</b>스마트스토어 안전결제</div>
-          <div class="pw-step"><b>② 톡톡 코드 수신</b>상품 전용 열람코드 발급</div>
-          <div class="pw-step"><b>③ 즉시 열람·보관</b>PDF 저장 &amp; 보관함 자동저장</div>
+          <div class="pw-step"><b>① 결제 수단 선택</b>카드·간편결제(토스페이먼츠) 또는 네이버페이</div>
+          <div class="pw-step"><b>② 결제 승인</b>토스페이먼츠 결제창 · 스마트스토어 안전결제</div>
+          <div class="pw-step"><b>③ 즉시 열람</b>결제 완료 후 웹 화면에서 바로 열람</div>
         </div>
 
         <div class="refund-notice-box" id="refundNoticeBox">
@@ -2181,12 +2558,48 @@
           </label>
         </div>
 
-        <a id="npayLink" href="#" target="_blank" rel="noopener" class="npay-btn" onclick="return handleNpayClick(event)">
-          <span class="npay-logo">N pay</span>
-          <span id="npayBtnLabel">네이버 스마트스토어에서 열람권 구매하기 (5,900원)</span>
-        </a>
+        <div class="checkout-title">결제 수단 선택</div>
+        <div class="checkout-grid">
+          <!-- ① 토스페이먼츠 공식 결제창 (가맹점 심사 대비 · 테스트 모드) -->
+          <div class="pay-option pay-option-toss">
+            <div class="pay-option-head">
+              <span class="pay-option-name">신용·체크카드 / 간편결제</span>
+              <span class="pay-badge is-test" id="tossModeBadge">토스페이먼츠 · 테스트 결제창</span>
+            </div>
+            <p class="pay-option-desc">토스페이먼츠 공식 결제위젯(SDK v2)으로 신용·체크카드와 토스페이·네이버페이·카카오페이 등 간편결제를 진행합니다. <span class="pay-option-price" id="tossPriceLabel">5,900원</span></p>
+            <div class="toss-widget-box" id="tossWidgetBox">
+              <div id="tossWidgetMethods" class="toss-widget-methods"></div>
+              <div id="tossWidgetAgreement" class="toss-widget-agreement"></div>
+            </div>
+            <button type="button" class="toss-btn" id="tossPayBtn" onclick="requestTossPayment()">
+              <span class="toss-mark">TOSS</span><span id="tossBtnLabel">토스페이먼츠 테스트 결제하기 (5,900원)</span>
+            </button>
+            <div class="toss-widget-status" id="tossWidgetStatus" role="status"></div>
+          </div>
+          <!-- ② 네이버페이 · 스마트스토어 (실제 결제 · 즉시 열람) -->
+          <div class="pay-option pay-option-store">
+            <div class="pay-option-head">
+              <span class="pay-option-name">네이버페이 · 스마트스토어</span>
+              <span class="pay-badge is-live">실제 결제 · 즉시 열람</span>
+            </div>
+            <p class="pay-option-desc">네이버 스마트스토어에서 열람권을 구매하면 네이버 톡톡으로 상품 전용 열람 코드를 보내드립니다. 아래 코드 입력란에 입력하면 즉시 열람됩니다. <span class="pay-option-price" id="storePriceLabel">5,900원</span></p>
+            <a id="npayLink" href="#" target="_blank" rel="noopener" class="npay-btn" onclick="return handleNpayClick(event)">
+              <span class="npay-logo">N pay</span>
+              <span id="npayBtnLabel">네이버 스마트스토어에서 열람권 구매하기 (5,900원)</span>
+            </a>
+          </div>
+        </div>
+        <p class="toss-test-note" id="tossTestNote">
+          ⚠️ 현재 토스페이먼츠 <strong>가맹점 심사 전 테스트 모드</strong>입니다. 테스트 결제창에서 결제를 연습하셔도 <strong>실제 결제·유료 본문 열람은 이루어지지 않습니다.</strong> 실제 열람은 네이버페이·스마트스토어에서 열람권을 구매하신 후 받으신 열람 코드로 이용해 주세요. (가맹점 승인 후 카드결제가 정식 오픈됩니다.)
+        </p>
+        <div class="checkout-policy-links">
+          <span>결제 전 확인:</span>
+          <button type="button" class="checkout-policy-btn" onclick="openPolicyModal('terms')">이용약관</button><span>·</span>
+          <button type="button" class="checkout-policy-btn" onclick="openPolicyModal('privacy')">개인정보처리방침</button><span>·</span>
+          <button type="button" class="checkout-policy-btn" onclick="openPolicyModal('refund')">환불 및 청약철회 규정</button>
+        </div>
 
-        <!-- [v7] 결제 안심 가이드 한 줄 (네이버페이 버튼 바로 아래) -->
+        <!-- [v7] 결제 안심 가이드 한 줄 -->
         <p class="npay-assure-line" id="npayAssureLine" role="note">
           <span class="npay-assure-icon" aria-hidden="true">✓</span>결제 후 톡톡으로 코드 수신 · 오류 시 코드 절대 미차감 · 동일 생년월일 평생 재열람
         </p>
@@ -2434,6 +2847,18 @@ const CONFIG = {
   // 결제 방식: "code" (스마트스토어 열람코드) | "toss" (토스페이먼츠) | "portone" (포트원 V2)
   PAYMENT_MODE: "code",
   PG_CLIENT_KEY: "",
+
+  // ── 토스페이먼츠 공식 결제위젯(SDK v2 · 주문서형 결제 · 연동 키 test_gck_) ──
+  // · 가맹점 심사 전에는 토스페이먼츠가 공개한 문서용 테스트 클라이언트 키로 결제위젯을 연동합니다.
+  // · 전자결제 승인 후 개발자센터에서 발급받은 라이브 클라이언트 키(live_gck_...)를
+  //   LIVE_CLIENT_KEY에 넣으면 자동으로 LIVE 결제 모드로 전환됩니다.
+  // · 시크릿 키(test_gsk_/live_gsk_)는 절대 이 파일(브라우저)에 넣지 마세요 — 서버(Worker)에서만 사용합니다.
+  TOSS: {
+    CLIENT_KEY: "test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm",
+    LIVE_CLIENT_KEY: "",
+    METHODS_SELECTOR: "#tossWidgetMethods",
+    AGREEMENT_SELECTOR: "#tossWidgetAgreement"
+  },
 
   // ② 아임웹 / 네이버 스마트스토어 3종 상품 실제 URL
   STORE_URLS: {
@@ -3143,10 +3568,17 @@ function initApp() {
   populateDateSelects("birthYear", "birthMonth", "birthDay", 1991, 5, 14);
   populateDateSelects("pBirthYear", "pBirthMonth", "pBirthDay", 1989, 8, 22);
   selectProduct("newyear", false);
+  // [v10] 상단 서비스 메뉴에서 넘어온 ?product=lifetime 같은 사전 선택 지원
+  try {
+    const qProd = new URLSearchParams(location.search).get("product");
+    if (qProd && PRODUCTS[qProd]) selectProduct(qProd, false);
+  } catch (e) {}
   refreshVaultCount();
   setupFloatingObservers();
   initReviews();
   restorePendingSessionIfAny();
+  // [v10] 토스페이먼츠 테스트 결제창 복귀 배너
+  handleTossReturn();
 }
 
 // 한국어 받침(종성) 판별 — 칠성 할매 호칭 자연스럽게 처리 (지훈아 / 민수야)
@@ -3240,12 +3672,20 @@ function updateLunarUI(who) {
   }
 }
 
+function navToProduct(prodId) {
+  if (!PRODUCTS[prodId]) return;
+  selectProduct(prodId, true);
+}
+
 function selectProduct(prodId, shouldScroll) {
   state.product = prodId;
   const p = PRODUCTS[prodId];
   ["newyear","lifetime","love"].forEach(id => {
     document.getElementById(`card-${id}`).classList.toggle("selected", id === prodId);
     document.getElementById(`tab-${id}`).classList.toggle("active", id === prodId);
+  });
+  document.querySelectorAll(".header-nav .nav-svc[data-svc], .mobile-nav-strip .mnav-pill[data-svc]").forEach(el => {
+    el.classList.toggle("active", el.dataset.svc === prodId);
   });
 
   const imgEl = document.getElementById("formMasterImg");
@@ -3600,6 +4040,21 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
     document.getElementById("paywallToc").innerHTML = buildPersonalizedToc(data).map(([num, title]) => `<li><span>${num}</span>${title}</li>`).join("");
     document.getElementById("npayLink").href = CONFIG.STORE_URLS[data.product];
     document.getElementById("npayBtnLabel").textContent = `네이버 스마트스토어에서 열람권 구매 (${p.price})`;
+    // [v10] 듀얼 결제(토스페이먼츠 테스트 결제창 + 네이버페이·스마트스토어) 가격·모드 표기
+    const tossLive = isTossLive();
+    const tossBadge = document.getElementById("tossModeBadge");
+    if (tossBadge) {
+      tossBadge.textContent = tossLive ? "토스페이먼츠 · LIVE 결제" : "토스페이먼츠 · 테스트 결제창";
+      tossBadge.classList.toggle("is-live", tossLive);
+      tossBadge.classList.toggle("is-test", !tossLive);
+    }
+    const tossPriceEl = document.getElementById("tossPriceLabel"); if (tossPriceEl) tossPriceEl.textContent = p.price;
+    const storePriceEl = document.getElementById("storePriceLabel"); if (storePriceEl) storePriceEl.textContent = p.price;
+    const tossBtnLabel = document.getElementById("tossBtnLabel");
+    if (tossBtnLabel) tossBtnLabel.textContent = (tossLive ? "토스페이먼츠 결제하기" : "토스페이먼츠 테스트 결제하기") + ` (${p.price})`;
+    const tossNoteEl = document.getElementById("tossTestNote"); if (tossNoteEl) tossNoteEl.style.display = tossLive ? "none" : "";
+    // [v10] 토스페이먼츠 공식 결제위젯 렌더링 (미결제 상태 페이월 노출 시)
+    initTossWidget(parsePriceWon(p.price));
     document.getElementById("unlockCodeInput").placeholder = "이 상품 전용 코드 입력";
     document.getElementById("unlockCodeInput").value = "";
     document.getElementById("unlockError").textContent = "";
@@ -4601,6 +5056,179 @@ function copyShareSummary() {
 function handleNpayClick(e) {
   markPendingBeforePay();
   return true;
+}
+
+/* =========================================================================
+   [v10] 토스페이먼츠 공식 결제창(SDK v2) 연동 — 가맹점 심사 대비 테스트 결제
+   - 테스트 모드(test_ck_)에서는 절대 유료 본문 잠금을 해제하지 않습니다.
+   - 실제 열람은 스마트스토어 열람코드(기존 검증 로직)로만 가능합니다.
+   - 라이브 클라이언트 키(live_ck_)를 CONFIG.TOSS.LIVE_CLIENT_KEY에 넣으면 LIVE로 전환됩니다.
+   ========================================================================= */
+let tossSdkPromise = null;
+function ensureTossSdk() {
+  if (window.TossPayments) return Promise.resolve(window.TossPayments);
+  if (tossSdkPromise) return tossSdkPromise;
+  tossSdkPromise = new Promise((resolve, reject) => {
+    let s = document.querySelector('script[data-toss-sdk]');
+    if (!s) {
+      s = document.createElement("script");
+      s.src = "https://js.tosspayments.com/v2/standard";
+      s.async = true;
+      s.setAttribute("data-toss-sdk", "1");
+      document.head.appendChild(s);
+    }
+    s.addEventListener("load", () => window.TossPayments ? resolve(window.TossPayments) : reject(new Error("TossPayments unavailable")));
+    s.addEventListener("error", () => reject(new Error("sdk-load-failed")));
+  });
+  return tossSdkPromise;
+}
+
+function getTossClientKey() {
+  const t = CONFIG.TOSS || {};
+  return String((t.LIVE_CLIENT_KEY && t.LIVE_CLIENT_KEY.trim()) || t.CLIENT_KEY || "").trim();
+}
+function isTossLive() { return /^live_/.test(getTossClientKey()); }
+function parsePriceWon(priceStr) { return parseInt(String(priceStr || "").replace(/[^0-9]/g, ""), 10) || 0; }
+function makeTossOrderId(prod) {
+  const rnd = Math.random().toString(36).slice(2, 8).toUpperCase();
+  return `CMD-${String(prod).toUpperCase()}-${Date.now()}-${rnd}`;
+}
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+let tossWidgets = null;
+let tossWidgetAmount = 0;
+let tossWidgetInitPromise = null;
+
+async function initTossWidget(amount) {
+  const box = document.getElementById("tossWidgetBox");
+  if (!box) return;
+  if (tossWidgets) {
+    if (amount && tossWidgetAmount !== amount) {
+      try { await tossWidgets.setAmount({ currency: "KRW", value: amount }); tossWidgetAmount = amount; } catch (e) {}
+    }
+    box.classList.add("show");
+    return;
+  }
+  if (tossWidgetInitPromise) return tossWidgetInitPromise;
+  const statusEl = document.getElementById("tossWidgetStatus");
+  tossWidgetInitPromise = (async () => {
+    try {
+      const TossPayments = await ensureTossSdk();
+      const tp = TossPayments(getTossClientKey());
+      const w = tp.widgets({ customerKey: TossPayments.ANONYMOUS });
+      await w.setAmount({ currency: "KRW", value: amount });
+      await w.renderPaymentMethods({ selector: (CONFIG.TOSS && CONFIG.TOSS.METHODS_SELECTOR) || "#tossWidgetMethods" });
+      await w.renderAgreement({ selector: (CONFIG.TOSS && CONFIG.TOSS.AGREEMENT_SELECTOR) || "#tossWidgetAgreement" });
+      tossWidgets = w;
+      tossWidgetAmount = amount;
+      box.classList.add("show");
+      if (statusEl) statusEl.classList.remove("show");
+    } catch (err) {
+      tossWidgetInitPromise = null;
+      const code = err && (err.code || err.errorCode) ? (err.code || err.errorCode) : "";
+      if (statusEl) {
+        statusEl.textContent = "토스페이먼츠 결제위젯을 불러오지 못했습니다" + (code ? ` (${code})` : "") + ". 네이버페이·스마트스토어 결제를 이용해 주세요.";
+        statusEl.classList.add("show");
+      }
+    }
+  })();
+  return tossWidgetInitPromise;
+}
+
+async function requestTossPayment() {
+  const errEl = document.getElementById("unlockError");
+  if (errEl) errEl.textContent = "";
+  const agreeEl = document.getElementById("refundAgreeCheck");
+  const noticeBox = document.getElementById("refundNoticeBox");
+  if (agreeEl && !agreeEl.checked) {
+    if (errEl) errEl.textContent = "위 [디지털 콘텐츠 개봉 후 환불 불가 안내]에 먼저 동의 체크해 주세요.";
+    if (noticeBox) {
+      noticeBox.classList.add("shake");
+      noticeBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => noticeBox.classList.remove("shake"), 1500);
+    }
+    return;
+  }
+  const data = state.lastData;
+  if (!data || !PRODUCTS[data.product]) {
+    if (errEl) errEl.textContent = "먼저 이름과 생년월일을 입력하고 제1장 무료 감명을 확인해 주세요.";
+    return;
+  }
+  const p = PRODUCTS[data.product];
+  const amount = parsePriceWon(p.price);
+  const btn = document.getElementById("tossPayBtn");
+  try {
+    if (btn) btn.disabled = true;
+    await initTossWidget(amount);
+    if (!tossWidgets) {
+      if (errEl) errEl.textContent = "토스페이먼츠 결제위젯을 불러오지 못했습니다. 네이버페이·스마트스토어 결제를 이용해 주세요.";
+      return;
+    }
+    const base = window.location.origin + window.location.pathname;
+    const prodQ = `&product=${encodeURIComponent(data.product)}`;
+    markPendingBeforePay();
+    await tossWidgets.requestPayment({
+      orderId: makeTossOrderId(data.product),
+      orderName: `천명당 ${p.name} 열람권`,
+      successUrl: `${base}?toss=success${prodQ}`,
+      failUrl: `${base}?toss=fail${prodQ}`,
+      customerName: (data.name || "").trim().slice(0, 20) || undefined
+    });
+    if (btn) btn.disabled = false;
+  } catch (err) {
+    if (btn) btn.disabled = false;
+    const code = err && (err.code || err.errorCode) ? (err.code || err.errorCode) : "";
+    if (code === "USER_CANCEL" || code === "PAY_PROCESS_CANCELED") {
+      if (errEl) errEl.textContent = "결제창을 닫아 결제가 취소되었습니다. 언제든 다시 시도하실 수 있습니다.";
+      return;
+    }
+    if (errEl) errEl.textContent = "결제를 진행하는 중 문제가 생겼습니다" + (code ? ` (${code})` : "") + ". 잠시 후 다시 시도해 주세요.";
+  }
+}
+
+/* 토스페이먼츠 테스트 결제창 복귀 처리 — 테스트 결제는 절대 유료 잠금을 해제하지 않습니다. */
+function handleTossReturn() {
+  let qp;
+  try { qp = new URLSearchParams(window.location.search); } catch (e) { return; }
+  const toss = qp.get("toss");
+  if (!toss) return;
+  const banner = document.getElementById("tossReturnBanner");
+  const body = document.getElementById("tossReturnBody");
+  if (!banner || !body) return;
+  const paymentKey = qp.get("paymentKey") || "";
+  const orderId = qp.get("orderId") || "";
+  const amount = qp.get("amount") || "";
+  const code = qp.get("code") || "";
+  const message = qp.get("message") || "";
+  banner.classList.remove("is-success", "is-fail");
+  if (toss === "success") {
+    banner.classList.add("is-success", "show");
+    const amtNum = parseInt(amount, 10);
+    const prodParam = qp.get("product");
+    const prod = (prodParam && PRODUCTS[prodParam]) ? prodParam : (state.lastData ? state.lastData.product : "");
+    const expected = prod ? parsePriceWon(PRODUCTS[prod].price) : 0;
+    const amountOk = !expected || amtNum === expected;
+    body.innerHTML = `<strong>✅ 토스페이먼츠 테스트 결제창 연동이 정상적으로 완료되었습니다.</strong>
+      결제창에서 인증된 테스트 결제 정보입니다. <b>현재는 가맹점 심사 전 테스트 모드이므로 실제 결제·유료 본문 열람은 이루어지지 않습니다.</b>
+      실제 열람은 네이버페이·스마트스토어에서 열람권을 구매하신 뒤 받으신 열람 코드를 입력해 주세요.
+      <div class="toss-return-meta">orderId: ${escHtml(orderId)} · amount: ${escHtml(amount)}원 · paymentKey: ${escHtml(paymentKey.slice(0, 28))}…${amountOk ? "" : " · ⚠ 금액 불일치"}</div>
+      <button type="button" class="toss-return-close" style="margin-top:8px;" onclick="focusUnlockInput()">실제 열람 코드 입력하러 가기 ↓</button>`;
+  } else {
+    banner.classList.add("is-fail", "show");
+    body.innerHTML = `<strong>결제가 완료되지 않았습니다.</strong>
+      토스페이먼츠 결제창에서 취소되었거나 실패했습니다. 아래 사유를 확인하시고 다시 시도해 주세요. (실제 카드 금액은 청구되지 않았습니다.)
+      <div class="toss-return-meta">${escHtml(code || "PAY_FAILED")}${message ? " · " + escHtml(message) : ""}${orderId ? " · orderId: " + escHtml(orderId) : ""}</div>`;
+  }
+  try {
+    window.history.replaceState({}, document.title, window.location.pathname + (window.location.hash || ""));
+  } catch (e) {}
+  setTimeout(() => { banner.scrollIntoView({ behavior: "smooth", block: "center" }); }, 300);
+}
+function dismissTossBanner() {
+  const b = document.getElementById("tossReturnBanner");
+  if (b) b.classList.remove("show");
 }
 
 function renderChapterCard(ch, isFree, isUnlocked) {
