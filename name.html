@@ -4709,7 +4709,8 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
   if (preview && preview.pastVerify && preview.pastVerify.text) {
     extra += `<div class="past-verify-box"><span class="pv-tag">${escName(preview.pastVerify.tag || "✦ 이름–사주 정합성 검증")}</span><p>${preview.pastVerify.text}</p></div>`;
   }
-  if (preview && preview.cliffhanger) {
+  // 유료 열람 완료 후에는 '유료 본문 미리보기(블러)' 박스를 제거해 열람·인쇄 결과를 깔끔하게 유지한다.
+  if (!isUnlocked && preview && preview.cliffhanger) {
     extra += `<div class="cliffhanger-box"><span class="ch-badge">${escName(preview.cliffhanger.badge || "✦ 제2장~제5장 유료 본문 핵심 미리보기")}</span><div>${escapeLoose(preview.cliffhanger.visibleText || "")} <span class="cliffhanger-blur-tail">${preview.cliffhanger.blurredTail || "제2~5장에서 구체적인 해법을 확인하세요..."}</span></div></div>`;
   }
   $("freeChapterContainer").innerHTML = renderChapterCard({
