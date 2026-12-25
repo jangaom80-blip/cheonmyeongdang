@@ -2365,6 +2365,41 @@
     .manseryeok-toggle{ display:none !important; }
   }
 
+
+/* [v13] 패키지·애드온 */
+.bundle-offer-box{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;}
+.bo-row{position:relative;border:1.5px solid #d9b96a;border-radius:14px;padding:14px 14px 12px;background:linear-gradient(165deg,#fffaf0,#fbefd6);display:flex;flex-direction:column;gap:4px;}
+.bo-row.is-rec{border-width:2px;box-shadow:0 6px 18px rgba(168,36,36,.12);}
+.bo-badge{position:absolute;top:-11px;left:14px;background:#A82424;color:#FFF3D6;font-size:11.5px;font-weight:800;padding:2px 10px;border-radius:999px;}
+.bo-tag{font-size:11.5px;letter-spacing:.08em;color:#8a5a1e;font-weight:700;}
+.bo-name{font-size:16px;color:#2B2118;}
+.bo-cover{font-size:13px;color:#5b4a36;}
+.bo-price{font-size:13px;color:#3a2d1f;}
+.bo-price b{font-size:17px;color:#A82424;}
+.bo-price em{font-style:normal;color:#1a7f43;font-weight:700;margin-left:4px;}
+.bo-cta{display:inline-block;text-align:center;margin-top:6px;background:#A82424;color:#FFF3D6;font-weight:800;font-size:13.5px;padding:10px 14px;border-radius:10px;text-decoration:none;}
+.bo-note{font-size:12px;color:#7a6a56;margin:2px 2px 0;line-height:1.5;}
+.bundle-hub{border:1.5px solid #d9b96a;border-radius:14px;background:#FFFBF2;padding:14px 16px;margin:14px 0 6px;}
+.bh-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;color:#7D1717;font-size:15px;}
+.bh-head em{font-style:normal;font-size:12.5px;color:#1a7f43;font-weight:700;}
+.bh-list{list-style:none;margin:10px 0 6px;padding:0;display:flex;flex-direction:column;gap:8px;}
+.bh-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px dashed #e6d9bd;padding-top:8px;font-size:14px;color:#2B2118;}
+.bh-done{font-size:12.5px;color:#1a7f43;font-weight:700;white-space:nowrap;}
+.bh-go{display:inline-block;background:#211914;color:#F5DF98;font-size:13px;font-weight:700;padding:8px 12px;border-radius:9px;text-decoration:none;white-space:nowrap;}
+.bh-note{font-size:12px;color:#7a6a56;margin:4px 0 0;line-height:1.5;word-break:break-all;}
+.depth-addon{border:1.5px solid #d9b96a;border-radius:14px;background:linear-gradient(165deg,#211914 0%,#140F0D 100%);color:#F5EFE4;padding:18px 16px;margin:18px 0 6px;}
+.da-kicker{display:block;font-size:15px;font-weight:800;color:#F5DF98;}
+.da-head p{font-size:13px;color:#D7CCBC;margin:6px 0 12px;line-height:1.55;}
+.da-topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.da-chip{border:1px solid #8d7a55;background:transparent;color:#F5EFE4;font-size:13px;padding:8px 12px;border-radius:999px;cursor:pointer;}
+.da-chip.is-on{background:#A82424;border-color:#A82424;color:#FFF3D6;font-weight:800;}
+.da-store{width:100%;box-sizing:border-box;}
+.da-inputs{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.da-inputs input{width:100%;min-width:0;box-sizing:border-box;padding:11px 12px;border-radius:9px;border:1px solid #6b5b3f;background:#fff;color:#2B2118;font-size:14px;}
+.da-inputs button{padding:12px;border-radius:10px;border:none;background:#A82424;color:#FFF3D6;font-weight:800;font-size:14px;cursor:pointer;}
+.depth-addon-done .da-head{font-size:13px;color:#D7CCBC;}
+.depth-addon-done a{color:#F5DF98;}
+.da-note{font-size:12px;color:#a99c87;margin:6px 0 0;}
 </style>
 </head>
 <body>
@@ -2780,6 +2815,8 @@
       <button type="button" class="restore-banner-btn" onclick="printReport()">PDF로 평생 보관</button>
     </div>
 
+    <div id="bundleHubContainer"></div>
+
     <!-- [v12] 3초 소름 적중 훅 (무료 미리보기 최상단) -->
     <div id="hookCardContainer"></div>
 
@@ -2839,11 +2876,13 @@
       </div>
       <div class="report-summary-wrap" id="reportSummaryWrap"></div>
       <div id="paidChaptersContainer" class="locked-chapters-preview is-locked"></div>
+      <div class="depth-addon" id="depthAddonContainer"></div>
 
       <div class="paywall-gate" id="paywallGate">
         <div class="paywall-avatar">
           <img id="paywallMasterImg" src="data:image/jpeg;base64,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" alt="선생님" loading="eager" decoding="sync" style="object-position: 62% 18%;">
         </div>
+        <div class="bundle-offer-box" id="bundleOfferBox"></div>
         <h4 id="paywallTitle">지금부터가 진짜 핵심입니다</h4>
         <p class="paywall-desc" id="paywallDesc"></p>
         <ul class="paywall-toc" id="paywallToc"></ul>
@@ -3191,6 +3230,19 @@ const CONFIG = {
   // 단독 실행 시 상품별 전용 SHA-256 해시 코드 (서로 다른 상품 열람 차단)
   // (Cloudflare Worker 연결 시에는 서버 Secrets가 우선 검증합니다)
   SCOPED_CODE_HASHES: {"newyear": ["df27a36534f1c23c", "90d44306d0bdc1e2", "e85c2e10fcc3096c", "03c578608c50dc3f", "8416bb6e899e073d", "87c24b2be5483eaf", "c37380be16cd4b9d", "4866cc5f4fdb30f6", "af251e228290c0e3", "865d0af6cadb5098", "4313570e3056f9e3", "22cfb4a98e1e5818", "574314779ece1fdc", "ae3b5d9e18f715a2"], "lifetime": ["35efd2ca248756e6", "c8d9efc003f14ab2", "0de8377334cbb285", "6e42e32d0a551ddf", "8b1db1fa62c188a0", "e0aa1a246f897f3c", "4cc071b8e92887ad", "491dd9bc8013421d", "99975c5630ace368", "56f35098c1390aa3", "f3f02719f2d9312f", "52a9d476fbdd3493", "474ba263ddf36257", "0919078f59d7bfac"], "love": ["359899b5752ee9a5", "314fe316db500b04", "81977d5ecebcf474", "b7eecd3d486e6e33", "d8a745a4d21de5b1", "76410f80276631e3", "e47c9768a5c3237e", "cbd9667cb9f01d39", "ec81dc28238408b3", "6a6295e7cc7de127", "36f13a7e654dc3d4", "e48a32c6960baea2", "5bfd976489bf48d5", "ad1afd36ce698473"]},
+  BUNDLE_CODE_HASHES: {"bundle3": ["4039ee70178d18e7", "dfb35ccfed2bb870", "d502f4e434d5483f", "dd19119ccbc9a1db", "38d3921c619a3474", "83b2100fecaade60", "5d845184a7379b6c", "cf09fef105567cd1", "2f17bbc35d99a042", "6bab5b723f5fd34d"], "couple2": ["85f2bbd9960aa20d", "911f283482b26627", "79eb02e0b0420704", "b13803730f9eee4b", "aa776118a5550584", "38f4cc6984a5722a", "fc13be36fdb28737", "ec11710f14fbc985", "912c17c946c59393", "6b7d8cc9a696c953"], "depth1": ["56069b9bc9def78e", "2e72f917907f3504", "a496d1c12712ee30", "8f2245b07ef92938", "07a7a8018166ad0d", "fa69ea9ee28dd02c", "9c6c9c7028962e12", "fd1a066df20b8015", "e774627cda07da25", "1d40fa859c29bfb4"]},
+
+  // [v13] 패키지·애드온(스마트스토어 실제 상품 URL)
+  OFFERS: {
+    bundle3: { id: "bundle3", name: "올인원 3종 패키지", price: 12900, listPrice: 20700, discount: "38%", save: 7800,
+               entitlements: ["newyear", "lifetime", "name"], cover: "2027 신년운세 + 평생 사주 총운 + 정통 이름풀이",
+               storeUrl: "https://smartstore.naver.com/statlab/products/13977019182" },
+    couple2: { id: "couple2", name: "커플 패키지", price: 10900, listPrice: 13800, discount: "21%", save: 2900,
+               entitlements: ["love", "newyear"], cover: "속마음·연애 궁합 + 2027 신년운세",
+               storeUrl: "https://smartstore.naver.com/statlab/products/13977024155" },
+    depth1:  { id: "depth1", name: "1:1 심화 질문 추가", price: 2900,
+               storeUrl: "https://smartstore.naver.com/statlab/products/13977025868" }
+  },
 
   IMAGES: { dosa: "", halmae: "", bosal: "" }
 };
@@ -3753,7 +3805,10 @@ let state = {
   lastData: null,
   aiPreview: null,
   aiChapters: null,
-  usedCode: ""
+  usedCode: "",
+  bundle: "",
+  bundleUnlocked: [],
+  aiDepth: null
 };
 
 const VAULT_KEY = "CMD_SAVED_REPORTS_V2";
@@ -3934,6 +3989,7 @@ function initApp() {
   setupFloatingObservers();
   initReviews();
   restorePendingSessionIfAny();
+  consumeBundlePass();
   // [v10] 토스페이먼츠 테스트 결제창 복귀 배너
   handleTossReturn();
 }
@@ -4412,6 +4468,9 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
 
   document.getElementById("paidChaptersContainer").innerHTML =
     paidChapters.map(ch => renderChapterCard(ch, false, isUnlocked)).join("");
+  if (isUnlocked && state.aiDepth) {
+    document.getElementById("paidChaptersContainer").insertAdjacentHTML("beforeend", renderChapterCard(state.aiDepth, false, true));
+  }
 
   const paidEl = document.getElementById("paidChaptersContainer");
   const gateEl = document.getElementById("paywallGate");
@@ -4454,6 +4513,9 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
   // [v7] 열람 완료 후에만 다른 풀이 이어보기 업셀 배너 렌더링
   const upsellEl = document.getElementById("upsellContainer");
   if (upsellEl) upsellEl.innerHTML = isUnlocked ? buildUpsellBannerHtml(data) : "";
+  renderBundleOffer(data.product);
+  renderBundleHub(data, isUnlocked);
+  renderDepthAddon(data, isUnlocked);
 
   document.getElementById("restoreBanner").classList.toggle("show", Boolean(showRestoreBanner && !isUnlocked));
   const inappEl = document.getElementById("inappWarnBar");
@@ -6882,7 +6944,7 @@ async function tryUnlock() {
         if (json.codeNotConsumed) showFeedback("⚠ 열람 코드는 차감되지 않았습니다. 잠시 후 다시 눌러 주세요.");
         return;
       }
-      completeUnlock(json.chapters || null, rawCode);
+      completeUnlock(json.chapters || null, rawCode, { bundle: json.bundle });
       if (json.source === "ai-live" || json.source === "ai-live-parallel" || json.source === "ai-cached") {
         showFeedback("✦ AI 실시간 맞춤 5,000자 초심층 풀이가 열렸습니다!");
       }
@@ -6903,6 +6965,21 @@ async function tryUnlock() {
     return;
   }
 
+  // [v13] 번들·애드온 코드 (단독 실행 모드)
+  for (const bid of ["bundle3", "couple2"]) {
+    const bh = await sha256Short(`CMD2027::${bid}::${rawCode}`);
+    if ((CONFIG.BUNDLE_CODE_HASHES[bid] || []).includes(bh)) {
+      const off = CONFIG.OFFERS[bid];
+      if (off && off.entitlements.includes(prod)) { completeUnlock(null, rawCode, { bundle: bid }); return; }
+      errEl.textContent = `이 코드는 [${off ? off.name : bid}] 전용 코드입니다. ${off ? off.entitlements.map(x => PRODUCTS[x].name).join(" · ") : ""} 페이지에서 입력해 주세요.`;
+      return;
+    }
+  }
+  if ((CONFIG.BUNDLE_CODE_HASHES.depth1 || []).includes(await sha256Short(`CMD2027::depth1::${rawCode}`))) {
+    errEl.textContent = "이 코드는 [1:1 심화 질문 추가] 전용 코드입니다. 유료 리포트를 연 뒤 리포트 아래의 '1:1 심화 질문' 입력란에 넣어 주세요.";
+    return;
+  }
+
   // 다른 상품 코드인지 확인해 친절히 안내
   for (const other of ["newyear","lifetime","love"]) {
     if (other === prod) continue;
@@ -6916,12 +6993,17 @@ async function tryUnlock() {
   errEl.textContent = "유효하지 않은 코드입니다. 네이버 톡톡으로 받으신 상품 전용 코드를 확인해 주세요.";
 }
 
-function completeUnlock(aiChapters, usedCode) {
+function completeUnlock(aiChapters, usedCode, opts) {
   state.unlocked = true;
   state.aiChapters = aiChapters;
   state.usedCode = usedCode || state.usedCode || "";
+  if (opts && opts.bundle && CONFIG.OFFERS[opts.bundle]) {
+    state.bundle = opts.bundle;
+    state.bundleUnlocked = Array.from(new Set([...(state.bundleUnlocked || []), state.lastData.product]));
+  }
   clearPendingSession();
   renderResult(state.lastData, true, aiChapters, false, state.aiPreview);
+  if (state.bundle && CONFIG.OFFERS[state.bundle]) saveBundlePass(state.lastData.product);
   saveReportToVault(state.lastData, aiChapters, state.aiPreview, state.usedCode);
   showFeedback("✦ 잠금이 해제되어 내 보관함에 자동 저장되었습니다.");
   document.getElementById("paidChaptersContainer").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -7022,6 +7104,8 @@ function saveReportToVault(data, aiChapters, aiPreview, usedCode) {
       title: data.partner ? `${data.name} ♥ ${data.partner.name}` : `${data.name} 님`,
       sub: data.saju.lunarLabel,
       usedCode: usedCode || "",
+      bundle: state.bundle || "",
+      aiDepth: state.aiDepth || null,
       data,
       aiPreview: aiPreview || null,
       aiChapters
@@ -7069,6 +7153,9 @@ function loadFromVault(idx) {
   state.aiPreview = item.aiPreview || null;
   state.aiChapters = item.aiChapters || null;
   state.usedCode = item.usedCode || "";
+  state.bundle = item.bundle || "";
+  state.aiDepth = item.aiDepth || null;
+  state.bundleUnlocked = item.bundle ? [item.data.product] : [];
   selectProduct(item.data.product, false);
   closeVault();
   renderResult(item.data, true, item.aiChapters || null, false, state.aiPreview);
@@ -7107,6 +7194,193 @@ function fallbackCopyText(text) {
   }
 }
 
+/* =========================================================================
+   [v13] 패키지·애드온(1:1 심화 질문) · 번들 패스 (CMD_BUNDLE_PASS_V1)
+   ========================================================================= */
+const CMD_DEPTH_TOPICS = {
+  newyear: ["재물", "이직·사업", "연애·관계", "건강", "인간관계·귀인"],
+  lifetime: ["재물 그릇", "직업·사업", "연애·배우자", "건강"],
+  love: ["상대 속마음", "갈등·화해", "미래(결혼·동거)", "재물·동업"]
+};
+const BUNDLE_PASS_KEY_V13 = "CMD_BUNDLE_PASS_V1";
+
+function renderBundleOffer(product) {
+  const box = document.getElementById("bundleOfferBox");
+  if (!box) return;
+  const offers = [CONFIG.OFFERS.bundle3, CONFIG.OFFERS.couple2]
+    .filter(o => o.entitlements.indexOf(product) !== -1)
+    .sort((a, b) => b.save - a.save);
+  if (!offers.length) { box.innerHTML = ""; box.style.display = "none"; return; }
+  box.style.display = "";
+  box.innerHTML = offers.map((o, i) => `
+    <div class="bo-row ${o.id === "bundle3" ? "is-rec" : ""}">
+      ${o.id === "bundle3" ? '<span class="bo-badge">✦ 추천</span>' : ""}
+      <span class="bo-tag">✦ 패키지가 더 이득</span>
+      <strong class="bo-name">${o.name}</strong>
+      <span class="bo-cover">${o.cover}</span>
+      <span class="bo-price">단품 합계 ${o.listPrice.toLocaleString()}원 → <b>${o.price.toLocaleString()}원</b><em>${o.discount} 할인 · ${o.save.toLocaleString()}원 절약</em></span>
+      <a class="bo-cta" href="${o.storeUrl}" target="_blank" rel="noopener" onclick="markPendingBeforePay()">스마트스토어에서 ${o.name} 구매 (${o.price.toLocaleString()}원) →</a>
+    </div>`).join("") + `<p class="bo-note">코드 1개로 포함된 풀이가 모두 열립니다 · 같은 생년월일 그대로 · 스마트스토어에서 구매 후 받은 통합 코드를 아래 코드 입력란에 넣어 주세요.</p>`;
+}
+
+function bundlePageHref(pid) {
+  return pid === "name" ? "name.html?bundle=1" : `index.html?product=${pid}&bundle=1`;
+}
+
+function renderBundleHub(data, isUnlocked) {
+  const el = document.getElementById("bundleHubContainer");
+  if (!el) return;
+  if (!(isUnlocked && state.bundle && CONFIG.OFFERS[state.bundle])) { el.innerHTML = ""; el.style.display = "none"; return; }
+  const b = CONFIG.OFFERS[state.bundle];
+  el.style.display = "";
+  const done = new Set(state.bundleUnlocked || []);
+  done.add(data.product);
+  const rows = b.entitlements.map(pid => {
+    const isDone = done.has(pid) || pid === data.product;
+    const nm = pid === "name" ? "정통 성명학 이름풀이" : PRODUCTS[pid].name;
+    const btn = isDone
+      ? `<span class="bh-done">열람 완료 ✓</span>`
+      : `<a class="bh-go" href="${bundlePageHref(pid)}" onclick="saveBundlePass('${pid}')">같은 생년월일로 바로 열기 →</a>`;
+    return `<li><span class="bh-name">${nm}</span>${btn}</li>`;
+  }).join("");
+  el.innerHTML = `<section class="bundle-hub"><div class="bh-head"><span>✦ ${b.name}</span><em>${done.size}/${b.entitlements.length} 열람 완료</em></div>
+    <ul class="bh-list">${rows}</ul>
+    <p class="bh-note">통합 코드 <b>${escHtml(state.usedCode)}</b> 는 포함된 풀이 페이지에서 그대로 쓰입니다. [바로 열기]를 누르면 같은 생년월일과 코드가 자동으로 채워집니다.</p></section>`;
+}
+
+function renderDepthAddon(data, isUnlocked) {
+  const el = document.getElementById("depthAddonContainer");
+  if (!el) return;
+  if (!isUnlocked) { el.innerHTML = ""; el.style.display = "none"; return; }
+  el.style.display = "";
+  if (state.aiDepth) {
+    el.innerHTML = `<section class="depth-addon depth-addon-done"><div class="da-head">✦ 1:1 심화 질문 열람 완료 — 다른 주제가 궁금하면 <a href="${CONFIG.OFFERS.depth1.storeUrl}" target="_blank" rel="noopener">1:1 심화 질문 추가권 (+2,900원) →</a></div>
+      <p class="da-note">열린 심화 장은 위 유료 리포트 본문 맨 끝에 함께 인쇄·복사됩니다.</p></section>`;
+    return;
+  }
+  const topics = CMD_DEPTH_TOPICS[data.product] || [];
+  el.innerHTML = `<section class="depth-addon">
+    <div class="da-head"><span class="da-kicker">✦ 여기서 끝내기 아까우면 — 1:1 심화 질문 (+2,900원)</span>
+    <p>이 풀이에서 제일 궁금한 주제 딱 하나를 고르면, 그 주제만 약 1,500자로 더 깊게 풀어드립니다.</p></div>
+    <div class="da-topics">${topics.map(t => `<button type="button" class="da-chip" data-topic="${escHtml(t)}" onclick="selectDepthTopic(this)">${escHtml(t)}</button>`).join("")}</div>
+    <a class="bo-cta da-store" href="${CONFIG.OFFERS.depth1.storeUrl}" target="_blank" rel="noopener">네이버 스마트스토어에서 심화 질문 추가권 구매 (2,900원) →</a>
+    <div class="da-inputs">
+      <input type="text" id="depthQuestionInput" maxlength="120" placeholder="더 궁금한 점 한 줄 (선택 · 120자 이내)">
+      <input type="text" id="depthCodeInput" placeholder="심화 질문 코드 (DEEP-XXXX-XXXX)" onkeydown="if(event.key==='Enter'){event.preventDefault();openDepthAddon();}">
+      <button type="button" id="depthOpenBtn" onclick="openDepthAddon()">심화 풀이 열기</button>
+    </div>
+    <div class="unlock-error" id="depthError"></div>
+  </section>`;
+}
+
+function selectDepthTopic(btn) {
+  document.querySelectorAll("#depthAddonContainer .da-chip").forEach(b => b.classList.toggle("is-on", b === btn));
+}
+
+async function openDepthAddon() {
+  const errEl = document.getElementById("depthError");
+  const codeEl = document.getElementById("depthCodeInput");
+  const qEl = document.getElementById("depthQuestionInput");
+  const btn = document.getElementById("depthOpenBtn");
+  if (!errEl) return;
+  errEl.textContent = "";
+  const chip = document.querySelector("#depthAddonContainer .da-chip.is-on");
+  const topic = chip ? chip.getAttribute("data-topic") : "";
+  const rawCode = (codeEl.value || "").trim().toUpperCase();
+  if (!topic) { errEl.textContent = "심화 질문 주제를 먼저 하나 골라 주세요."; return; }
+  if (!rawCode) { errEl.textContent = "심화 질문 코드(DEEP-…)를 입력해 주세요."; return; }
+  const apiUrl = getActiveApiEndpoint();
+  if (!apiUrl) { errEl.textContent = "지금은 서버 연결이 없어 심화 질문을 열 수 없습니다."; return; }
+  btn.disabled = true;
+  const overlay = document.getElementById("loadingOverlay");
+  document.getElementById("loadingTitle").textContent = `[${topic}] 주제의 제7장 1:1 심화 풀이를 집필하는 중...`;
+  document.getElementById("loadingSub").textContent = "열람한 리포트의 사주 데이터를 근거로 약 1,500자 심화 장을 집필합니다 (약 5~10초 · 오류 시 코드 미차감).";
+  overlay.classList.add("show");
+  try {
+    const res = await fetchWithTransientRetry(`${apiUrl}/api/depth`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: state.lastData.product,
+        code: rawCode,
+        topic,
+        question: (qEl && qEl.value || "").trim().slice(0, 120),
+        birthSig: getBirthSig(state.lastData),
+        sajuPayload: buildSajuPayloadForAI(state.lastData)
+      })
+    });
+    const json = await res.json();
+    overlay.classList.remove("show");
+    btn.disabled = false;
+    if (!res.ok || !json.ok || !json.depth) {
+      errEl.textContent = json.error || "심화 질문 코드 검증에 실패했습니다.";
+      if (json.codeNotConsumed) showFeedback("⚠ 심화 질문 코드는 차감되지 않았습니다. 잠시 후 다시 눌러 주세요.");
+      return;
+    }
+    state.aiDepth = { num: json.depth.num || "제 7 장 · 1:1 심화 질문", title: json.depth.title, body: ensureSolutionBlock(json.depth.body, null), topic: json.depth.topic };
+    renderResult(state.lastData, true, state.aiChapters, false, state.aiPreview);
+    saveReportToVault(state.lastData, state.aiChapters, state.aiPreview, state.usedCode);
+    if (state.bundle) saveBundlePass(state.lastData.product);
+    showFeedback("✦ 제7장 1:1 심화 질문이 열렸습니다 — 아래 본문 끝에 추가되었습니다!");
+    setTimeout(() => { const chs = document.querySelectorAll("#paidChaptersContainer .chapter-card"); if (chs.length) chs[chs.length - 1].scrollIntoView({ behavior: "smooth", block: "start" }); }, 350);
+  } catch (err) {
+    overlay.classList.remove("show");
+    btn.disabled = false;
+    errEl.textContent = "서버 연결에 잠시 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.";
+  }
+}
+
+function loadBundlePass() {
+  try { return JSON.parse(localStorage.getItem(BUNDLE_PASS_KEY_V13) || "null"); } catch (e) { return null; }
+}
+
+function saveBundlePass(productId) {
+  try {
+    const prev = loadBundlePass() || {};
+    const pass = Object.assign({ bundle: "", code: "", savedAt: 0, unlocked: {}, indexData: null, nameData: null }, prev);
+    if (state.bundle) pass.bundle = state.bundle;
+    if (state.usedCode) pass.code = state.usedCode;
+    pass.savedAt = Date.now();
+    pass.unlocked = pass.unlocked || {};
+    pass.unlocked[productId] = true;
+    if (state.lastData) {
+      if (state.lastData.product === "name") pass.nameData = state.lastData;
+      else if (state.lastData.product !== "love") pass.indexData = state.lastData;
+    }
+    localStorage.setItem(BUNDLE_PASS_KEY_V13, JSON.stringify(pass));
+  } catch (e) {}
+}
+
+// 번들 허브의 [같은 생년월일로 바로 열기]로 들어오면 저장된 사주(또는 이름) 데이터를 복원하고 코드를 미리 채운다.
+function consumeBundlePass() {
+  let q;
+  try { q = new URLSearchParams(location.search); } catch (e) { return; }
+  if (q.get("bundle") !== "1") return;
+  const pass = loadBundlePass();
+  if (!pass || !pass.bundle || !pass.code) return;
+  if (Date.now() - (pass.savedAt || 0) > 7 * 86400000) return;
+  const offer = CONFIG.OFFERS[pass.bundle];
+  if (!offer || !offer.entitlements || offer.entitlements.indexOf(state.product) === -1) return;
+  const src = pass.indexData || pass.nameData;
+  if (!src || !src.saju) return;
+  const newData = Object.assign({}, src, { product: state.product, partner: state.product === "love" ? (src.partner || null) : null });
+  if (state.product === "love" && !newData.partner) return;
+  state.lastData = newData;
+  state.bundle = pass.bundle;
+  state.usedCode = pass.code;
+  state.unlocked = false;
+  state.aiPreview = null;
+  state.aiChapters = null;
+  state.aiDepth = null;
+  state.bundleUnlocked = Object.keys(pass.unlocked || {});
+  selectProduct(state.product, false);
+  renderResult(newData, false, null, false, null);
+  const inp = document.getElementById("unlockCodeInput");
+  if (inp) inp.value = pass.code;
+  showFeedback(`✦ ${offer.name} 코드 ${pass.code} 를 채워 두었습니다. 환불 동의 체크 후 [잠금 해제]를 눌러 주세요.`);
+  setTimeout(focusUnlockInput, 600);
+}
+
 function getCopyableReportText() {
   const sec = document.getElementById("resultSection");
   if (!sec) return "";
@@ -7119,7 +7393,8 @@ function getCopyableReportText() {
   // UI 껍데기(툴바·버튼·배너·리뷰 유도·공유 카드)는 빼고 리포트 본문만 남긴다.
   const dropSelectors = [
     ".result-top-bar", "#restoreBanner", "#inappWarnBar", "#unlockedCodeBar", "#reportToolbar",
-    "#shareCardContainer", "#upsellContainer", "#upsellBanner", "#urResultPrompt"
+    "#shareCardContainer", "#upsellContainer", "#upsellBanner", "#urResultPrompt",
+    "#bundleHubContainer", "#bundleOfferBox", "#depthAddonContainer"
   ];
   // 미결제 상태에서는 유료 제2~6장 본문(과 페이월 안내)을 절대 복사 텍스트에 넣지 않는다(무료 제1장까지만 복사).
   if (!state.unlocked) dropSelectors.push("#paidChaptersContainer", "#paywallGate", "#reportSummaryWrap");

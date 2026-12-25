@@ -2460,6 +2460,41 @@
     .hook-line details.hl-proof::details-content{ content-visibility:visible !important; display:block !important; }
     .hook-line details.hl-proof summary{ display:none !important; }
   }
+
+/* [v13] 패키지·애드온 */
+.bundle-offer-box{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;}
+.bo-row{position:relative;border:1.5px solid #d9b96a;border-radius:14px;padding:14px 14px 12px;background:linear-gradient(165deg,#fffaf0,#fbefd6);display:flex;flex-direction:column;gap:4px;}
+.bo-row.is-rec{border-width:2px;box-shadow:0 6px 18px rgba(168,36,36,.12);}
+.bo-badge{position:absolute;top:-11px;left:14px;background:#A82424;color:#FFF3D6;font-size:11.5px;font-weight:800;padding:2px 10px;border-radius:999px;}
+.bo-tag{font-size:11.5px;letter-spacing:.08em;color:#8a5a1e;font-weight:700;}
+.bo-name{font-size:16px;color:#2B2118;}
+.bo-cover{font-size:13px;color:#5b4a36;}
+.bo-price{font-size:13px;color:#3a2d1f;}
+.bo-price b{font-size:17px;color:#A82424;}
+.bo-price em{font-style:normal;color:#1a7f43;font-weight:700;margin-left:4px;}
+.bo-cta{display:inline-block;text-align:center;margin-top:6px;background:#A82424;color:#FFF3D6;font-weight:800;font-size:13.5px;padding:10px 14px;border-radius:10px;text-decoration:none;}
+.bo-note{font-size:12px;color:#7a6a56;margin:2px 2px 0;line-height:1.5;}
+.bundle-hub{border:1.5px solid #d9b96a;border-radius:14px;background:#FFFBF2;padding:14px 16px;margin:14px 0 6px;}
+.bh-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;color:#7D1717;font-size:15px;}
+.bh-head em{font-style:normal;font-size:12.5px;color:#1a7f43;font-weight:700;}
+.bh-list{list-style:none;margin:10px 0 6px;padding:0;display:flex;flex-direction:column;gap:8px;}
+.bh-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px dashed #e6d9bd;padding-top:8px;font-size:14px;color:#2B2118;}
+.bh-done{font-size:12.5px;color:#1a7f43;font-weight:700;white-space:nowrap;}
+.bh-go{display:inline-block;background:#211914;color:#F5DF98;font-size:13px;font-weight:700;padding:8px 12px;border-radius:9px;text-decoration:none;white-space:nowrap;}
+.bh-note{font-size:12px;color:#7a6a56;margin:4px 0 0;line-height:1.5;word-break:break-all;}
+.depth-addon{border:1.5px solid #d9b96a;border-radius:14px;background:linear-gradient(165deg,#211914 0%,#140F0D 100%);color:#F5EFE4;padding:18px 16px;margin:18px 0 6px;}
+.da-kicker{display:block;font-size:15px;font-weight:800;color:#F5DF98;}
+.da-head p{font-size:13px;color:#D7CCBC;margin:6px 0 12px;line-height:1.55;}
+.da-topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.da-chip{border:1px solid #8d7a55;background:transparent;color:#F5EFE4;font-size:13px;padding:8px 12px;border-radius:999px;cursor:pointer;}
+.da-chip.is-on{background:#A82424;border-color:#A82424;color:#FFF3D6;font-weight:800;}
+.da-store{width:100%;box-sizing:border-box;}
+.da-inputs{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.da-inputs input{width:100%;min-width:0;box-sizing:border-box;padding:11px 12px;border-radius:9px;border:1px solid #6b5b3f;background:#fff;color:#2B2118;font-size:14px;}
+.da-inputs button{padding:12px;border-radius:10px;border:none;background:#A82424;color:#FFF3D6;font-weight:800;font-size:14px;cursor:pointer;}
+.depth-addon-done .da-head{font-size:13px;color:#D7CCBC;}
+.depth-addon-done a{color:#F5DF98;}
+.da-note{font-size:12px;color:#a99c87;margin:6px 0 0;}
 </style>
 </head>
 <body>
@@ -2743,6 +2778,8 @@
     </div>
 
     <!-- [v12] 3초 소름 적중 훅 (무료 미리보기 최상단) -->
+    <div id="bundleHubContainer"></div>
+
     <div id="hookCardContainer"></div>
 
     <div class="result-hero-card">
@@ -2809,11 +2846,13 @@
       </div>
       <div class="report-summary-wrap" id="reportSummaryWrap"></div>
       <div id="paidChaptersContainer" class="locked-chapters-preview is-locked"></div>
+      <div class="depth-addon" id="depthAddonContainer"></div>
 
       <div class="paywall-gate" id="paywallGate">
         <div class="paywall-avatar">
           <img id="paywallMasterImg" src="" alt="백운 선생" loading="eager" decoding="sync" style="object-position: 50% 30%;">
         </div>
+        <div class="bundle-offer-box" id="bundleOfferBox"></div>
         <h4 id="paywallTitle">여기부터가 이름풀이의 진짜 핵심입니다</h4>
         <p class="paywall-desc" id="paywallDesc"></p>
         <ul class="paywall-toc" id="paywallToc"></ul>
@@ -4352,6 +4391,19 @@ const CONFIG = {
   SCOPED_CODE_HASHES: {
     name: ["019c99d1bdf795af", "83e6633869851112", "5512ac852692bae3", "9b78b00292301a93"]
   },
+  BUNDLE_CODE_HASHES: {"bundle3": ["4039ee70178d18e7", "dfb35ccfed2bb870", "d502f4e434d5483f", "dd19119ccbc9a1db", "38d3921c619a3474", "83b2100fecaade60", "5d845184a7379b6c", "cf09fef105567cd1", "2f17bbc35d99a042", "6bab5b723f5fd34d"], "couple2": ["85f2bbd9960aa20d", "911f283482b26627", "79eb02e0b0420704", "b13803730f9eee4b", "aa776118a5550584", "38f4cc6984a5722a", "fc13be36fdb28737", "ec11710f14fbc985", "912c17c946c59393", "6b7d8cc9a696c953"], "depth1": ["56069b9bc9def78e", "2e72f917907f3504", "a496d1c12712ee30", "8f2245b07ef92938", "07a7a8018166ad0d", "fa69ea9ee28dd02c", "9c6c9c7028962e12", "fd1a066df20b8015", "e774627cda07da25", "1d40fa859c29bfb4"]},
+
+  // [v13] 패키지·애드온(스마트스토어 실제 상품 URL)
+  OFFERS: {
+    bundle3: { id: "bundle3", name: "올인원 3종 패키지", price: 12900, listPrice: 20700, discount: "38%", save: 7800,
+               entitlements: ["newyear", "lifetime", "name"], cover: "2027 신년운세 + 평생 사주 총운 + 정통 이름풀이",
+               storeUrl: "https://smartstore.naver.com/statlab/products/13977019182" },
+    couple2: { id: "couple2", name: "커플 패키지", price: 10900, listPrice: 13800, discount: "21%", save: 2900,
+               entitlements: ["love", "newyear"], cover: "속마음·연애 궁합 + 2027 신년운세",
+               storeUrl: "https://smartstore.naver.com/statlab/products/13977024155" },
+    depth1:  { id: "depth1", name: "1:1 심화 질문 추가", price: 2900,
+               storeUrl: "https://smartstore.naver.com/statlab/products/13977025868" }
+  },
   BUSINESS_INFO: {
     name: "천명당 (운영: 스탯랩)",
     ceo: "장원석",
@@ -4458,7 +4510,10 @@ const state = {
   aiPreview: null,
   aiChapters: null,
   unlocked: false,
-  usedCode: ""
+  usedCode: "",
+  bundle: "",
+  bundleUnlocked: [],
+  aiDepth: null
 };
 
 function $(id) { return document.getElementById(id); }
@@ -4935,6 +4990,7 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
   const chapters = useAiCh ? aiChapters : buildLocalChapters(b, s, data).map(c => Object.assign({}, c, { num: escName(c.num), title: escName(c.title) }));
   const paidEl = $("paidChaptersContainer");
   paidEl.innerHTML = chapters.map(ch => renderChapterCard(ch, false, isUnlocked)).join("");
+  if (isUnlocked && state.aiDepth) paidEl.insertAdjacentHTML("beforeend", renderChapterCard(state.aiDepth, false, true));
   paidEl.classList.toggle("is-locked", !isUnlocked);
   const gate = $("paywallGate");
   gate.classList.toggle("hidden", !!isUnlocked);
@@ -4943,6 +4999,10 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
 
   // [v11] 유료 열람 완료 시에만: 한눈에 요약표(제2장 바로 위) + 저장·인쇄 툴바
   renderReportSummary(data, isUnlocked);
+
+  renderBundleOfferName(data);
+  renderBundleHubName(data, isUnlocked);
+  renderDepthAddonName(data, isUnlocked);
 
   // 페이월 문구
   $("paywallDesc").textContent = `${data.name} 님(${b.grids.jeong.num}수 ${b.grids.jeong.name}·보완도 ${b.comp.score}점)의 이름을 제대로 쓰려면 제2장~제5장이 필요합니다.`;
@@ -5277,7 +5337,7 @@ async function tryUnlock() {
         if (json.codeNotConsumed) showFeedback("⚠ 열람 코드는 차감되지 않았습니다. 잠시 후 다시 눌러 주세요.");
         return;
       }
-      completeUnlock(json.chapters || null, rawCode);
+      completeUnlock(json.chapters || null, rawCode, { bundle: json.bundle });
       if (json.source === "ai-live-parallel" || json.source === "ai-cached") showFeedback("✦ AI 실시간 맞춤 제2~5장 이름풀이가 열렸습니다!");
       return;
     } catch (err) {
@@ -5291,15 +5351,33 @@ async function tryUnlock() {
   // 단독 실행 모드 (해시 검증)
   const h = await sha256Short(`CMD2027::name::${rawCode}`);
   if ((CONFIG.SCOPED_CODE_HASHES.name || []).includes(h)) { completeUnlock(null, rawCode); return; }
+  // [v13] 번들·애드온 코드 (단독 실행 모드)
+  for (const bid of ["bundle3"]) {
+    const bh = await sha256Short(`CMD2027::${bid}::${rawCode}`);
+    if ((CONFIG.BUNDLE_CODE_HASHES[bid] || []).includes(bh)) { completeUnlock(null, rawCode, { bundle: bid }); return; }
+  }
+  for (const bid of ["couple2"]) {
+    const bh = await sha256Short(`CMD2027::${bid}::${rawCode}`);
+    if ((CONFIG.BUNDLE_CODE_HASHES[bid] || []).includes(bh)) { errEl.textContent = "이 코드는 [커플 패키지] 전용 코드입니다. 속마음·연애 궁합 · 2027 정미년 신년운세 페이지에서 입력해 주세요."; return; }
+  }
+  if ((CONFIG.BUNDLE_CODE_HASHES.depth1 || []).includes(await sha256Short(`CMD2027::depth1::${rawCode}`))) {
+    errEl.textContent = "이 코드는 [1:1 심화 질문 추가] 전용 코드입니다. 유료 리포트를 연 뒤 리포트 아래의 '1:1 심화 질문' 입력란에 넣어 주세요.";
+    return;
+  }
   errEl.textContent = "유효하지 않은 코드입니다. 네이버 톡톡으로 받으신 상품 전용 코드를 확인해 주세요.";
 }
 
-function completeUnlock(aiChapters, usedCode) {
+function completeUnlock(aiChapters, usedCode, opts) {
   state.unlocked = true;
   state.aiChapters = aiChapters;
   state.usedCode = usedCode || state.usedCode || "";
+  if (opts && opts.bundle && CONFIG.OFFERS[opts.bundle]) {
+    state.bundle = opts.bundle;
+    state.bundleUnlocked = Array.from(new Set([...(state.bundleUnlocked || []), "name"]));
+  }
   clearPendingSession();
   renderResult(state.lastData, true, aiChapters, false, state.aiPreview);
+  if (state.bundle && CONFIG.OFFERS[state.bundle]) saveBundlePass("name");
   saveReportToVault(state.lastData, aiChapters, state.aiPreview, state.usedCode);
   showFeedback("✦ 잠금이 해제되어 내 보관함에 자동 저장되었습니다.");
   $("paidChaptersContainer").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -5335,7 +5413,7 @@ function getVault() { try { return JSON.parse(localStorage.getItem(NAME_VAULT_KE
 function saveReportToVault(data, aiChapters, aiPreview, usedCode) {
   const vault = getVault();
   const sig = getBirthSig(data);
-  const entry = { savedAt: Date.now(), sig, name: data.name, totalStrokes: data.board.totalStrokes, score: data.board.comp.score, usedCode: usedCode || "", data, aiChapters: aiChapters || null, aiPreview: aiPreview || null, unlocked: true };
+  const entry = { savedAt: Date.now(), sig, name: data.name, totalStrokes: data.board.totalStrokes, score: data.board.comp.score, usedCode: usedCode || "", bundle: state.bundle || "", aiDepth: state.aiDepth || null, data, aiChapters: aiChapters || null, aiPreview: aiPreview || null, unlocked: true };
   const idx = vault.findIndex(v => v.sig === sig);
   if (idx >= 0) vault[idx] = entry; else vault.unshift(entry);
   if (vault.length > 12) vault.length = 12;
@@ -5361,7 +5439,7 @@ function closeVault() { $("vaultModal").classList.remove("show"); }
 function loadFromVault(i) {
   const vault = getVault(), v = vault[i];
   if (!v) return;
-  state.lastData = v.data; state.aiPreview = v.aiPreview || null; state.aiChapters = v.aiChapters || null; state.unlocked = true; state.usedCode = v.usedCode || "";
+  state.lastData = v.data; state.aiPreview = v.aiPreview || null; state.aiChapters = v.aiChapters || null; state.unlocked = true; state.usedCode = v.usedCode || ""; state.bundle = v.bundle || ""; state.aiDepth = v.aiDepth || null; state.bundleUnlocked = v.bundle ? ["name"] : [];
   closeVault();
   renderResult(v.data, true, v.aiChapters, false, v.aiPreview);
 }
@@ -5383,6 +5461,204 @@ function updateStickyForResult() {
 }
 
 /* ------------------------- 복사 / 인쇄 / 정책 모달 ------------------------- */
+/* =========================================================================
+   [v13] 패키지·애드온(1:1 심화 질문) · 번들 패스 (CMD_BUNDLE_PASS_V1) — name.html
+   ========================================================================= */
+const CMD_DEPTH_TOPICS = { name: ["개명·이름 보완", "직업·재물", "인간관계", "건강"] };
+const BUNDLE_PASS_KEY_V13 = "CMD_BUNDLE_PASS_V1";
+
+function renderBundleOfferName() {
+  const box = $("bundleOfferBox");
+  if (!box) return;
+  const off = CONFIG.OFFERS.bundle3;
+  if (!off) { box.innerHTML = ""; box.style.display = "none"; return; }
+  box.style.display = "";
+  box.innerHTML = `
+    <div class="bo-row is-rec">
+      <span class="bo-badge">✦ 추천</span>
+      <span class="bo-tag">✦ 이름풀이만 내지 말고 — 세 가지를 한 번에</span>
+      <strong class="bo-name">${off.name}</strong>
+      <span class="bo-cover">${off.cover}</span>
+      <span class="bo-price">단품 합계 ${off.listPrice.toLocaleString()}원 → <b>${off.price.toLocaleString()}원</b><em>${off.discount} 할인 · ${off.save.toLocaleString()}원 절약</em></span>
+      <a class="bo-cta" href="${off.storeUrl}" target="_blank" rel="noopener">스마트스토어에서 올인원 3종 패키지 구매 (${off.price.toLocaleString()}원) →</a>
+    </div>
+    <p class="bo-note">이름풀이 4,900원만 내지 말고 올인원 3종 12,900원 — 코드 1개로 신년운세·평생총운·이름풀이가 모두 열립니다(같은 생년월일 그대로).</p>`;
+}
+
+function bundlePageHrefName(pid) { return `index.html?product=${pid}&bundle=1`; }
+
+function renderBundleHubName(data, isUnlocked) {
+  const el = $("bundleHubContainer");
+  if (!el) return;
+  if (!(isUnlocked && state.bundle && CONFIG.OFFERS[state.bundle])) { el.innerHTML = ""; el.style.display = "none"; return; }
+  const b = CONFIG.OFFERS[state.bundle];
+  el.style.display = "";
+  const done = new Set(state.bundleUnlocked || []);
+  done.add("name");
+  const rows = b.entitlements.map(pid => {
+    const isDone = done.has(pid) || pid === "name";
+    const nm = pid === "name" ? "정통 성명학 이름풀이" : ({ newyear: "2027 정미년 신년운세", lifetime: "평생 사주 총운" }[pid] || pid);
+    const btn = isDone
+      ? `<span class="bh-done">열람 완료 ✓</span>`
+      : `<a class="bh-go" href="${bundlePageHrefName(pid)}" onclick="saveBundlePass('${pid}')">같은 생년월일로 바로 열기 →</a>`;
+    return `<li><span class="bh-name">${nm}</span>${btn}</li>`;
+  }).join("");
+  el.innerHTML = `<section class="bundle-hub"><div class="bh-head"><span>✦ ${b.name}</span><em>${done.size}/${b.entitlements.length} 열람 완료</em></div>
+    <ul class="bh-list">${rows}</ul>
+    <p class="bh-note">통합 코드 <b>${escName(state.usedCode)}</b> 는 세 페이지에서 그대로 쓰입니다. [바로 열기]를 누르면 같은 생년월일과 코드가 자동으로 채워집니다.</p></section>`;
+}
+
+function renderDepthAddonName(data, isUnlocked) {
+  const el = $("depthAddonContainer");
+  if (!el) return;
+  if (!isUnlocked) { el.innerHTML = ""; el.style.display = "none"; return; }
+  el.style.display = "";
+  if (state.aiDepth) {
+    el.innerHTML = `<section class="depth-addon depth-addon-done"><div class="da-head">✦ 1:1 심화 질문 열람 완료 — 다른 주제가 궁금하면 <a href="${CONFIG.OFFERS.depth1.storeUrl}" target="_blank" rel="noopener">1:1 심화 질문 추가권 (+2,900원) →</a></div>
+      <p class="da-note">열린 심화 장은 위 유료 리포트 본문 맨 끝에 함께 인쇄·복사됩니다.</p></section>`;
+    return;
+  }
+  const topics = CMD_DEPTH_TOPICS.name;
+  el.innerHTML = `<section class="depth-addon">
+    <div class="da-head"><span class="da-kicker">✦ 여기서 끝내기 아까우면 — 1:1 심화 질문 (+2,900원)</span>
+    <p>이 이름풀이에서 제일 궁금한 주제 딱 하나를 고르면, 그 주제만 약 1,500자로 더 깊게 풀어드립니다.</p></div>
+    <div class="da-topics">${topics.map(t => `<button type="button" class="da-chip" data-topic="${escName(t)}" onclick="selectDepthTopic(this)">${escName(t)}</button>`).join("")}</div>
+    <a class="bo-cta da-store" href="${CONFIG.OFFERS.depth1.storeUrl}" target="_blank" rel="noopener">네이버 스마트스토어에서 심화 질문 추가권 구매 (2,900원) →</a>
+    <div class="da-inputs">
+      <input type="text" id="depthQuestionInput" maxlength="120" placeholder="더 궁금한 점 한 줄 (선택 · 120자 이내)">
+      <input type="text" id="depthCodeInput" placeholder="심화 질문 코드 (DEEP-XXXX-XXXX)" onkeydown="if(event.key==='Enter'){event.preventDefault();openDepthAddonName();}">
+      <button type="button" id="depthOpenBtn" onclick="openDepthAddonName()">심화 풀이 열기</button>
+    </div>
+    <div class="unlock-error" id="depthError"></div>
+  </section>`;
+}
+
+function selectDepthTopic(btn) {
+  document.querySelectorAll("#depthAddonContainer .da-chip").forEach(b => b.classList.toggle("is-on", b === btn));
+}
+
+async function openDepthAddonName() {
+  const errEl = $("depthError"), codeEl = $("depthCodeInput"), qEl = $("depthQuestionInput"), btn = $("depthOpenBtn");
+  if (!errEl) return;
+  errEl.textContent = "";
+  const chip = document.querySelector("#depthAddonContainer .da-chip.is-on");
+  const topic = chip ? chip.getAttribute("data-topic") : "";
+  const rawCode = (codeEl.value || "").trim().toUpperCase();
+  if (!topic) { errEl.textContent = "심화 질문 주제를 먼저 하나 골라 주세요."; return; }
+  if (!rawCode) { errEl.textContent = "심화 질문 코드(DEEP-…)를 입력해 주세요."; return; }
+  const apiUrl = getActiveApiEndpoint();
+  if (!apiUrl) { errEl.textContent = "지금은 서버 연결이 없어 심화 질문을 열 수 없습니다."; return; }
+  btn.disabled = true;
+  const overlay = $("loadingOverlay");
+  $("loadingTitle").textContent = `[${topic}] 주제의 1:1 심화 이름풀이를 집필하는 중...`;
+  $("loadingSub").textContent = "열람한 이름풀이의 데이터를 근거로 약 1,500자 심화 장을 집필합니다 (약 5~10초 · 오류 시 코드 미차감).";
+  overlay.classList.add("show");
+  try {
+    const res = await fetchWithTransientRetry(`${apiUrl}/api/depth`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product: "name",
+        code: rawCode,
+        topic,
+        question: (qEl && qEl.value || "").trim().slice(0, 120),
+        birthSig: getBirthSig(state.lastData),
+        sajuPayload: buildNamePayload(state.lastData)
+      })
+    });
+    const json = await res.json();
+    overlay.classList.remove("show");
+    btn.disabled = false;
+    if (!res.ok || !json.ok || !json.depth) {
+      errEl.textContent = json.error || "심화 질문 코드 검증에 실패했습니다.";
+      if (json.codeNotConsumed) showFeedback("⚠ 심화 질문 코드는 차감되지 않았습니다. 잠시 후 다시 눌러 주세요.");
+      return;
+    }
+    state.aiDepth = { num: json.depth.num || "제 6 장 · 1:1 심화 질문", title: json.depth.title, body: ensureSolutionBlockName(json.depth.body), topic: json.depth.topic };
+    renderResult(state.lastData, true, state.aiChapters, false, state.aiPreview);
+    saveReportToVault(state.lastData, state.aiChapters, state.aiPreview, state.usedCode);
+    if (state.bundle) saveBundlePass("name");
+    showFeedback("✦ 제6장 1:1 심화 질문이 열렸습니다 — 아래 본문 끝에 추가되었습니다!");
+    setTimeout(() => { const chs = document.querySelectorAll("#paidChaptersContainer .chapter-card"); if (chs.length) chs[chs.length - 1].scrollIntoView({ behavior: "smooth", block: "start" }); }, 350);
+  } catch (err) {
+    overlay.classList.remove("show");
+    btn.disabled = false;
+    errEl.textContent = "서버 연결에 잠시 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.";
+  }
+}
+
+function ensureSolutionBlockName(html) {
+  return (window.ensureSolutionBlock ? ensureSolutionBlock(html) : html);
+}
+
+function loadBundlePass() {
+  try { return JSON.parse(localStorage.getItem(BUNDLE_PASS_KEY_V13) || "null"); } catch (e) { return null; }
+}
+
+function saveBundlePass(productId) {
+  try {
+    const prev = loadBundlePass() || {};
+    const pass = Object.assign({ bundle: "", code: "", savedAt: 0, unlocked: {}, indexData: null, nameData: null }, prev);
+    if (state.bundle) pass.bundle = state.bundle;
+    if (state.usedCode) pass.code = state.usedCode;
+    pass.savedAt = Date.now();
+    pass.unlocked = pass.unlocked || {};
+    pass.unlocked[productId] = true;
+    if (state.lastData && state.lastData.board) pass.nameData = state.lastData;
+    localStorage.setItem(BUNDLE_PASS_KEY_V13, JSON.stringify(pass));
+  } catch (e) {}
+}
+
+function consumeBundlePassName() {
+  let q;
+  try { q = new URLSearchParams(location.search); } catch (e) { return; }
+  if (q.get("bundle") !== "1") return;
+  const pass = loadBundlePass();
+  if (!pass || !pass.bundle || !pass.code) return;
+  if (Date.now() - (pass.savedAt || 0) > 7 * 86400000) return;
+  const offer = CONFIG.OFFERS[pass.bundle];
+  if (!offer || !offer.entitlements || offer.entitlements.indexOf("name") === -1) return;
+  // 1) 이미 이름풀이 데이터(nameData)가 있으면 그대로 복원 + 코드 미리 채움
+  if (pass.nameData && pass.nameData.board) {
+    const d = pass.nameData;
+    state.lastData = d; state.aiPreview = null; state.aiChapters = null; state.aiDepth = null;
+    state.bundle = pass.bundle; state.usedCode = pass.code; state.unlocked = false;
+    state.bundleUnlocked = Object.keys(pass.unlocked || {});
+    if (d.parsed) state.parsed = { ok: true, surnameKo: d.parsed.surnameKo, givenKo: d.parsed.givenKo, syllables: d.board.sel.map(x => ({ syl: x.syl, role: x.role })) };
+    state.sel = d.board.sel.map(x => Object.assign({ panelOpen: false, manualOpen: false }, x));
+    state.gender = d.gender; state.cal = d.cal;
+    $("nameInput").value = d.name;
+    renderResult(d, false, null, false, null);
+    const inp = $("unlockCodeInput"); if (inp) inp.value = pass.code;
+    showFeedback(`✦ ${offer.name} 코드 ${pass.code} 를 채워 두었습니다. 환불 동의 체크 후 [잠금 해제]를 눌러 주세요.`);
+    setTimeout(focusUnlockInputName, 600);
+    return;
+  }
+  // 2) index.html에서 넘어온 경우: 이름·생년월일 폼을 미리 채워 두고, 한자 선택 후 진행하도록 안내
+  const src = pass.indexData;
+  if (!src || !src.saju) return;
+  try {
+    $("nameInput").value = src.name || "";
+    const yEl = $("birthYear"), mEl = $("birthMonth"), dEl = $("birthDay");
+    if (yEl && src.saju.sy) yEl.value = String(src.saju.sy);
+    if (mEl && src.saju.sm) mEl.value = String(src.saju.sm);
+    syncDaySelect(dEl, getExactMaxDays(src.saju.sy, src.saju.sm, "solar", false), src.saju.sd);
+    if (dEl && src.saju.sd) dEl.value = String(src.saju.sd);
+    if ($("birthTime") && src.hr) $("birthTime").value = src.hr;
+    state.gender = src.gender || "F"; state.cal = src.cal || "solar";
+    $("genderF").classList.toggle("active", state.gender === "F"); $("genderM").classList.toggle("active", state.gender === "M");
+    $("calSolar").classList.toggle("active", state.cal === "solar"); $("calLunar").classList.toggle("active", state.cal === "lunar");
+    if (typeof syncNameInput === "function") syncNameInput();
+    state.bundle = pass.bundle; state.usedCode = pass.code;
+    showFeedback(`✦ ${offer.name} — 이름·생년월일을 채워 두었습니다. 한자(또는 획수)를 고르고 제1장을 연 뒤, 코드 ${pass.code} 로 잠금 해제해 주세요.`);
+  } catch (e) {}
+}
+
+function focusUnlockInputName() {
+  const el = $("unlockCodeInput");
+  if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => el.focus(), 420); }
+}
+
 function getCopyableReportText() {
   const d = state.lastData;
   if (!d) return "";
@@ -5516,6 +5792,7 @@ function initApp() {
     if (q.get("name")) { $("nameInput").value = q.get("name"); syncNameInput(); }
   } catch (e) {}
   restorePendingSessionIfAny();
+  consumeBundlePassName();
   // [v10] 토스페이먼츠 테스트 결제창 복귀 배너
   handleTossReturn();
 }
