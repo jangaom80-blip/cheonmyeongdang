@@ -2069,6 +2069,218 @@
     .vault-btn { font-size: 12.5px; padding: 8px 9px; }
   }
 
+  /* =====================================================================
+     [v11] 유료 리포트 저장·인쇄 툴바 & 한눈에 요약표 (2026-12-25)
+     - 유료 열람 완료(isUnlocked) 시에만 노출
+     - @media print 에서는 원국 차트 + 한눈에 요약표 + 제1~6장만 깔끔하게 인쇄
+     ===================================================================== */
+  .report-toolbar {
+    display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin: 0 0 16px; padding: 16px 18px; border-radius: 16px;
+    background: linear-gradient(135deg, #241C17 0%, #16110E 100%);
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    box-shadow: 0 12px 28px rgba(45, 34, 18, 0.2);
+  }
+  .report-toolbar.show { display: flex; }
+  .report-toolbar-info { flex: 1 1 260px; min-width: 0; }
+  .report-toolbar-info strong {
+    display: block; font-family: var(--font-serif); font-size: 16.5px; color: #F5DF98; line-height: 1.45;
+  }
+  .report-toolbar-info span {
+    display: block; margin-top: 3px; font-size: 12.4px; color: #D7CCBC; line-height: 1.6; word-break: keep-all;
+  }
+  .report-toolbar-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rt-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 46px; padding: 12px 18px; border-radius: 10px; cursor: pointer;
+    font-family: var(--font-sans); font-size: 14px; font-weight: 800; line-height: 1.25;
+    border: 1px solid transparent; transition: transform .15s, background .15s, box-shadow .15s;
+    white-space: nowrap;
+  }
+  .rt-btn:active { transform: translateY(1px); }
+  .rt-btn-primary {
+    background: linear-gradient(135deg, #E3BE4E 0%, #B8892B 100%); color: #1A130C;
+    border-color: rgba(245, 223, 152, 0.65); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  }
+  .rt-btn-primary:hover { background: linear-gradient(135deg, #EECA5C 0%, #C4952F 100%); }
+  .rt-btn-copy {
+    background: rgba(255, 255, 255, 0.08); color: #F5DF98; border-color: rgba(245, 223, 152, 0.55);
+  }
+  .rt-btn-copy:hover { background: rgba(245, 223, 152, 0.16); }
+  .rt-btn-copy.is-done {
+    background: #166534; color: #DCFCE7; border-color: #86EFAC;
+  }
+
+  .report-summary-wrap { display: none; margin: 0 0 20px; }
+  .report-summary-wrap.show { display: block; }
+  .oneglance-card {
+    position: relative; overflow: hidden;
+    background: #FFFFFF; border: 1.5px solid rgba(166, 124, 36, 0.5); border-radius: 18px;
+    padding: 24px 22px 20px; box-shadow: 0 12px 32px rgba(45, 34, 18, 0.09);
+  }
+  .oneglance-card::before {
+    content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #A82424 0%, #C2912B 50%, #A82424 100%);
+  }
+  .og-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .og-kicker { display: block; font-size: 11px; letter-spacing: 0.16em; color: #8C6314; font-weight: 800; }
+  .og-title {
+    font-family: var(--font-serif); font-size: clamp(19px, 2.6vw, 22px); font-weight: 900;
+    color: #1F1B18; line-height: 1.38; margin-top: 3px;
+  }
+  .og-badge {
+    display: inline-block; padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+    background: #A82424; color: #FFF7E4; font-size: 12px; font-weight: 800;
+  }
+  .og-sub { font-size: 13px; color: #5E5347; line-height: 1.68; margin-bottom: 14px; word-break: keep-all; }
+  .og-sub strong { color: #7D1717; }
+  .og-pill {
+    display: inline-block; padding: 1px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; line-height: 1.55; white-space: nowrap; letter-spacing: 0.01em;
+  }
+  .og-pill.good { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+  .og-pill.flat { background: #FEF3C7; color: #8A5A08; border: 1px solid #F2D48A; }
+  .og-pill.warn { background: #FDECEB; color: #9E1F1F; border: 1px solid #EFA7A2; }
+
+  /* 신년운세 · 12개월 흐름 */
+  .og-month-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .og-month {
+    min-width: 0; text-align: center; padding: 10px 6px 9px; border-radius: 12px;
+    background: #FFFDF7; border: 1px solid rgba(166, 124, 36, 0.32);
+  }
+  .og-month.is-good { background: #F0FDF4; border-color: #86D6A6; }
+  .og-month.is-warn { background: #FEF2F2; border-color: #F2A29B; }
+  .og-month .om-top { display: flex; align-items: baseline; justify-content: center; gap: 4px; }
+  .og-month .om-m { font-family: var(--font-serif); font-size: 15.5px; font-weight: 900; color: #1F1B18; }
+  .og-month .om-gz { font-family: var(--font-serif); font-size: 12.5px; font-weight: 700; color: #7A5410; }
+  .og-month .om-score { font-size: 10.8px; color: #6E6256; margin: 4px 0 5px; white-space: nowrap; }
+  .og-month .om-key { font-size: 11px; line-height: 1.45; color: #3D352D; word-break: keep-all; margin-top: 6px; }
+
+  /* 평생총운 · 10년 대운 타임라인 */
+  .og-daeun-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .og-daeun {
+    min-width: 0; text-align: center; padding: 10px 6px 9px; border-radius: 12px;
+    background: #FFFDF7; border: 1px solid rgba(166, 124, 36, 0.32);
+  }
+  .og-daeun.is-good { background: #F0FDF4; border-color: #86D6A6; }
+  .og-daeun.is-warn { background: #FEF2F2; border-color: #F2A29B; }
+  .og-daeun.is-peak { box-shadow: inset 0 0 0 2px #C2912B; }
+  .og-daeun.is-current { background: #231C17; border-color: #A82424; }
+  .og-daeun .od-age { font-size: 11.2px; font-weight: 800; color: #3D352D; white-space: nowrap; }
+  .og-daeun .od-gz { font-family: var(--font-serif); font-size: 19px; font-weight: 900; color: #1F1B18; line-height: 1.35; }
+  .og-daeun .od-score { font-size: 11px; color: #6E6256; margin: 4px 0 3px; }
+  .og-daeun .od-phase { font-size: 10.6px; color: #5E5347; line-height: 1.4; word-break: keep-all; }
+  .og-daeun.is-current .od-age, .og-daeun.is-current .od-score { color: #F5DF98; }
+  .og-daeun.is-current .od-gz { color: #FFFFFF; }
+  .og-daeun.is-current .od-phase { color: #D7CCBC; }
+
+  /* 연애궁합 · 두 사람 비교표 */
+  .og-compare {
+    border: 1px solid rgba(166, 124, 36, 0.3); border-radius: 12px; overflow: hidden; margin-bottom: 14px;
+  }
+  .og-cmp-row {
+    display: grid; grid-template-columns: 0.85fr 1.15fr 1.15fr; gap: 6px; align-items: center;
+    padding: 8px 10px; border-top: 1px solid rgba(166, 124, 36, 0.18); font-size: 12.4px; color: #2B241E; line-height: 1.5;
+  }
+  .og-cmp-row > span { min-width: 0; word-break: keep-all; }
+  .og-cmp-row.og-cmp-head {
+    border-top: none; background: #2A211A; color: #F5DF98; font-weight: 800; font-size: 12px;
+  }
+  .og-cmp-row.og-cmp-head > span:not(:first-child) { color: #FFFFFF; }
+  .og-cmp-row .oc-label { font-weight: 800; color: #7A5410; }
+  .og-cmp-row .oc-a { color: #1F1B18; font-weight: 600; }
+  .og-cmp-row .oc-b { color: #8C1A1A; font-weight: 600; }
+  .og-cmp-row.is-alt { background: #FAF5E8; }
+  .og-comp-notes { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+  .og-comp-notes li {
+    position: relative; padding: 8px 12px 8px 26px; border-radius: 10px; background: #FAF6EC;
+    border: 1px solid rgba(166, 124, 36, 0.22); font-size: 12.4px; line-height: 1.6; color: #2B241E; word-break: keep-all;
+  }
+  .og-comp-notes li::before { content: "◆"; position: absolute; left: 11px; top: 9px; font-size: 9px; color: #B06A12; }
+  .og-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .og-metric { background: #FFFDF7; border: 1px solid rgba(166, 124, 36, 0.28); border-radius: 10px; padding: 9px 9px 8px; }
+  .og-metric .omet-name { font-size: 10.8px; color: #5E5347; line-height: 1.35; word-break: keep-all; min-height: 28px; }
+  .og-metric .omet-val { font-family: var(--font-serif); font-size: 17px; font-weight: 900; color: #1F1B18; }
+  .og-metric .omet-val small { font-size: 10px; font-weight: 700; color: #6E6256; margin-left: 1px; }
+  .og-metric .omet-bar { height: 6px; border-radius: 999px; background: rgba(45, 34, 18, 0.1); overflow: hidden; margin-top: 5px; }
+  .og-metric .omet-bar > i { display: block; height: 100%; border-radius: 999px; background: #C28A2E; }
+  .og-metric.is-high .omet-val { color: #166534; }
+  .og-metric.is-high .omet-bar > i { background: #15803D; }
+  .og-metric.is-low .omet-val { color: #9E1F1F; }
+  .og-metric.is-low .omet-bar > i { background: #B53838; }
+
+  .og-note { margin-top: 12px; font-size: 11.6px; color: #6E6256; line-height: 1.62; word-break: keep-all; }
+
+  @media (max-width: 680px) {
+    .report-toolbar { padding: 15px 14px; }
+    .report-toolbar-btns { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .rt-btn { padding: 12px 8px; font-size: 13px; white-space: normal; text-align: center; }
+    .oneglance-card { padding: 20px 14px 16px; }
+    .og-month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .og-daeun-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .og-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .og-metric:last-child { grid-column: 1 / -1; }
+    .og-cmp-row { grid-template-columns: 0.8fr 1.1fr 1.1fr; padding: 8px 8px; font-size: 11.6px; gap: 5px; }
+  }
+
+  /* 인쇄·PDF 저장 전용 (A4) — 원국 차트 + 한눈에 요약표 + 제1~6장만 */
+  @page { size: A4; margin: 13mm 11mm; }
+  @media print {
+    html, body { background: #FFF !important; color: #111 !important; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 11pt; }
+    .iljin-bar, .site-header, .mobile-nav-strip, .hero, #catalogSection, #formSection,
+    .editorial-why-section, .ur-section, .faq-section, .site-footer, .live-toast, .feedback-toast, .mobile-sticky-cta,
+    .modal-backdrop, .loading-overlay, .result-top-bar, .restore-banner, .inapp-warn-bar, .unlocked-code-bar,
+    #paywallGate, .paywall-gate, #upsellContainer, #urResultPrompt, #reportToolbar, #factBombContainer,
+    #shareCardContainer, .toss-return-banner { display: none !important; }
+    .result-section { display: block !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    .paywall-wrapper { position: static !important; }
+    .locked-chapters-preview.is-locked { display: none !important; filter: none !important; opacity: 1 !important; max-height: none !important; }
+    .result-hero-card, .partner-pillars-card, .oneglance-card, .chapter-card {
+      background: #FFF !important; color: #111 !important; border: 1px solid #B5B5B5 !important;
+      box-shadow: none !important; border-radius: 8px !important;
+    }
+    .result-hero-card { break-inside: avoid; page-break-inside: avoid; margin-bottom: 7mm !important; }
+    .result-hero-top { background: #FFF !important; color: #111 !important; border-bottom: 1px solid #CCC !important; }
+    .result-hero-meta h3, .result-hero-meta p, .result-hero-meta .badge { color: #111 !important; background: transparent !important; border-color: #999 !important; }
+    .pillar-col, .oh-item, .chart-box, .ms-box, .daeun-cell, .natal-deep-box, .partner-pillars-card {
+      background: #FFF !important; color: #111 !important; border: 1px solid #CCC !important; box-shadow: none !important;
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .pillar-col.day-master, .daeun-cell.current { background: #FAFAFA !important; color: #111 !important; }
+    .daeun-cell.current .daeun-age, .daeun-cell.current .daeun-gz, .daeun-cell.current .daeun-kr { color: #111 !important; }
+    .chapter-prose, .chapter-prose p, .result-hero-meta h3, .chapter-header h4, .daeun-gz, .og-title, .og-sub { color: #111 !important; }
+    .chapter-prose strong, .chapter-num, .pillars-title, .ms-box .val, .og-sub strong { color: #7A1A1A !important; background: none !important; }
+    .highlight-quote, .past-verify-box, .cliffhanger-box { background: #F8F5EE !important; color: #222 !important; border-color: #999 !important; }
+    .sol-box { background: #FFF !important; border: 1px solid #999 !important; box-shadow: none !important; break-inside: avoid; page-break-inside: avoid; }
+    .sol-table-wrap, .chart-box, .og-compare, .og-month-grid, .og-daeun-grid, .og-metrics, .og-comp-notes, .oneglance-card {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    /* 긴 챕터는 페이지를 넘어 자연스럽게 이어지고, 제목만 페이지 끝에 남지 않게 */
+    .chapter-card {
+      break-inside: auto !important; page-break-inside: auto !important;
+      margin: 0 0 7mm !important; padding: 3mm 0 0 !important;
+      border: none !important; border-top: 1.6px solid #8C6314 !important; border-radius: 0 !important;
+    }
+    .chapter-header { break-after: avoid; page-break-after: avoid; break-inside: avoid; page-break-inside: avoid; }
+    .chapter-prose { font-size: 11pt !important; line-height: 1.88 !important; }
+    .chapter-prose p { margin-bottom: 3.2mm !important; orphans: 2; widows: 2; }
+    .sol-table thead th { background: #EEE !important; color: #111 !important; }
+    .sol-table tbody td { background: #FFF !important; color: #111 !important; }
+    .sol-table tbody tr:nth-child(even) td { background: #F7F7F7 !important; }
+    .sol-table tbody td strong { color: #7A1A1A !important; }
+    .og-month, .og-daeun, .og-metric { background: #FFF !important; }
+    .og-month.is-good, .og-daeun.is-good { background: #F3FAF5 !important; }
+    .og-month.is-warn, .og-daeun.is-warn { background: #FDF3F2 !important; }
+    .og-daeun.is-current { background: #F2F2F2 !important; border-color: #666 !important; }
+    .og-daeun.is-current .od-age, .og-daeun.is-current .od-gz, .og-daeun.is-current .od-score, .og-daeun.is-current .od-phase { color: #111 !important; }
+    .og-cmp-row.og-cmp-head { background: #EEE !important; color: #111 !important; }
+    .og-cmp-row.og-cmp-head > span { color: #111 !important; }
+    .og-cmp-row.is-alt { background: #F7F7F7 !important; }
+    .og-badge { background: #FFF !important; color: #7A1A1A !important; border: 1px solid #999 !important; }
+    a { color: inherit !important; text-decoration: none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -2527,6 +2739,18 @@
 
     <!-- 제2장~제6장 유료 영역 + 페이월 -->
     <div class="paywall-wrapper">
+      <!-- [v11] 유료 열람 완료 시에만 노출되는 저장·인쇄 툴바와 한눈에 요약표 -->
+      <div class="report-toolbar" id="reportToolbar" aria-label="유료 리포트 저장 및 인쇄">
+        <div class="report-toolbar-info">
+          <strong>✦ 유료 감명서 전체를 내 것으로 소장하세요</strong>
+          <span>원국 차트 · 한눈에 요약표 · 제1~6장 전체가 한 파일로 깔끔하게 인쇄·저장됩니다.</span>
+        </div>
+        <div class="report-toolbar-btns">
+          <button type="button" class="rt-btn rt-btn-primary" id="rtPrintBtn" onclick="printReport()">📄 PDF 저장 / 인쇄하기</button>
+          <button type="button" class="rt-btn rt-btn-copy" id="rtCopyBtn" onclick="copyReport()">📋 전체 리포트 복사</button>
+        </div>
+      </div>
+      <div class="report-summary-wrap" id="reportSummaryWrap"></div>
       <div id="paidChaptersContainer" class="locked-chapters-preview is-locked"></div>
 
       <div class="paywall-gate" id="paywallGate">
@@ -4078,6 +4302,9 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
     document.getElementById("unlockError").textContent = "";
   }
 
+  // [v11] 유료 열람 완료 시에만: 한눈에 요약표(제2장 바로 위) + 저장·인쇄 툴바
+  renderReportSummary(data, isUnlocked);
+
   // [v7] 열람 완료 후에만 다른 풀이 이어보기 업셀 배너 렌더링
   const upsellEl = document.getElementById("upsellContainer");
   if (upsellEl) upsellEl.innerHTML = isUnlocked ? buildUpsellBannerHtml(data) : "";
@@ -4571,6 +4798,167 @@ function buildLoveBlueprint(data) {
   const wealthSyn = (met[4] ? met[4].val : comp.avg) >= 72 ? "함께 모은 돈이 버는 이상으로 불어나는 재물 시너지 — 공동 적립·공동명의 유리"
     : (met[4] ? met[4].val : comp.avg) >= 58 ? "절반 성공 — 공동 통장·공동 지출 상한을 정하면 안정" : "재물 합은 낮음 — 돈 관리 주도권을 한 사람에게 몰지 말고 분리 계좌 유지";
   return { comp, dm, db, pdm, pdb, firstMover, footer, patternTitle, patternWhy, trigger, coolHours, opener, openerName, forbidden, steps, openers, coupleMonths, goodMonths, badMonths, marriage, biz, wealthSyn };
+}
+
+/* ---------- ④ [v11] 유료 리포트 한눈에 요약표 (열람 완료 시 제2장 바로 위에 표시) ---------- */
+function renderReportSummary(data, isUnlocked) {
+  const wrap = document.getElementById("reportSummaryWrap");
+  const bar = document.getElementById("reportToolbar");
+  if (!wrap || !bar) return;
+  wrap.classList.toggle("show", Boolean(isUnlocked));
+  bar.classList.toggle("show", Boolean(isUnlocked));
+  const cp = document.getElementById("rtCopyBtn");
+  if (cp) { cp.textContent = "📋 전체 리포트 복사"; cp.classList.remove("is-done"); }
+  if (!isUnlocked) { wrap.innerHTML = ""; return; }
+  wrap.innerHTML = buildReportSummaryHtml(data);
+}
+
+function buildReportSummaryHtml(data) {
+  if (!data || !data.saju) return "";
+  if (data.product === "newyear") return buildNewyearGlanceHtml(data);
+  if (data.product === "lifetime") return buildLifetimeGlanceHtml(data);
+  if (data.product === "love" && data.partner) return buildLoveGlanceHtml(data);
+  return "";
+}
+
+/* 신년운세: 2027 정미년 12개월(辛丑~壬子) 흐름 배지 */
+function newyearFlowVerdict(r) {
+  const caution = r.chung || r.gisinHit;
+  if (r.score <= 66) return { key: "warn", label: "주의" };
+  if (caution) return r.score <= 74 ? { key: "warn", label: "주의" } : { key: "flat", label: "평" };
+  if (r.score >= 78) return { key: "good", label: "길" };
+  return { key: "flat", label: "평" };
+}
+function newyearMonthKeyword(r, board) {
+  const base = String(TEN_GOD_PLAY[r.ten] || "").split(",")[0].split("·")[0].trim();
+  let tail = "";
+  if (r.hap) tail = "합(合) 기운";
+  else if (r.chung) tail = "충(沖) 주의";
+  else if (r.gisinHit) tail = "기신 주의";
+  const money = board.moneyIn.some(x => x.m === r.m) ? "돈 IN"
+    : board.moneyLeak.some(x => x.m === r.m) ? "돈 OUT" : "";
+  return [base, money, tail].filter(Boolean).slice(0, 2).join(" · ");
+}
+function buildNewyearGlanceHtml(data) {
+  const s = data.saju;
+  const b = buildNewyearBoard(s);
+  const yongName = EL_META[s.yongsin].name, giName = EL_META[s.gisin].name, heeName = EL_META[s.heesin].name;
+  const cells = b.rows.map(r => {
+    const v = newyearFlowVerdict(r);
+    return `
+      <div class="og-month is-${v.key}">
+        <div class="om-top"><span class="om-m">${r.m}월</span><span class="om-gz">${r.gz}</span></div>
+        <span class="og-pill ${v.key}">${v.label}</span>
+        <div class="om-score">${r.score}점 · ${r.ten}</div>
+        <div class="om-key">${newyearMonthKeyword(r, b)}</div>
+      </div>`;
+  }).join("");
+  return `
+    <section class="oneglance-card" id="oneGlanceSummary" aria-label="2027 정미년 12개월 흐름 한눈에 보기">
+      <div class="og-head">
+        <div>
+          <span class="og-kicker">ONE-GLANCE SUMMARY · 2027 정미년</span>
+          <h4 class="og-title">2027 정미년 12개월 흐름 한눈에 보기</h4>
+        </div>
+        <span class="og-badge">최고 ${b.best.m}월(${b.best.gz}) · 주의 ${b.worst.m}월(${b.worst.gz})</span>
+      </div>
+      <p class="og-sub">1월 <strong>辛丑</strong>부터 12월 <strong>壬子</strong>까지 12개월 월건(月建)을 ${escHtml(data.name)} 님의 일간·용신(<strong>${yongName}</strong>)·희신(${heeName})·기신(${giName})·일지 합(合)·충(沖)에 대조해 흐름을 냈습니다. <span class="og-pill good">길</span>은 밀고 나갈 달 · <span class="og-pill flat">평</span>은 정비의 달 · <span class="og-pill warn">주의</span>는 지갑과 말을 닫을 달입니다.</p>
+      <div class="og-month-grid">${cells}</div>
+      <p class="og-note">흐름 판정: 78점 이상(용신·희신·합 우세) = 길 · 66점 이하 또는 충(沖)·기신이 겹치면서 74점 이하 = 주의 · 그 외 = 평. 월건은 1월 辛丑 → 12월 壬子이며, 점수와 키워드는 원국 간지와 월건의 오행 상생·합충을 계산한 값입니다.</p>
+    </section>`;
+}
+
+/* 평생총운: 10년 대운 타임라인 */
+function daeunHarmonyVerdict(d, s) {
+  if (d.elB === s.gisin || d.elS === s.gisin) return { key: "warn", label: "기신 주의" };
+  if (d.elB === s.yongsin || d.elS === s.yongsin) return { key: "good", label: "용신 만남" };
+  if (d.elB === s.heesin || d.elS === s.heesin) return { key: "good", label: "희신 보조" };
+  return { key: "flat", label: "중립" };
+}
+function buildLifetimeGlanceHtml(data) {
+  const s = data.saju;
+  const bp = buildLifetimeBlueprint(s);
+  const yongName = EL_META[s.yongsin].name, giName = EL_META[s.gisin].name, heeName = EL_META[s.heesin].name;
+  const cells = bp.scored.map(d => {
+    const h = daeunHarmonyVerdict(d, s);
+    const isPeak = d.ageStart === bp.peak.ageStart;
+    const phaseShort = isPeak ? "👑 황금 전성기" : d.phase === "훈련·방어기(꺾이는 대운)" ? "훈련·방어기" : d.phase;
+    return `
+      <div class="og-daeun is-${h.key}${isPeak ? " is-peak" : ""}${d.isCurrent ? " is-current" : ""}">
+        <div class="od-age">${d.ageStart}~${d.ageEnd}세${d.isCurrent ? " ★" : ""}</div>
+        <div class="od-gz">${d.gz}</div>
+        <span class="og-pill ${h.key}">${h.label}</span>
+        <div class="od-score">${d.score}점 · ${d.kr}</div>
+        <div class="od-phase">${phaseShort}</div>
+      </div>`;
+  }).join("");
+  return `
+    <section class="oneglance-card" id="oneGlanceSummary" aria-label="평생 10년 대운 타임라인">
+      <div class="og-head">
+        <div>
+          <span class="og-kicker">ONE-GLANCE SUMMARY · 평생 대운</span>
+          <h4 class="og-title">평생 10년 대운 타임라인</h4>
+        </div>
+        <span class="og-badge">👑 황금 대운 ${bp.peak.ageStart}~${bp.peak.ageEnd}세(${bp.peak.gz})</span>
+      </div>
+      <p class="og-sub">대운수 <strong>${s.daeun.startAge}세</strong> 시작(${s.daeun.dirLabel}) 기준으로 10년 대운마다 용신(<strong>${yongName}</strong>)·희신(${heeName})·기신(${giName})이 얼마나 들어오는지 점수로 풀어낸 타임라인입니다. 돈 그릇은 <strong>${bp.grade.label}(${bp.vessel}점)</strong> · 커리어는 ${bp.track.split("(")[0].trim()}. <span class="og-pill good">용신·희신</span> <span class="og-pill flat">중립</span> <span class="og-pill warn">기신 주의</span> · <span style="color:#7D1717;font-weight:700">★ 현재 대운</span></p>
+      <div class="og-daeun-grid">${cells}</div>
+      <p class="og-note">대운 조화 판정: 대운 간지의 오행이 용신과 만나면 용신 만남 · 희신이면 희신 보조 · 기신이면 기신 주의 · 그 외 중립. 점수는 용신·희신·기신 매칭과 일지 충(沖) 여부를 반영해 46~97점으로 산출했습니다.</p>
+    </section>`;
+}
+
+/* 연애궁합: 두 사람 오행 · 인연 궁합 비교표 */
+function buildLoveGlanceHtml(data) {
+  const s = data.saju, ps = data.partner.saju;
+  const lb = buildLoveBlueprint(data);
+  const comp = lb.comp;
+  const A = escHtml(data.name), B = escHtml(data.partner.name);
+  const elName = e => EL_META[e].name;
+  const distText = sj => EL_ORDER.map(e => `${EL_META[e].name[0]}${sj.counts[e]}`).join(" ");
+  const clashGisin = (ps.maxEl === s.gisin && s.maxEl === ps.gisin);
+  const rows = [
+    ["일주(日柱)", `${lb.dm.ch}${lb.db.ch} · ${lb.dm.kr}${lb.db.kr}일주`, `${lb.pdm.ch}${lb.pdb.ch} · ${lb.pdm.kr}${lb.pdb.kr}일주`],
+    ["일간 오행", `${elName(STEMS[s.dp.s].el)} (${lb.dm.ch})`, `${elName(STEMS[ps.dp.s].el)} (${lb.pdm.ch})`],
+    ["신강도", `${s.strengthLabel} ${s.strengthScore}점`, `${ps.strengthLabel} ${ps.strengthScore}점`],
+    ["용신 · 희신", `${elName(s.yongsin)} · ${elName(s.heesin)}`, `${elName(ps.yongsin)} · ${elName(ps.heesin)}`],
+    ["기신(주의)", elName(s.gisin), elName(ps.gisin)],
+    ["많은 오행 · 부족", `${elName(s.maxEl)} · ${elName(s.minEl)}`, `${elName(ps.maxEl)} · ${elName(ps.minEl)}`],
+    ["오행 분포", distText(s), distText(ps)]
+  ];
+  const notes = [];
+  if (comp.complements1) notes.push(`<strong>${B} 님 → ${A} 님</strong>: ${B} 님 원국의 ${elName(ps.maxEl)} 기운이 ${A} 님의 용신·희신(${elName(s.yongsin)}·${elName(s.heesin)})을 채워줍니다.`);
+  if (comp.complements2) notes.push(`<strong>${A} 님 → ${B} 님</strong>: ${A} 님 원국의 ${elName(s.maxEl)} 기운이 ${B} 님의 용신·희신(${elName(ps.yongsin)}·${elName(ps.heesin)})을 채워줍니다.`);
+  if (!comp.complements1 && !comp.complements2) notes.push(`두 사람 모두 상대의 용신을 직접 채워주는 오행은 두텁지 않지만, <strong>${comp.relationTag}</strong> 관계라 <strong>${lb.patternTitle.split("—")[0].trim()}</strong>의 결로 서로의 빈 곳을 다른 방식으로 메우면 됩니다.`);
+  if (comp.johuMatch) notes.push(`<strong>계절 조후 보완</strong>: 한 사람의 차가운 계절 원국을 다른 사람의 뜨거운 기운이 달래주는 조합입니다.`);
+  if (clashGisin) notes.push(`<strong>기신 충돌 주의</strong>: 두 사람 모두 상대의 기신을 강하게 쓰는 조합 — 소비·결정 속도를 한 박자 늦추는 규칙이 필요합니다.`);
+  notes.push(`<strong>인연의 결</strong>: ${comp.relationTag} — ${lb.patternWhy}`);
+  const metrics = comp.metrics.map(m => {
+    const cls = m.val >= 78 ? " is-high" : m.val <= 61 ? " is-low" : "";
+    return `
+      <div class="og-metric${cls}">
+        <div class="omet-name">${m.name}</div>
+        <div class="omet-val">${m.val}<small>점</small></div>
+        <div class="omet-bar"><i style="width:${m.val}%"></i></div>
+      </div>`;
+  }).join("");
+  return `
+    <section class="oneglance-card" id="oneGlanceSummary" aria-label="두 사람 오행 및 인연 궁합 비교표">
+      <div class="og-head">
+        <div>
+          <span class="og-kicker">ONE-GLANCE SUMMARY · 두 사람 원국 대조</span>
+          <h4 class="og-title">두 사람 오행 &amp; 인연 궁합 비교표</h4>
+        </div>
+        <span class="og-badge">원국 궁합 ${comp.avg}점 · ${comp.relationTag.split("(")[0]}</span>
+      </div>
+      <p class="og-sub"><strong>${A}</strong> 님과 <strong>${B}</strong> 님의 일간·오행·용신·부족한 기운을 나란히 놓고, 서로의 빈 곳을 채워주는 지점을 계산했습니다.</p>
+      <div class="og-compare">
+        <div class="og-cmp-row og-cmp-head"><span>비교 항목</span><span>${A} 님</span><span>${B} 님</span></div>
+        ${rows.map((r, i) => `<div class="og-cmp-row${i % 2 ? " is-alt" : ""}"><span class="oc-label">${r[0]}</span><span class="oc-a">${r[1]}</span><span class="oc-b">${r[2]}</span></div>`).join("")}
+      </div>
+      <ul class="og-comp-notes">${notes.map(n => `<li>${n}</li>`).join("")}</ul>
+      <div class="og-metrics">${metrics}</div>
+      <p class="og-note">보완 포인트 판정: 상대 원국의 많은 오행·일간 오행이 내 용신·희신과 일치하는지, 계절 조후가 맞는지, 기신이 겹치는지를 원국 간지로 계산했습니다. 5대 궁합 지수는 합(合)·충(沖)·원진·형·상생·보완 여부를 점수화한 값입니다.</p>
+    </section>`;
 }
 
 // 상품별·선생님 말투별로 분리된 과거 검증 박스
@@ -6410,10 +6798,16 @@ function getCopyableReportText() {
   if (!sec) return "";
   // 원본 DOM을 건드리지 않고 복제본에서 제외 대상을 지운 뒤 텍스트를 뽑는다.
   const clone = sec.cloneNode(true);
-  const dropSelectors = ["#upsellBanner", "#urResultPrompt"];
+  // UI 껍데기(툴바·버튼·배너·리뷰 유도·공유 카드)는 빼고 리포트 본문만 남긴다.
+  const dropSelectors = [
+    ".result-top-bar", "#restoreBanner", "#inappWarnBar", "#unlockedCodeBar", "#reportToolbar",
+    "#shareCardContainer", "#upsellContainer", "#upsellBanner", "#urResultPrompt"
+  ];
   // 미결제 상태에서는 유료 제2~6장 본문(과 페이월 안내)을 절대 복사 텍스트에 넣지 않는다(무료 제1장까지만 복사).
-  if (!state.unlocked) dropSelectors.push("#paidChaptersContainer", "#paywallGate");
+  if (!state.unlocked) dropSelectors.push("#paidChaptersContainer", "#paywallGate", "#reportSummaryWrap");
   dropSelectors.forEach(sel => { const el = clone.querySelector(sel); if (el) el.remove(); });
+  // 복제본 안의 버튼 문구도 제거
+  clone.querySelectorAll("button").forEach(b => b.remove());
   // 화면 밖 임시 컨테이너에 붙여야 innerText(줄바꿈 포함)가 계산된다.
   const host = document.createElement("div");
   host.setAttribute("aria-hidden", "true");
@@ -6423,22 +6817,38 @@ function getCopyableReportText() {
   let text = "";
   try { text = clone.innerText || clone.textContent || ""; }
   finally { if (host.parentNode) host.parentNode.removeChild(host); }
-  return text.replace(/← 다른 풀이 \/ 정보 다시 입력|결과 복사|PDF 저장 \/ 인쇄/g, "").trim();
+  return text.replace(/← 다른 풀이 \/ 정보 다시 입력|결과 복사|PDF 저장 \/ 인쇄/g, "").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+function flashCopyButton(label) {
+  const btn = document.getElementById("rtCopyBtn");
+  if (!btn) return;
+  if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+  btn.textContent = label;
+  btn.classList.add("is-done");
+  clearTimeout(flashCopyButton._t);
+  flashCopyButton._t = setTimeout(() => {
+    btn.textContent = btn.dataset.origLabel || "📋 전체 리포트 복사";
+    btn.classList.remove("is-done");
+  }, 2200);
 }
 
 function copyReport() {
   const text = getCopyableReportText();
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => {
-      showFeedback("✦ 사주 풀이 전체가 클립보드에 복사되었습니다.");
-    }).catch(() => {
-      if (fallbackCopyText(text)) showFeedback("✦ 사주 풀이 전체가 클립보드에 복사되었습니다.");
-      else showFeedback("미리보기 앱에서는 복사가 제한될 수 있습니다. Safari에서 열어주세요.");
-    });
-  } else {
-    if (fallbackCopyText(text)) showFeedback("✦ 사주 풀이 전체가 클립보드에 복사되었습니다.");
+  if (!text) { showFeedback("복사할 리포트 내용이 없습니다."); return; }
+  const done = () => {
+    showFeedback("📋 전체 리포트가 클립보드에 복사되었습니다 · 복사 완료!");
+    flashCopyButton("✓ 복사 완료!");
+  };
+  const fail = () => {
+    if (fallbackCopyText(text)) done();
     else showFeedback("미리보기 앱에서는 복사가 제한될 수 있습니다. Safari에서 열어주세요.");
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).then(done).catch(fail);
   }
+  fail();
+  return Promise.resolve();
 }
 
 function printReport() {

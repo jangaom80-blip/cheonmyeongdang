@@ -2220,6 +2220,171 @@
     .header-nav .nav-cta { font-size: 13px; padding: 9px 12px; }
     .vault-btn { font-size: 12.5px; padding: 8px 9px; }
   }
+
+  /* =====================================================================
+     [v11] 유료 리포트 저장·인쇄 툴바 & 한눈에 요약표 (2026-12-25)
+     - 유료 열람 완료(isUnlocked) 시에만 노출
+     - @media print 에서는 이름 명패·한눈에 요약표·제1~5장만 깔끔하게 인쇄
+     ===================================================================== */
+  .report-toolbar {
+    display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin: 0 0 16px; padding: 16px 18px; border-radius: 16px;
+    background: linear-gradient(135deg, #241C17 0%, #16110E 100%);
+    border: 1.5px solid rgba(212, 175, 55, 0.55);
+    box-shadow: 0 12px 28px rgba(45, 34, 18, 0.2);
+  }
+  .report-toolbar.show { display: flex; }
+  .report-toolbar-info { flex: 1 1 260px; min-width: 0; }
+  .report-toolbar-info strong {
+    display: block; font-family: var(--font-serif); font-size: 16.5px; color: #F5DF98; line-height: 1.45;
+  }
+  .report-toolbar-info span {
+    display: block; margin-top: 3px; font-size: 12.4px; color: #D7CCBC; line-height: 1.6; word-break: keep-all;
+  }
+  .report-toolbar-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rt-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 46px; padding: 12px 18px; border-radius: 10px; cursor: pointer;
+    font-family: var(--font-sans); font-size: 14px; font-weight: 800; line-height: 1.25;
+    border: 1px solid transparent; transition: transform .15s, background .15s, box-shadow .15s;
+    white-space: nowrap;
+  }
+  .rt-btn:active { transform: translateY(1px); }
+  .rt-btn-primary {
+    background: linear-gradient(135deg, #E3BE4E 0%, #B8892B 100%); color: #1A130C;
+    border-color: rgba(245, 223, 152, 0.65); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  }
+  .rt-btn-primary:hover { background: linear-gradient(135deg, #EECA5C 0%, #C4952F 100%); }
+  .rt-btn-copy {
+    background: rgba(255, 255, 255, 0.08); color: #F5DF98; border-color: rgba(245, 223, 152, 0.55);
+  }
+  .rt-btn-copy:hover { background: rgba(245, 223, 152, 0.16); }
+  .rt-btn-copy.is-done { background: #166534; color: #DCFCE7; border-color: #86EFAC; }
+
+  .report-summary-wrap { display: none; margin: 0 0 20px; }
+  .report-summary-wrap.show { display: block; }
+  .oneglance-card {
+    position: relative; overflow: hidden;
+    background: #FFFFFF; border: 1.5px solid rgba(166, 124, 36, 0.5); border-radius: 18px;
+    padding: 24px 22px 20px; box-shadow: 0 12px 32px rgba(45, 34, 18, 0.09);
+  }
+  .oneglance-card::before {
+    content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #A82424 0%, #C2912B 50%, #A82424 100%);
+  }
+  .og-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .og-kicker { display: block; font-size: 11px; letter-spacing: 0.16em; color: #8C6314; font-weight: 800; }
+  .og-title {
+    font-family: var(--font-serif); font-size: clamp(19px, 2.6vw, 22px); font-weight: 900;
+    color: #1F1B18; line-height: 1.38; margin-top: 3px;
+  }
+  .og-badge {
+    display: inline-block; padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+    background: #A82424; color: #FFF7E4; font-size: 12px; font-weight: 800;
+  }
+  .og-sub { font-size: 13px; color: #5E5347; line-height: 1.68; margin-bottom: 14px; word-break: keep-all; }
+  .og-sub strong { color: #7D1717; }
+  .og-pill {
+    display: inline-block; padding: 1px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; line-height: 1.55; white-space: nowrap; letter-spacing: 0.01em;
+  }
+  .og-pill.good { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+  .og-pill.flat { background: #FEF3C7; color: #8A5A08; border: 1px solid #F2D48A; }
+  .og-pill.warn { background: #FDECEB; color: #9E1F1F; border: 1px solid #EFA7A2; }
+  .og-block-title { font-size: 12px; font-weight: 800; color: #7A5410; margin: 14px 0 7px; letter-spacing: 0.02em; }
+
+  /* 성명학 4격 카드 */
+  .og-grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 4px; }
+  .og-grid-cell {
+    min-width: 0; text-align: center; padding: 11px 6px 10px; border-radius: 12px;
+    background: #FFFDF7; border: 1px solid rgba(166, 124, 36, 0.32);
+  }
+  .og-grid-cell.is-good { background: #F0FDF4; border-color: #86D6A6; }
+  .og-grid-cell.is-warn { background: #FEF2F2; border-color: #F2A29B; }
+  .og-grid-cell .ogc-ko { font-size: 11.5px; font-weight: 800; color: #6B5E50; }
+  .og-grid-cell .ogc-ko span { color: #8C6314; }
+  .og-grid-cell .ogc-num { font-family: var(--font-serif); font-size: 22px; font-weight: 900; color: #1F1B18; line-height: 1.3; }
+  .og-grid-cell .ogc-num small { font-size: 11px; font-weight: 700; color: #6E6256; margin-left: 1px; }
+  .og-grid-cell .ogc-name { font-size: 12px; font-weight: 700; color: #3D352D; margin-bottom: 4px; }
+  .og-grid-cell .ogc-period { font-size: 10.6px; color: #6E6256; line-height: 1.4; margin-top: 4px; word-break: keep-all; }
+
+  /* 음령오행 흐름 */
+  .og-flow-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .og-flow-node {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 10px;
+    background: #FFFDF7; border: 1px solid rgba(166, 124, 36, 0.3);
+  }
+  .og-flow-node .ofn-cho { font-family: var(--font-serif); font-size: 16px; font-weight: 900; color: #1F1B18; }
+  .og-flow-node strong { font-size: 13px; color: #3D352D; }
+  .og-flow-arrow { color: #B06A12; font-weight: 800; font-size: 13px; }
+
+  /* 자원오행 */
+  .og-jawon-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .og-jawon {
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;
+    background: #FAF6EC; border: 1px solid rgba(166, 124, 36, 0.28); font-size: 12px; color: #3D352D; font-weight: 700;
+  }
+  .og-jawon b { color: #1F1B18; }
+  .og-jawon.is-yong { background: #FFF7DF; border-color: #C2912B; }
+  .og-jawon.is-deficit { background: #FDECEB; border-color: #EFA7A2; }
+  .og-note { margin-top: 12px; font-size: 11.6px; color: #6E6256; line-height: 1.62; word-break: keep-all; }
+
+  @media (max-width: 680px) {
+    .report-toolbar { padding: 15px 14px; }
+    .report-toolbar-btns { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .rt-btn { padding: 12px 8px; font-size: 13px; white-space: normal; text-align: center; }
+    .oneglance-card { padding: 20px 14px 16px; }
+    .og-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  }
+
+  /* 인쇄·PDF 저장 전용 (A4) — 이름 명패 + 한눈에 요약표 + 제1~5장만 */
+  @page { size: A4; margin: 13mm 11mm; }
+  @media print {
+    html, body { background: #FFF !important; color: #111 !important; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 11pt; }
+    .iljin-bar, .site-header, .mobile-nav-strip, .hero, #guideSection, #formSection,
+    .faq-section, .site-footer, .live-toast, .feedback-toast, .mobile-sticky-cta, .modal-backdrop, .loading-overlay,
+    .result-top-bar, .restore-banner, .inapp-warn-bar, .unlocked-code-bar, #paywallGate, .paywall-gate,
+    #upsellContainer, #reportToolbar, #factBombContainer, .name-result-hint, .toss-return-banner,
+    .name-syl-pick-wrap, .syl-pick-wrap, .name-intro-grid { display: none !important; }
+    .result-section { display: block !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    .paywall-wrapper { position: static !important; }
+    .locked-chapters-preview.is-locked { display: none !important; filter: none !important; opacity: 1 !important; max-height: none !important; }
+    .result-hero-card, .oneglance-card, .chapter-card, .name-syl, .grid4-cell, .comp-box, .flow-node, .chart-box, .sol-box {
+      background: #FFF !important; color: #111 !important; border-color: #BBB !important; box-shadow: none !important;
+    }
+    .result-hero-card { break-inside: avoid; page-break-inside: avoid; margin-bottom: 7mm !important; border: 1px solid #B5B5B5 !important; border-radius: 8px !important; }
+    .result-hero-top { background: #FFF !important; color: #111 !important; border-bottom: 1px solid #CCC !important; }
+    .result-hero-meta h3, .result-hero-meta p, .result-hero-meta .badge { color: #111 !important; background: transparent !important; border-color: #999 !important; }
+    .name-syl, .grid4-cell, .comp-box, .flow-node, .chart-box, .sol-box { break-inside: avoid; page-break-inside: avoid; }
+    .oneglance-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #B5B5B5 !important; border-radius: 8px !important; }
+    .og-grid4, .og-flow-row, .og-jawon-row, .og-grid-cell, .og-flow-node { break-inside: avoid; page-break-inside: avoid; }
+    .og-grid-cell.is-good { background: #F3FAF5 !important; }
+    .og-grid-cell.is-warn { background: #FDF3F2 !important; }
+    .og-badge { background: #FFF !important; color: #7A1A1A !important; border: 1px solid #999 !important; }
+    .og-title, .og-sub, .ogc-num, .ogc-name, .ofn-cho { color: #111 !important; }
+    .og-sub strong { color: #7A1A1A !important; }
+    .og-jawon { background: #FFF !important; }
+    .og-jawon.is-yong { background: #F3FAF5 !important; }
+    .og-jawon.is-deficit { background: #FDF3F2 !important; }
+    .chapter-prose, .chapter-prose p, .chapter-header h4 { color: #111 !important; }
+    .chapter-prose strong, .chapter-num { color: #7A1A1A !important; background: none !important; }
+    .highlight-quote, .past-verify-box, .cliffhanger-box { background: #F8F5EE !important; color: #222 !important; border-color: #999 !important; }
+    .sol-box { border: 1px solid #999 !important; }
+    .sol-table thead th { background: #EEE !important; color: #111 !important; }
+    .sol-table tbody td { background: #FFF !important; color: #111 !important; }
+    .sol-table tbody tr:nth-child(even) td { background: #F7F7F7 !important; }
+    .chapter-card {
+      break-inside: auto !important; page-break-inside: auto !important;
+      margin: 0 0 7mm !important; padding: 3mm 0 0 !important;
+      border: none !important; border-top: 1.6px solid #8C6314 !important; border-radius: 0 !important;
+    }
+    .chapter-header { break-after: avoid; page-break-after: avoid; break-inside: avoid; page-break-inside: avoid; }
+    .chapter-prose { font-size: 11pt !important; line-height: 1.88 !important; }
+    .chapter-prose p { margin-bottom: 3.2mm !important; orphans: 2; widows: 2; }
+    .name-syl .ns-hj, .grid4-cell .gc-num, .comp-verdict strong { color: #111 !important; }
+    a { color: inherit !important; text-decoration: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -2553,6 +2718,18 @@
 
     <!-- 제2장~제5장 유료 영역 + 페이월 -->
     <div class="paywall-wrapper">
+      <!-- [v11] 유료 열람 완료 시에만 노출되는 저장·인쇄 툴바와 한눈에 요약표 -->
+      <div class="report-toolbar" id="reportToolbar" aria-label="유료 리포트 저장 및 인쇄">
+        <div class="report-toolbar-info">
+          <strong>✦ 성명학 풀이 전체를 내 것으로 소장하세요</strong>
+          <span>이름 명패 · 한눈에 요약표 · 제1~5장 전체가 한 파일로 깔끔하게 인쇄·저장됩니다.</span>
+        </div>
+        <div class="report-toolbar-btns">
+          <button type="button" class="rt-btn rt-btn-primary" id="rtPrintBtn" onclick="printReport()">📄 PDF 저장 / 인쇄하기</button>
+          <button type="button" class="rt-btn rt-btn-copy" id="rtCopyBtn" onclick="copyReport()">📋 전체 리포트 복사</button>
+        </div>
+      </div>
+      <div class="report-summary-wrap" id="reportSummaryWrap"></div>
       <div id="paidChaptersContainer" class="locked-chapters-preview is-locked"></div>
 
       <div class="paywall-gate" id="paywallGate">
@@ -4552,6 +4729,9 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
   $("unlockedCodeBar").classList.toggle("show", !!isUnlocked);
   if (isUnlocked) $("unlockedCodeVal").textContent = state.usedCode || "-";
 
+  // [v11] 유료 열람 완료 시에만: 한눈에 요약표(제2장 바로 위) + 저장·인쇄 툴바
+  renderReportSummary(data, isUnlocked);
+
   // 페이월 문구
   $("paywallDesc").textContent = `${data.name} 님(${b.grids.jeong.num}수 ${b.grids.jeong.name}·보완도 ${b.comp.score}점)의 이름을 제대로 쓰려면 제2장~제5장이 필요합니다.`;
   $("paywallToc").innerHTML = [
@@ -4600,6 +4780,56 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
 function escapeLoose(s) {
   // AI가 <strong>만 남기고 준 HTML — 허용 태그 외 제거
   return String(s || "").replace(/<(?!\/?strong\b)[^>]*>/gi, "");
+}
+
+/* ---------- [v11] 성명학 한눈에 요약표 (열람 완료 시 제2장 바로 위에 표시) ---------- */
+function renderReportSummary(data, isUnlocked) {
+  const wrap = $("reportSummaryWrap");
+  const bar = $("reportToolbar");
+  if (!wrap || !bar) return;
+  wrap.classList.toggle("show", Boolean(isUnlocked));
+  bar.classList.toggle("show", Boolean(isUnlocked));
+  const cp = $("rtCopyBtn");
+  if (cp) { cp.textContent = "📋 전체 리포트 복사"; cp.classList.remove("is-done"); }
+  if (!isUnlocked) { wrap.innerHTML = ""; return; }
+  wrap.innerHTML = (data && data.board) ? buildNameGlanceHtml(data) : "";
+}
+
+function buildNameGlanceHtml(data) {
+  const b = data.board, s = data.saju;
+  const rateKey = r => (r === "길" ? "good" : r === "반길" ? "flat" : "warn");
+  const grids = ["won", "hyeong", "i", "jeong"].map(k => b.grids[k]).filter(Boolean);
+  const gridCells = grids.map(g => `
+      <div class="og-grid-cell is-${rateKey(g.rating)}">
+        <div class="ogc-ko">${escName(g.ko)} <span>${escName(g.hanja)}</span></div>
+        <div class="ogc-num">${g.num}<small>수</small></div>
+        <div class="ogc-name">${escName(g.name)}</div>
+        <span class="og-pill ${rateKey(g.rating)}">${escName(g.rating)}</span>
+        <div class="ogc-period">${escName(g.period)}</div>
+      </div>`).join("");
+  const flowRow = b.eumnyeong.map(e => `
+      <span class="og-flow-node"><span class="ofn-cho">${e.cho}</span><strong>${escName(e.syl)}</strong><span class="el-tag el-${e.el}">${EL_KO[e.el]}</span></span>`).join('<span class="og-flow-arrow">→</span>');
+  const jawonRow = EL_ORDER.map(e => `
+      <span class="og-jawon${e === s.yongsin ? " is-yong" : ""}${e === b.comp.deficitEl ? " is-deficit" : ""}"><span class="el-tag el-${e}">${EL_KO[e]}</span> <b>${b.jawonCounts[e] || 0}</b>${e === s.yongsin ? " · 용신" : e === b.comp.deficitEl ? " · 부족" : ""}</span>`).join("");
+  const total = b.count.good + b.count.mid + b.count.bad;
+  return `
+    <section class="oneglance-card" id="oneGlanceSummary" aria-label="성명학 4격 + 음령/자원오행 한눈에 요약표">
+      <div class="og-head">
+        <div>
+          <span class="og-kicker">ONE-GLANCE SUMMARY · 정통 성명학</span>
+          <h4 class="og-title">성명학 4격 + 음령/자원오행 한눈에 요약표</h4>
+        </div>
+        <span class="og-badge">${escName(b.nameKo)} · 보완도 ${b.comp.score}점 · 4격 길 ${b.count.good}/${total || 4}</span>
+      </div>
+      <p class="og-sub">총 원획 <strong>${b.totalStrokes}획</strong>의 ${escName(b.nameKo)} 님 이름을 <strong>수리 4격(원·형·이·정)</strong> · <strong>음령오행(발음)</strong> · <strong>자원오행(한자 부수)</strong>으로 나눠 한 장에 정리했습니다. ${escName(b.overall)}.</p>
+      <div class="og-block-title">✦ 수리 4격 — 초년·청년·중년·말년을 맡는 네 수</div>
+      <div class="og-grid4">${gridCells}</div>
+      <div class="og-block-title">✦ 음령오행 흐름 — ${escName(b.flow.rating)} (상생 ${b.flow.saeng} · 상극 ${b.flow.geuk})</div>
+      <div class="og-flow-row">${flowRow}</div>
+      <div class="og-block-title">✦ 자원오행(한자 부수) — 사주 용신 ${EL_FULL[s.yongsin]} 기준 보완도 ${b.comp.score}점</div>
+      <div class="og-jawon-row">${jawonRow}</div>
+      <p class="og-note">${escName(b.comp.verdict)} — ${b.comp.deficitCovered ? `부족한 ${EL_FULL[b.comp.deficitEl]} 기운이 이름 안에서 보완됩니다.` : `부족한 ${EL_FULL[b.comp.deficitEl]} 기운은 이름만으로 다 채워지지 않아 제4장의 호칭·일상 보완이 필요합니다.`}</p>
+    </section>`;
 }
 
 function renderChapterCard(ch, isFree, isUnlocked) {
@@ -4948,10 +5178,14 @@ function getCopyableReportText() {
   const lines = [`[천명당 정통 성명학 이름풀이] ${d.name}`, b.overall, `음령오행: ${b.flow.rating} — ${b.flow.summary}`,
     `4격: 원격 ${b.grids.won.num}수 ${b.grids.won.name}(${b.grids.won.rating}) / 형격 ${b.grids.hyeong.num}수 ${b.grids.hyeong.name}(${b.grids.hyeong.rating}) / 이격 ${b.grids.i.num}수 ${b.grids.i.name}(${b.grids.i.rating}) / 정격 ${b.grids.jeong.num}수 ${b.grids.jeong.name}(${b.grids.jeong.rating})`,
     `사주 용신 보완도: ${b.comp.score}점 — ${b.comp.verdict}`];
+  if (state.unlocked) {
+    const sw = $("reportSummaryWrap");
+    if (sw) lines.push("", sw.innerText.trim());
+  }
   const fc = $("freeChapterContainer");
   if (fc) lines.push("", fc.innerText.trim());
   if (state.unlocked) lines.push("", $("paidChaptersContainer").innerText.trim());
-  return lines.join("\n");
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 function fallbackCopyText(text) {
   const ta = document.createElement("textarea");
@@ -4960,17 +5194,38 @@ function fallbackCopyText(text) {
   try { document.execCommand("copy"); } catch (e) {}
   document.body.removeChild(ta);
 }
+function flashCopyButton(label) {
+  const btn = $("rtCopyBtn");
+  if (!btn) return;
+  if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent;
+  btn.textContent = label;
+  btn.classList.add("is-done");
+  clearTimeout(flashCopyButton._t);
+  flashCopyButton._t = setTimeout(() => {
+    btn.textContent = btn.dataset.origLabel || "📋 전체 리포트 복사";
+    btn.classList.remove("is-done");
+  }, 2200);
+}
 async function copyReport() {
   const txt = getCopyableReportText();
-  if (!txt) return;
-  try { await navigator.clipboard.writeText(txt); showFeedback("✦ 리포트 내용을 복사했습니다."); }
-  catch (e) { fallbackCopyText(txt); showFeedback("✦ 리포트 내용을 복사했습니다."); }
+  if (!txt) { showFeedback("복사할 리포트 내용이 없습니다."); return; }
+  const done = () => {
+    showFeedback("📋 전체 리포트가 클립보드에 복사되었습니다 · 복사 완료!");
+    flashCopyButton("✓ 복사 완료!");
+  };
+  try { await navigator.clipboard.writeText(txt); done(); }
+  catch (e) { fallbackCopyText(txt); done(); }
 }
 function printReport() {
   if (!state.unlocked && $("paidChaptersContainer")) {
     // 미결제 상태에서 인쇄해도 유료 본문은 CSS로 숨겨짐(.is-locked)
   }
-  window.print();
+  try {
+    window.print();
+    showFeedback("✦ 인쇄 창이 안 뜨면 Safari 브라우저로 열어 PDF 저장해 주세요.");
+  } catch (e) {
+    showFeedback("미리보기 앱에서는 인쇄가 제한됩니다. Safari에서 열어주세요.");
+  }
 }
 function openPolicyModal(key) {
   const doc = POLICY_DOCS[key];
