@@ -2383,7 +2383,82 @@
     .chapter-prose { font-size: 11pt !important; line-height: 1.88 !important; }
     .chapter-prose p { margin-bottom: 3.2mm !important; orphans: 2; widows: 2; }
     .name-syl .ns-hj, .grid4-cell .gc-num, .comp-verdict strong { color: #111 !important; }
+    .hook-card { break-inside: avoid; page-break-inside: avoid; background: #FFF !important; border: 1px solid #999 !important; box-shadow: none !important; }
+    .hook-card::before { display: none !important; }
+    .hook-cliff .hook-cta { display: none !important; }
     a { color: inherit !important; text-decoration: none !important; }
+  }
+
+  /* ===== [v12] 3초 소름 적중 훅 (Hook Card) ===== */
+  .hook-card{
+    margin: 0 0 22px; padding: 20px 22px 18px; border-radius: 18px;
+    background: linear-gradient(165deg, #FFFBF0 0%, #F7ECD6 100%);
+    border: 1.5px solid #C9962B; box-shadow: 0 12px 30px rgba(45,34,18,.10);
+    position: relative; overflow: hidden;
+  }
+  .hook-card::before{ content:"命"; position:absolute; right:-6px; top:-24px; font-family:var(--font-serif);
+    font-size:120px; color:rgba(168,36,36,.06); pointer-events:none; }
+  .hook-card > *{ position: relative; z-index: 1; }
+  .hook-head{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .hook-eyebrow{ font-family:var(--font-serif); font-size:18px; font-weight:800; color:#7D1717; letter-spacing:-0.01em; }
+  .hook-for{ font-size:12.5px; color:#6B5B45; font-weight:700; }
+  .hook-live-pill{ margin-left:auto; font-size:11px; font-weight:800; color:#7A5410; background:#FDF3DA;
+    border:1px solid #D8B45A; border-radius:999px; padding:2px 9px; }
+  .hook-line{ display:flex; gap:12px; padding:12px 0; border-top:1px dashed rgba(181,138,50,.45); }
+  .hook-line .hl-num, .hook-cliff .hc-num{ flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px;
+    background:#A82424; color:#FFF3D6; }
+  .hook-line.is-timing .hl-num{ background:#15803D; }
+  .hook-line .hl-body{ min-width: 0; flex: 1 1 auto; }
+  .hook-line .hl-kicker{ display:block; font-size:11.5px; font-weight:800; color:#8C1A1A; letter-spacing:.02em; margin-bottom:3px; }
+  .hook-line.is-timing .hl-kicker{ color:#166534; }
+  .hook-line .hl-title{ font-family:var(--font-serif); font-size:19px; line-height:1.42; color:#1F1B18; margin:0 0 6px; word-break:keep-all; overflow-wrap:anywhere; }
+  .hook-line .hl-text{ font-size:14.6px; line-height:1.72; color:#3D342C; margin:0; word-break:keep-all; overflow-wrap:anywhere; }
+  .hook-line .hl-text strong{ color:#7D1717; background:linear-gradient(transparent 62%, rgba(235,198,95,.38) 62%); padding:0 2px; }
+  .hook-line .hl-proof{ margin-top:8px; display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap; font-size:11.5px;
+    color:#6B5B45; background:rgba(255,255,255,.72); border:1px solid rgba(166,124,36,.3);
+    border-radius:8px; padding:3px 8px; max-width:100%; overflow-wrap:anywhere; }
+  .hook-line .hl-proof span{ font-weight:800; color:#8C1A1A; }
+  .hook-line details.hl-proof{ margin-top:8px; }
+  .hook-line details.hl-proof summary{ display:inline-flex; gap:6px; align-items:center; list-style:none; cursor:pointer;
+    font-size:11.5px; font-weight:800; color:#8C1A1A; background:rgba(255,255,255,.78); border:1px solid rgba(166,124,36,.34);
+    border-radius:8px; padding:3px 9px; }
+  .hook-line details.hl-proof summary::-webkit-details-marker{ display:none; }
+  .hook-line details.hl-proof[open] summary{ display:none; }
+  .hook-line details.hl-proof .hl-proof-body{ display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap; font-size:11.5px;
+    color:#6B5B45; background:rgba(255,255,255,.72); border:1px solid rgba(166,124,36,.3);
+    border-radius:8px; padding:3px 8px; max-width:100%; overflow-wrap:anywhere; }
+  .hook-line details.hl-proof .hl-proof-body span{ font-weight:800; color:#8C1A1A; }
+  .hook-cliff{ display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap; margin-top:4px; padding:14px 14px 12px;
+    border-radius:12px; background:linear-gradient(180deg,#FFF8EC 0%,#F4E9D2 100%); border:1.5px solid #D4A13E; }
+  .hook-cliff p{ flex: 1 1 220px; min-width: 0; margin:0 0 10px; font-size:15px; line-height:1.66; color:#2B2118; font-weight:600; word-break:keep-all; overflow-wrap:anywhere; }
+  .hook-cliff .hook-cta{ display:inline-flex; align-items:center; justify-content:center; gap:6px; border:none; cursor:pointer;
+    background:#A82424; color:#FFF3D6; font-weight:800; font-size:14px; padding:10px 16px; border-radius:10px; }
+  .hook-cliff .hook-unlocked-pill{ font-size:12px; font-weight:700; color:#166534; }
+  @media (min-width:1024px){
+    .hook-card{ display:grid; grid-template-columns:1fr 1fr; gap:0 22px; }
+    .hook-head{ grid-column:1 / -1; }
+    .hook-cliff{ grid-column:1 / -1; margin-top:8px; }
+  }
+  @media (max-width:640px){
+    .hook-card{ padding:12px 12px 10px; }
+    .hook-head{ margin-bottom:2px; gap:3px 6px; }
+    .hook-eyebrow{ font-size:16px; }
+    .hook-for{ font-size:11.5px; }
+    .hook-live-pill{ font-size:10px; padding:1px 7px; margin-left:0; }
+    .hook-line{ padding:7px 0; gap:9px; }
+    .hook-line .hl-num, .hook-cliff .hc-num{ width:26px; height:26px; font-size:13px; }
+    .hook-line .hl-kicker{ font-size:10.8px; margin-bottom:1px; }
+    .hook-line .hl-title{ font-size:16px; line-height:1.32; margin-bottom:3px; }
+    .hook-line .hl-text{ font-size:13.4px; line-height:1.6; }
+    .hook-line details.hl-proof{ margin-top:5px; }
+    .hook-cliff{ padding:9px 10px 8px; gap:9px; }
+    .hook-cliff p{ font-size:13.6px; line-height:1.56; margin-bottom:7px; }
+    .hook-cliff .hook-cta{ width:100%; padding:9px 12px; }
+  }
+  @media print{
+    .hook-line details.hl-proof::details-content{ content-visibility:visible !important; display:block !important; }
+    .hook-line details.hl-proof summary{ display:none !important; }
   }
 </style>
 </head>
@@ -2666,6 +2741,9 @@
       <span>✦ 유료 전체 본문 열람 중 · 본인 재열람용 코드: <span class="unlocked-code-pill" id="unlockedCodeVal">-</span></span>
       <button type="button" class="restore-banner-btn" onclick="printReport()">PDF로 평생 보관</button>
     </div>
+
+    <!-- [v12] 3초 소름 적중 훅 (무료 미리보기 최상단) -->
+    <div id="hookCardContainer"></div>
 
     <div class="result-hero-card">
       <div class="result-hero-top">
@@ -3847,6 +3925,105 @@ function escName(s) {
   return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+/* =========================================================================
+   [v12] 3초 소름 적중 훅 (Hook Card) — 이름풀이 무료 미리보기 최상단
+   ① 가장 조심해야 할 구멍(흉수 격·부족 오행) → ② 이름 기운이 열리는 달 → ③ 궁금증 절벽(유료 유도)
+   AI(Worker /api/preview hook) 우선, 없거나 형식이 어긋나면 아래 로컬 훅으로 즉석 생성한다.
+   ========================================================================= */
+const GRID_HOLE_SHORT = {
+  14: "인연이 흩어지기 쉬운 이름", 19: "성패가 엇갈리기 쉬운 이름", 22: "일이 중간에 꺾이기 쉬운 이름",
+  26: "시비와 파란이 잦은 이름", 28: "풍파와 다툼이 잦은 이름", 34: "쌓은 것이 무너지기 쉬운 이름",
+  40: "변화가 심해 안정이 어려운 이름", 42: "재주가 한곳에 모이지 않는 이름", 44: "일마다 장애가 끼는 이름",
+  49: "좋고 나쁨이 번갈아 오는 이름", 50: "끝맺음이 약하기 쉬운 이름", 54: "고생이 많이 따르는 이름",
+  59: "의지가 꺾이기 쉬운 이름", 60: "방향을 잃고 헤매기 쉬운 이름", 62: "기반이 약해 외롭기 쉬운 이름",
+  64: "일이 가라앉기 쉬운 이름", 66: "어려움이 겹치기 쉬운 이름", 69: "기운이 약해 흔들리기 쉬운 이름",
+  70: "쇠퇴와 고난이 겹치기 쉬운 이름", 74: "재능을 펴지 못하기 쉬운 이름", 76: "흩어지고 고생이 따르는 이름",
+  79: "신용을 잃기 쉬운 이름", 80: "그늘이 많아 자중이 필요한 이름"
+};
+const GRID_HOLE_CLIFF = {
+  14: "인연을 흩어지게 하는지", 19: "성패를 엇갈리게 하는지", 22: "일을 중간에 꺾이게 하는지",
+  26: "시비와 파란을 부르는지", 28: "풍파와 다툼을 부르는지", 34: "쌓은 것을 무너뜨리게 하는지",
+  44: "일마다 장애가 끼이게 하는지", 50: "끝맺음을 약하게 하는지", 59: "의지를 꺾이게 하는지",
+  64: "일이 가라앉게 하는지", 69: "기운을 약하게 하는지", 76: "고생이 따르게 하는지", 79: "신용을 잃게 하는지"
+};
+
+function buildLocalHookName(data) {
+  const b = data.board, s = data.saju;
+  const order = ["won", "hyeong", "i", "jeong"];
+  const bads = order.map(k => b.grids[k]).filter(g => g && g.rating === "흉");
+  const bad = bads.find(g => g.ko === "정격") || bads[0] || null;
+  const yongKo = EL_KO[s.yongsin];
+  const holeTitle = bad
+    ? `${bad.ko} ${bad.num}수(${bad.name}) — ${GRID_HOLE_SHORT[bad.num] || (String(bad.mean || "").split(".")[0].replace(/수$/, "").trim() + " 이름")}`
+    : `사주에 필요한 ${EL_FULL[b.comp.deficitEl]} 기운을 이름이 채워주는 이름`;
+  const holeText = bad
+    ? `4격 중 ${bad.ko}에 흉수가 걸려 있어요. "${bad.mean}" ${b.comp.deficitCovered ? "" : `게다가 사주에 필요한 ${EL_FULL[b.comp.deficitEl]} 기운을 이름이 다 채워주지 못합니다. `}지금 이름의 흠은 부르는 소리·호칭·한자 선택으로 얼마든지 메울 수 있어요.`
+    : `이름의 사주 보완도는 ${b.comp.score}점(${b.comp.verdict})이에요. 다만 이름은 하루에도 수십 번 불리는 소리라, 잘못 부르면 이 보완이 절반으로 줄어듭니다.`;
+  const holeProof = `근거 · ${bads.length ? bads.map(g => `${g.ko} ${g.num}수 ${g.rating}`).join(" · ") : "4격 흉수 없음"} · 보완도 ${b.comp.score}점 · 음령 ${b.flow.rating}`;
+  const sortedM = [...s.months2027].sort((a, b2) => b2.score - a.score);
+  const top = sortedM[0];
+  const next2 = sortedM.slice(1, 3).map(m => m.m + "월").join("·");
+  const timTitle = `2027년 ${top.m}월(${top.gz}) — 이름의 ${yongKo} 기운이 가장 잘 통해 ${top.score}점`;
+  const timText = `이 달은 당신 사주에 필요한 ${yongKo} 기운이 가장 세게 들어오는 때예요. 이때 호칭·애칭을 새로 정하거나 명함·서명·간판에 이름 쓰는 방식을 바꿔보세요.` + (next2 ? ` 이어서 좋은 달은 ${next2}.` : "");
+  const timProof = `근거 · 최고 ${top.m}월 ${top.gz} ${top.score}점 · 용신 ${EL_FULL[s.yongsin]} · 부족 ${EL_FULL[b.comp.deficitEl]}`;
+  const cliff = bad
+    ? `왜 ${bad.ko} ${bad.num}수가 ${GRID_HOLE_CLIFF[bad.num] || "이렇게 걸리는지"}, 그 흠을 소리·호칭·한자로 메우는 법과 개명 체크리스트·호(號) 짓기는 아래 제2~5장 이름풀이에서 이어집니다.`
+    : `왜 이 이름이 본래 강점을 다 살리지 못하는지, 그 흠을 소리·호칭·한자로 메우는 법과 개명 체크리스트·호(號) 짓기는 아래 제2~5장 이름풀이에서 이어집니다.`;
+  return { hole: { title: holeTitle, text: holeText, proof: holeProof }, timing: { title: timTitle, text: timText, proof: timProof }, cliff };
+}
+
+// 킬 스위치: URL ?hook=0(또는 ?hook=1로 강제 켬), localStorage.CMD_HOOK_AB = "0"
+function isHookEnabled() {
+  try {
+    const q = new URLSearchParams(location.search).get("hook");
+    if (q === "0") return false;
+    if (q === "1") return true;
+    const ab = localStorage.getItem("CMD_HOOK_AB");
+    if (ab === "0" || ab === "off" || ab === "false") return false;
+    return true;
+  } catch (e) { return true; }
+}
+
+// 인쇄 직전에는 접혀 있는 증거(details)를 모두 펼쳐 PDF에 근거까지 남긴다.
+try {
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll(".hook-card details").forEach(function (d) { d.open = true; });
+  });
+} catch (e) {}
+
+function buildHookCardHtmlName(data, preview, isUnlocked) {
+  const aiHook = preview && preview.hook && preview.hook.hole && preview.hook.timing ? preview.hook : null;
+  const h = aiHook || buildLocalHookName(data);
+  const esc = aiHook ? (x => String(x == null ? "" : x)) : (x => escName(x)); // AI 훅은 Worker가 이스케이프 완료(plainText/sanitizeInline), 로컬 훅은 여기서 이스케이프
+  const proofOpen = (function () { try { return !(window.matchMedia && window.matchMedia("(max-width: 640px)").matches); } catch (e) { return true; } })();
+  const line = (num, kicker, obj, cls) => `
+       <div class="hook-line ${cls}">
+         <span class="hl-num">${num}</span>
+         <div class="hl-body">
+           <span class="hl-kicker">${kicker}</span>
+           <h4 class="hl-title">${esc(obj.title)}</h4>
+           <p class="hl-text">${esc(obj.text)}</p>
+           ${obj.proof ? `<details class="hl-proof"${proofOpen ? " open" : ""}><summary><span>증거</span>보기 ▾</summary><div class="hl-proof-body"><span>증거</span>${esc(obj.proof)}</div></details>` : ""}
+         </div>
+       </div>`;
+  return `
+       <section class="hook-card" id="hookCard" aria-label="3초 소름 진단">
+         <div class="hook-head">
+           <span class="hook-eyebrow">✦ 3초 소름 진단</span>
+           <span class="hook-for">${escName(data.name)} 님의 이름풀이 · 정통 성명학</span>
+           ${aiHook ? `<span class="hook-live-pill">AI 실시간 맞춤</span>` : ""}
+         </div>
+         ${line("①", "가장 조심해야 할 구멍", h.hole, "is-hole")}
+         ${line("②", "이름 기운이 가장 잘 통하는 때", h.timing, "is-timing")}
+         <div class="hook-cliff">
+           <span class="hc-num">③</span>
+           <p>${esc(h.cliff || "")}</p>
+           ${isUnlocked ? `<span class="hook-unlocked-pill">✦ 잠금 해제 완료 — 아래 전체 풀이에서 이어집니다</span>`
+                        : `<button type="button" class="hook-cta" onclick="scrollToEl('paywallGate')">🔓 이유·메우는 법·개명 체크리스트 보기 →</button>`}
+         </div>
+       </section>`;
+}
+
 function nameSolBox(title, rows) {
   return `<div class="sol-box"><div class="sol-head"><span class="sol-badge">실천 솔루션</span><strong>${escName(title)}</strong></div><ul class="sol-list">` +
     rows.map(r => `<li>${r}</li>`).join("") + `</ul></div>`;
@@ -4143,6 +4320,10 @@ function buildNamePayload(data) {
       deficitElement: EL_FULL[b.comp.deficitEl],
       deficitCovered: b.comp.deficitCovered,
       overall: b.overall
+    },
+    year2027: {
+      topMonths: [...s.months2027].sort((a, b2) => b2.score - a.score).slice(0, 3).map(m => `${m.m}월(${m.gz}·${m.score}점)`),
+      lowMonths: [...s.months2027].sort((a, b2) => a.score - b2.score).slice(0, 2).map(m => `${m.m}월(${m.gz}·${m.score}점)`)
     }
   };
 }
@@ -4633,6 +4814,10 @@ function elBg(el) { return el ? `background:${EL_COLOR[el]}1a;color:${EL_COLOR[e
 function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview) {
   const preview = aiPreview !== undefined ? aiPreview : state.aiPreview;
   const b = data.board, s = data.saju;
+  // [v12] 3초 소름 적중 훅 — 이름 명패(result-hero-card) 위 최상단 (AI 훅 우선, 없으면 로컬 폴백)
+  const hookOn = isHookEnabled();
+  const hookEl = $("hookCardContainer");
+  if (hookEl) hookEl.innerHTML = hookOn ? buildHookCardHtmlName(data, preview, isUnlocked) : "";
   $("resBadge").textContent = "정통 성명학 이름풀이 · 백운 선생";
   $("resHeadline").textContent = `${data.name} 님의 성명학 명패(名牌)`;
   $("resSubline").textContent = `${s.lunarLabel} (${data.gender === "F" ? "여성" : "남성"}, 2027년 ${s.age2027}세) · 사주 용신 ${EL_FULL[s.yongsin]} · 일주 ${STEMS[s.dp.s].ch}${BRANCHES[s.dp.b].ch}`;
@@ -5205,6 +5390,17 @@ function getCopyableReportText() {
   const lines = [`[천명당 정통 성명학 이름풀이] ${d.name}`, b.overall, `음령오행: ${b.flow.rating} — ${b.flow.summary}`,
     `4격: 원격 ${b.grids.won.num}수 ${b.grids.won.name}(${b.grids.won.rating}) / 형격 ${b.grids.hyeong.num}수 ${b.grids.hyeong.name}(${b.grids.hyeong.rating}) / 이격 ${b.grids.i.num}수 ${b.grids.i.name}(${b.grids.i.rating}) / 정격 ${b.grids.jeong.num}수 ${b.grids.jeong.name}(${b.grids.jeong.rating})`,
     `사주 용신 보완도: ${b.comp.score}점 — ${b.comp.verdict}`];
+  // [v12] 3초 소름 진단(훅)도 복사 텍스트에 포함 (버튼 문구는 넣지 않는다)
+  if (isHookEnabled()) {
+    const pv = state.aiPreview;
+    const ai = pv && pv.hook && pv.hook.hole && pv.hook.timing ? pv.hook : null;
+    const h = ai || buildLocalHookName(d);
+    const strip = x => String(x == null ? "" : x).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    lines.push("", "[3초 소름 진단]",
+      `① 가장 조심해야 할 구멍 — ${strip(h.hole.title)} / ${strip(h.hole.text)}${h.hole.proof ? ` (${strip(h.hole.proof)})` : ""}`,
+      `② 기회 타이밍 — ${strip(h.timing.title)} / ${strip(h.timing.text)}${h.timing.proof ? ` (${strip(h.timing.proof)})` : ""}`,
+      `③ ${strip(h.cliff)}`);
+  }
   if (state.unlocked) {
     const sw = $("reportSummaryWrap");
     if (sw) lines.push("", sw.innerText.trim());

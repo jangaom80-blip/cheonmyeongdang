@@ -2281,6 +2281,90 @@
     a { color: inherit !important; text-decoration: none !important; }
   }
 
+  /* ===== [v12] 3초 소름 적중 훅 (Hook Card) ===== */
+  .hook-card{
+    margin: 0 0 22px; padding: 20px 22px 18px; border-radius: 18px;
+    background: linear-gradient(165deg, #FFFBF0 0%, #F7ECD6 100%);
+    border: 1.5px solid #C9962B; box-shadow: 0 12px 30px rgba(45,34,18,.10);
+    position: relative; overflow: hidden;
+  }
+  .hook-card::before{ content:"命"; position:absolute; right:-6px; top:-24px; font-family:var(--font-serif);
+    font-size:120px; color:rgba(168,36,36,.06); pointer-events:none; }
+  .hook-card > *{ position: relative; z-index: 1; }
+  .hook-head{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .hook-eyebrow{ font-family:var(--font-serif); font-size:18px; font-weight:800; color:#7D1717; letter-spacing:-0.01em; }
+  .hook-for{ font-size:12.5px; color:#6B5B45; font-weight:700; }
+  .hook-live-pill{ margin-left:auto; font-size:11px; font-weight:800; color:#7A5410; background:#FDF3DA;
+    border:1px solid #D8B45A; border-radius:999px; padding:2px 9px; }
+  .hook-line{ display:flex; gap:12px; padding:12px 0; border-top:1px dashed rgba(181,138,50,.45); }
+  .hook-line .hl-num, .hook-cliff .hc-num{ flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px;
+    background:#A82424; color:#FFF3D6; }
+  .hook-line.is-timing .hl-num{ background:#15803D; }
+  .hook-line .hl-body{ min-width: 0; flex: 1 1 auto; }
+  .hook-line .hl-kicker{ display:block; font-size:11.5px; font-weight:800; color:#8C1A1A; letter-spacing:.02em; margin-bottom:3px; }
+  .hook-line.is-timing .hl-kicker{ color:#166534; }
+  .hook-line .hl-title{ font-family:var(--font-serif); font-size:19px; line-height:1.42; color:#1F1B18; margin:0 0 6px; word-break:keep-all; overflow-wrap:anywhere; }
+  .hook-line .hl-text{ font-size:14.6px; line-height:1.72; color:#3D342C; margin:0; word-break:keep-all; overflow-wrap:anywhere; }
+  .hook-line .hl-text strong{ color:#7D1717; background:linear-gradient(transparent 62%, rgba(235,198,95,.38) 62%); padding:0 2px; }
+  .hook-line .hl-proof{ margin-top:8px; display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap; font-size:11.5px;
+    color:#6B5B45; background:rgba(255,255,255,.72); border:1px solid rgba(166,124,36,.3);
+    border-radius:8px; padding:3px 8px; max-width:100%; overflow-wrap:anywhere; }
+  .hook-line .hl-proof span{ font-weight:800; color:#8C1A1A; }
+  .hook-line details.hl-proof{ margin-top:8px; }
+  .hook-line details.hl-proof summary{ display:inline-flex; gap:6px; align-items:center; list-style:none; cursor:pointer;
+    font-size:11.5px; font-weight:800; color:#8C1A1A; background:rgba(255,255,255,.78); border:1px solid rgba(166,124,36,.34);
+    border-radius:8px; padding:3px 9px; }
+  .hook-line details.hl-proof summary::-webkit-details-marker{ display:none; }
+  .hook-line details.hl-proof[open] summary{ display:none; }
+  .hook-line details.hl-proof .hl-proof-body{ display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap; font-size:11.5px;
+    color:#6B5B45; background:rgba(255,255,255,.72); border:1px solid rgba(166,124,36,.3);
+    border-radius:8px; padding:3px 8px; max-width:100%; overflow-wrap:anywhere; }
+  .hook-line details.hl-proof .hl-proof-body span{ font-weight:800; color:#8C1A1A; }
+  .hook-cliff{ display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap; margin-top:4px; padding:14px 14px 12px;
+    border-radius:12px; background:linear-gradient(180deg,#FFF8EC 0%,#F4E9D2 100%); border:1.5px solid #D4A13E; }
+  .hook-cliff p{ flex: 1 1 220px; min-width: 0; margin:0 0 10px; font-size:15px; line-height:1.66; color:#2B2118; font-weight:600; word-break:keep-all; overflow-wrap:anywhere; }
+  .hook-cliff .hook-cta{ display:inline-flex; align-items:center; justify-content:center; gap:6px; border:none; cursor:pointer;
+    background:#A82424; color:#FFF3D6; font-weight:800; font-size:14px; padding:10px 16px; border-radius:10px; }
+  .hook-cliff .hook-unlocked-pill{ font-size:12px; font-weight:700; color:#166534; }
+  .manseryeok-toggle{ display:flex; width:100%; align-items:center; justify-content:space-between; gap:8px; text-align:left;
+    margin:0 0 10px; padding:11px 14px; border-radius:12px; cursor:pointer;
+    background:#FFFFFF; border:1px solid rgba(166,124,36,.4); color:#4A4138; font-size:13px; font-weight:700; line-height:1.45; }
+  .manseryeok-toggle em{ font-style:normal; color:#8C1A1A; font-weight:800; white-space:nowrap; }
+  .manseryeok-toggle .mt-main{ min-width:0; }
+  .manseryeok-toggle .mt-sub{ display:block; font-size:11.5px; font-weight:600; color:#6B5B45; margin-top:2px; }
+  .result-hero-card.is-manseryeok-collapsed .pillars-wrap{ display:none; }
+  @media (min-width:1024px){
+    .hook-card{ display:grid; grid-template-columns:1fr 1fr; gap:0 22px; }
+    .hook-head{ grid-column:1 / -1; }
+    .hook-cliff{ grid-column:1 / -1; margin-top:8px; }
+  }
+  @media (max-width:640px){
+    .hook-card{ padding:14px 12px 12px; }
+    .hook-head{ margin-bottom:2px; gap:3px 6px; }
+    .hook-eyebrow{ font-size:16px; }
+    .hook-for{ font-size:11.5px; }
+    .hook-live-pill{ font-size:10px; padding:1px 7px; margin-left:0; }
+    .hook-line{ padding:8px 0; gap:9px; }
+    .hook-line .hl-num, .hook-cliff .hc-num{ width:26px; height:26px; font-size:13px; }
+    .hook-line .hl-kicker{ font-size:10.8px; margin-bottom:1px; }
+    .hook-line .hl-title{ font-size:16px; line-height:1.36; margin-bottom:4px; }
+    .hook-line .hl-text{ font-size:13.4px; line-height:1.62; }
+    .hook-line details.hl-proof{ margin-top:6px; }
+    .hook-cliff{ padding:10px 10px 9px; gap:9px; }
+    .hook-cliff p{ font-size:13.6px; line-height:1.58; margin-bottom:8px; }
+    .hook-cliff .hook-cta{ width:100%; padding:10px 12px; }
+  }
+  @media print{
+    .hook-card{ break-inside:avoid; page-break-inside:avoid; background:#FFF !important; border:1px solid #999 !important; box-shadow:none !important; }
+    .hook-card::before{ display:none !important; }
+    .hook-cliff .hook-cta{ display:none !important; }
+    .hook-line details.hl-proof::details-content{ content-visibility:visible !important; display:block !important; }
+    .hook-line details.hl-proof summary{ display:none !important; }
+    .result-hero-card.is-manseryeok-collapsed .pillars-wrap{ display:block !important; }
+    .manseryeok-toggle{ display:none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -2695,6 +2779,9 @@
       <span>✦ 유료 전체 본문 열람 중 · 본인 사주 재열람용 코드: <span class="unlocked-code-pill" id="unlockedCodeVal">-</span></span>
       <button type="button" class="restore-banner-btn" onclick="printReport()">PDF로 평생 보관</button>
     </div>
+
+    <!-- [v12] 3초 소름 적중 훅 (무료 미리보기 최상단) -->
+    <div id="hookCardContainer"></div>
 
     <div class="result-hero-card">
       <div class="result-hero-top">
@@ -4127,6 +4214,11 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
   const s = data.saju;
   const dm = STEMS[s.dp.s], db = BRANCHES[s.dp.b];
 
+  // [v12] 3초 소름 적중 훅 — 배지·원국을 그리기 전에 최상단부터 배치 (AI 훅 우선, 없으면 로컬 폴백)
+  const hookOn = isHookEnabled();
+  const hookEl = document.getElementById("hookCardContainer");
+  if (hookEl) hookEl.innerHTML = hookOn ? buildHookCardHtml(data, preview, isUnlocked) : "";
+
   const resImg = document.getElementById("resMasterImg");
   resImg.src = getMasterImgSrc(p.imgKey); resImg.style.objectPosition = p.imgPos;
   const payImg = document.getElementById("paywallMasterImg");
@@ -4228,6 +4320,32 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
       <div class="daeun-kr">${du.kr}${du.isCurrent ? ' ★' : ''}</div>
     </div>
   `).join("");
+
+  // [v12] 만세력 접기 — 미잠금(무료 미리보기)에서는 원국·오행·대운 차트를 접고 1줄 요약 토글로 펼치게 한다.
+  //        ?hook=0 킬 스위치면 접지 않고 기존 화면 그대로(토글 버튼도 없음). 인쇄/복사에서는 항상 펼침(아래 getCopyableReportText·@media print 보정).
+  const heroCard = document.querySelector("#resultSection .result-hero-card");
+  if (heroCard) {
+    heroCard.classList.toggle("is-manseryeok-collapsed", Boolean(hookOn && !isUnlocked));
+    let tg = document.getElementById("manseryeokToggle");
+    if (hookOn) {
+      if (!tg) {
+        tg = document.createElement("button");
+        tg.type = "button"; tg.id = "manseryeokToggle"; tg.className = "manseryeok-toggle";
+        tg.onclick = () => {
+          const c = heroCard.classList.toggle("is-manseryeok-collapsed");
+          tg.setAttribute("aria-expanded", String(!c));
+          const lbl = document.getElementById("manseryeokToggleLabel");
+          if (lbl) lbl.textContent = c ? "펼쳐보기 ▼" : "접기 ▲";
+        };
+        heroCard.querySelector(".pillars-wrap").before(tg);
+      }
+      tg.setAttribute("aria-expanded", String(Boolean(isUnlocked)));
+      const shinsalShort = (s.shinsal || []).slice(0, 2).join(", ");
+      tg.innerHTML = `<span class="mt-main">✦ 내 사주 원국 8글자 · 용신 ${EL_META[s.yongsin].name} · 10년 대운 차트<span class="mt-sub">${dm.ch}${db.ch}일주 · ${s.strengthLabel} ${s.strengthScore}점${shinsalShort ? " · " + escHtml(shinsalShort) : ""}</span></span><em id="manseryeokToggleLabel">${isUnlocked ? "접기 ▲" : "펼쳐보기 ▼"}</em>`;
+    } else if (tg) {
+      tg.remove();
+    }
+  }
 
   // 궁합 모드일 때 상대방 사주원국표 + 핵심 요약 별도 렌더링
   renderPartnerPillarsCard(data);
@@ -4551,6 +4669,174 @@ const TEN_GOD_GUARD = {
   "편인": "생각만 늘리고 미루는 습관 주의, 불면·불안성 과소비 차단",
   "정인": "윗사람 말에 휩쓸려 결정 미루지 말고, 도움 요청은 구체적으로"
 };
+
+/* =========================================================================
+   [v12] 3초 소름 적중 훅 (Hook Card) — 무료 미리보기 최상단
+   ① 가장 조심해야 할 구멍 → ② 반드시 잡아야 할 돈·기회 타이밍 → ③ 궁금증 절벽(유료 유도)
+   AI(Worker /api/preview hook) 우선, 없거나 형식이 어긋나면 아래 로컬 훅으로 즉석 생성한다.
+   ========================================================================= */
+const TEN_GOD_HOLE = {
+  "비견": "내 몫을 챙기려다 판돈을 나눠주게 되는 달",
+  "겁재": "웃으면서 '같이 돈 벌자'는 말을 거절하지 못해 지갑이 열리는 달",
+  "식신": "기분 좋게 시작한 일에 돈과 체력을 쏟아붓고 수습만 남는 달",
+  "상관": "한마디 말실수로 애써 쌓은 관계와 평판이 흔들리는 달",
+  "편재": "큰돈 얘기에 눈이 멀어 견적도 안 받아보고 결제·서명하게 되는 달",
+  "정재": "안전해 보이는 지출과 약속이 겹겹이 쌓여 통장이 조용히 비는 달",
+  "편관": "일이 한꺼번에 몰려 몸과 신경이 먼저 바닥나는 달",
+  "정관": "서류·규정·책임이 겹쳐 숨이 막히고 작은 절차 누락이 크게 돌아오는 달",
+  "편인": "생각이 꼬리를 물어 밤새 뒤척이다 엉뚱한 결정을 내리는 달",
+  "정인": "고민만 쌓이고 결정을 미루다 기회의 문이 닫히는 달"
+};
+const TEN_GOD_MONEY = {
+  "비견": "내 몫을 바로 챙길 수 있는 달", "겁재": "경쟁에서 이기고 판돈을 키우는 달",
+  "식신": "만들어둔 결과물이 돈으로 바뀌는 달", "상관": "발표·영업·협상에서 판을 뒤집는 달",
+  "편재": "판이 넓어지고 돈 얘기가 먼저 걸려오는 달", "정재": "정산·계약·고정 수입이 손에 잡히는 달",
+  "편관": "이직·승진·자격 도전이 통하는 달", "정관": "문서·계약·인허가가 매끄럽게 풀리는 달",
+  "편인": "공부·자격·기획이 결실로 이어지는 달", "정인": "귀인·윗사람의 도움으로 길이 열리는 달"
+};
+const TEN_GOD_TIMING_ACT = {
+  "비견": "내 몫을 문서로 못 박고, 미뤄둔 수금·정산을 직접 챙기세요",
+  "겁재": "경쟁 입찰·가격 비교로 판을 키우되, 지인 돈 거래는 상한액부터 정하세요",
+  "식신": "만들어둔 결과물·콘텐츠·서비스를 공개하고 체험·시식 제안을 밀어붙이세요",
+  "상관": "발표·협상·영업의 승부수를 이 달에 몰아넣으세요 (단, 말은 한 톤 낮춰서)",
+  "편재": "단가 인상·새 매출처·부업 런칭을 이 달에 걸고, 큰 지출은 견적 2곳을 비교하세요",
+  "정재": "정산서·계약서·가계부를 정리하고 고정 수입원·적립 비중을 확정하세요",
+  "편관": "이직·승진 면접, 자격·발표 도전을 이 달에 넣으세요",
+  "정관": "문서·계약·인허가·공식 절차를 이 달에 끝내세요",
+  "편인": "공부·자격증·기획서 마감을 이 달에 두세요",
+  "정인": "윗사람·멘토에게 조언을 구하고 휴식·치료·재충전 예약을 잡으세요"
+};
+
+function hookWithIeyo(word) {
+  const w = String(word == null ? "" : word).trim();
+  if (!w) return "";
+  const c = w.charCodeAt(w.length - 1);
+  const hasBatchim = (c >= 0xAC00 && c <= 0xD7A3) ? ((c - 0xAC00) % 28 !== 0) : false;
+  return w + (hasBatchim ? "이에요" : "예요");
+}
+
+function buildLocalHookNewyear(data) {
+  const s = data.saju, b = buildNewyearBoard(s);
+  const w = b.worst, mi = b.moneyIn[0];
+  const wTen = w.ten || w.tenGod, miTen = mi.ten || mi.tenGod;
+  const chungRows = b.rows.filter(r => r.chung);
+  const nextGo = b.goMonths.filter(x => x.m !== mi.m).slice(0, 2);
+  const holeTitle = `2027년 ${w.m}월 — ${TEN_GOD_HOLE[wTen] || "흐름이 가장 꺾이는 달"}`;
+  const holeText = `${w.m}월(${w.gz})은 12개월 중 흐름이 가장 꺾이는 달(${w.score}점)이에요. ` +
+    (chungRows.length
+      ? `당신 사주 자리와 정면으로 부딪히는 달이라 이사·큰 계약·보증은 그 달을 비워두세요.`
+      : `"${TEN_GOD_GUARD[wTen]}" — 이 한 줄을 그 달의 규칙으로 정해두면 절반은 막아냅니다.`);
+  const holeProof = `근거 · ${w.gz} ${w.score}점(최저)${chungRows.length ? " · 일지 沖" : ""} · 기신 ${EL_META[s.gisin].name} · 돈 샘 ${b.moneyLeak[0].m}월`;
+  const timTitle = `2027년 ${mi.m}월(${mi.gz}) — ${TEN_GOD_MONEY[miTen] || "돈 들어오는 문이 열리는 달"}`;
+  const timText = `${mi.m}월은 12개월 중 '돈 들어오는 문'이 열리는 달(${mi.score}점)이에요. ${TEN_GOD_TIMING_ACT[miTen]} — 이 달 안에 미뤄둔 제안·협상·신청을 한 번에 밀어 넣으세요.` +
+    (nextGo.length ? ` 이어받을 달은 ${nextGo.map(x => x.m + "월").join("·")}.` : "");
+  const timProof = `근거 · 돈 IN ${b.moneyIn.map(x => `${x.m}월(${x.gz})`).join("·")} · 최고 ${b.best.m}월 ${b.best.score}점`;
+  const cliff = `왜 하필 ${w.m}월에 이 구멍이 열리고, ${mi.m}월의 돈을 끝까지 지키는 법 — 막는 법 3가지와 정확한 날짜는 아래 전체 풀이에서 이어집니다.`;
+  return { hole: { title: holeTitle, text: holeText, proof: holeProof }, timing: { title: timTitle, text: timText, proof: timProof }, cliff };
+}
+
+function buildLocalHookLifetime(data) {
+  const s = data.saju, bp = buildLifetimeBlueprint(s);
+  const low = bp.low, peak = bp.peak, weak = EL_META[bp.weakEl];
+  const healthWarn = (EL_HEALTH && EL_HEALTH[bp.weakEl] && EL_HEALTH[bp.weakEl].warn) || weak.lack;
+  const warnShort = String(healthWarn).split(",")[0].trim();
+  const trackShort = bp.track.split("(")[0].trim();
+  const fieldShort = bp.fields[0].split(",")[0].trim();
+  const holeTitle = `${low.ageStart}~${low.ageEnd}세 — 모아둔 돈과 체력이 한꺼번에 새는 10년`;
+  const holeText = `이 나이대(${low.gz} 흐름·${low.score}점)는 10년 단위 흐름 중 기운이 가장 눌리는 구간이에요. 이때 몸에선 "${warnShort}" 같은 신호가 먼저 오고, 돈이 들어와도 머물지 않고 새어 나가니 큰 지출·보증·확장은 다음 흐름으로 미루세요.`;
+  const holeProof = `근거 · ${low.ageStart}~${low.ageEnd}세 ${low.gz} ${low.score}점(최저) · 취약 ${weak.name} · 돈 그릇 ${bp.grade.label} ${bp.vessel}점`;
+  const timTitle = `${peak.ageStart}~${peak.ageEnd}세(${peak.gz}) — 인생의 판이 가장 크게 열리는 10년`;
+  const timText = `이 10년(${peak.score}점)이 당신의 황금 전성기예요. ${trackShort} 쪽 결론이니, ${fieldShort} 같은 분야에 승부수를 몰아넣으세요. 다음 큰 전환은 ${bp.nextTransitionAge}세예요.`;
+  const timProof = `근거 · 황금 대운 ${peak.gz} ${peak.score}점 · ${trackShort} · 추천 ${fieldShort}`;
+  const cliff = `왜 이 나이대에 판이 뒤집히는지, 그 전에 반드시 해둬야 할 일 3가지는 아래 제2~6장 평생 설계도에서 이어집니다.`;
+  return { hole: { title: holeTitle, text: holeText, proof: holeProof }, timing: { title: timTitle, text: timText, proof: timProof }, cliff };
+}
+
+function buildLocalHookLove(data) {
+  if (!data.partner) return buildLocalHookNewyear(data);
+  const lb = buildLoveBlueprint(data), comp = lb.comp, pn = data.partner.name;
+  const g0 = lb.goodMonths[0], b0 = lb.badMonths[0];
+  let label = "속도차형", scene = "같은 사건을 서로 다른 속도로 받아들여 오해가 쌓이는 사이예요.";
+  if (comp.branchChung) { label = "정면충돌형"; scene = "두 사람 사주 자리가 정면으로 부딪혀, 한 사람은 서운함이 생기면 즉시 확인하고 싶어 하고 다른 사람은 열이 오르면 입을 닫아요."; }
+  else if (comp.isWonjin) { label = "확인 강요형"; scene = "서로가 '나를 얼마나 생각하는지'를 말보다 행동으로 확인받으려는 패턴이 반복돼요."; }
+  else if (comp.isHyeong) { label = "기준 싸움형"; scene = "역할·약속·예의의 기준이 서로 달라 사소한 생활 규칙에서 서운함이 쌓여요."; }
+  else if (comp.branchHap) { label = "기대 과잉형"; scene = "애착이 깊은 대신 '말 안 해도 알아주겠지'라는 기대가 높아 작은 무심함에도 크게 흔들려요."; }
+  else if (comp.sangsaeng) { label = "상생형"; scene = "서로를 살려주는 사이지만 한쪽이 일방적으로 챙기는 순간 균형이 무너져요."; }
+  const fmRaw = String(lb.firstMover || "").replace(/\s*\(.*$/, "").trim() || "먼저 연락하는 쪽";
+  const fm = fmRaw === "둘 다" ? "두 사람 중 먼저 연락하는 쪽" : fmRaw;
+  const trig = String(lb.trigger || "").trim();
+  const trigTail = /때$/.test(trig) ? "에 터지는 싸움" : "에서 터지는 싸움";
+  const holeTitle = `${label} — '${trig}'${trigTail}`;
+  const holeText = `${scene} 먼저 문을 여는 쪽은 ${hookWithIeyo(fm)}. 침묵으로 버티면 둘 다 더 굳게 닫힙니다.`;
+  const holeProof = `근거 · 원국 궁합 ${comp.avg}점 · 트리거 ${trig} · 냉각 ${lb.coolHours}시간`;
+  const timTitle = `${g0.m}월(${g0.gz}) — 두 사람 사이 공기가 맑아지는 달(${g0.score}점)`;
+  const timText = `이 달에 미뤄둔 이야기(여행·결혼·같이 사는 문제·큰 결정)를 꺼내면 ${pn} 님의 대답이 가장 부드러워요. 반대로 ${b0.m}월(${b0.gz})엔 같은 말도 다르게 들리니 꺼내지 마세요.`;
+  const timProof = `근거 · 좋은 달 ${lb.goodMonths.map(x => x.m + "월").join("·")} · 조심할 달 ${lb.badMonths.map(x => x.m + "월").join("·")}`;
+  const cliff = `같은 말도 통하는 2027년 달의 이유와 ${pn} 님의 진짜 속마음 — 화해 공식 4단계와 첫 문장은 아래 전체 풀이에서 이어집니다.`;
+  return { hole: { title: holeTitle, text: holeText, proof: holeProof }, timing: { title: timTitle, text: timText, proof: timProof }, cliff };
+}
+
+function buildLocalHook(data) {
+  if (data && data.product === "lifetime") return buildLocalHookLifetime(data);
+  if (data && data.product === "love" && data.partner) return buildLocalHookLove(data);
+  return buildLocalHookNewyear(data);
+}
+
+// 킬 스위치: URL ?hook=0(또는 ?hook=1로 강제 켬), localStorage.CMD_HOOK_AB = "0"
+function isHookEnabled() {
+  try {
+    const q = new URLSearchParams(location.search).get("hook");
+    if (q === "0") return false;
+    if (q === "1") return true;
+    const ab = localStorage.getItem("CMD_HOOK_AB");
+    if (ab === "0" || ab === "off" || ab === "false") return false;
+    return true;
+  } catch (e) { return true; }
+}
+
+// 인쇄 직전에는 접혀 있는 증거(details)를 모두 펼쳐 PDF에 근거까지 남긴다.
+try {
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll(".hook-card details").forEach(function (d) { d.open = true; });
+  });
+} catch (e) {}
+
+function buildHookCardHtml(data, preview, isUnlocked) {
+  const aiHook = preview && preview.hook && preview.hook.hole && preview.hook.timing ? preview.hook : null;
+  const h = aiHook || buildLocalHook(data);
+  const esc = aiHook ? (x => String(x == null ? "" : x)) : (x => escHtml(x)); // AI 훅은 Worker가 이스케이프 완료(plainText/sanitizeInline), 로컬 훅은 여기서 이스케이프
+  const name = data.partner ? `${data.name} ♥ ${data.partner.name}` : `${data.name} 님`;
+  const period = data.product === "lifetime" ? "평생 사주 총운" : data.product === "love" ? "두 사람 인연 진단" : "2027 정미년";
+  const proofOpen = (function () { try { return !(window.matchMedia && window.matchMedia("(max-width: 640px)").matches); } catch (e) { return true; } })();
+  const line = (num, kicker, obj, cls) => `
+       <div class="hook-line ${cls}">
+         <span class="hl-num">${num}</span>
+         <div class="hl-body">
+           <span class="hl-kicker">${kicker}</span>
+           <h4 class="hl-title">${esc(obj.title)}</h4>
+           <p class="hl-text">${esc(obj.text)}</p>
+           ${obj.proof ? `<details class="hl-proof"${proofOpen ? " open" : ""}><summary><span>증거</span>보기 ▾</summary><div class="hl-proof-body"><span>증거</span>${esc(obj.proof)}</div></details>` : ""}
+         </div>
+       </div>`;
+  const cliff = h.cliff || "";
+  return `
+       <section class="hook-card" id="hookCard" aria-label="3초 소름 진단">
+         <div class="hook-head">
+           <span class="hook-eyebrow">✦ 3초 소름 진단</span>
+           <span class="hook-for">${escHtml(name)} · ${period}</span>
+           ${aiHook ? `<span class="hook-live-pill">AI 실시간 맞춤</span>` : ""}
+         </div>
+         ${line("①", "가장 조심해야 할 구멍", h.hole, "is-hole")}
+         ${line("②", "반드시 잡아야 할 돈·기회 타이밍", h.timing, "is-timing")}
+         <div class="hook-cliff">
+           <span class="hc-num">③</span>
+           <p>${esc(cliff)}</p>
+           ${isUnlocked ? `<span class="hook-unlocked-pill">✦ 잠금 해제 완료 — 아래 전체 풀이에서 이어집니다</span>`
+                        : `<button type="button" class="hook-cta" onclick="scrollToEl('paywallGate')">🔓 이유·막는 법·정확한 날짜 보기 →</button>`}
+         </div>
+       </section>`;
+}
+
 function isYukhapBranch(a, b) {
   return [[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]].some(([x,y]) => (a===x && b===y) || (a===y && b===x));
 }
@@ -6826,6 +7112,10 @@ function getCopyableReportText() {
   if (!sec) return "";
   // 원본 DOM을 건드리지 않고 복제본에서 제외 대상을 지운 뒤 텍스트를 뽑는다.
   const clone = sec.cloneNode(true);
+  // [v12] 복사본에서는 만세력 접힘을 풀고 훅 CTA·토글 버튼은 지워, 원국 차트와 훅이 모두 텍스트에 담기게 한다.
+  clone.querySelectorAll(".is-manseryeok-collapsed").forEach(el => el.classList.remove("is-manseryeok-collapsed"));
+  clone.querySelectorAll(".hook-cta, .manseryeok-toggle").forEach(el => el.remove());
+  clone.querySelectorAll(".hook-card details").forEach(d => d.setAttribute("open", ""));
   // UI 껍데기(툴바·버튼·배너·리뷰 유도·공유 카드)는 빼고 리포트 본문만 남긴다.
   const dropSelectors = [
     ".result-top-bar", "#restoreBanner", "#inappWarnBar", "#unlockedCodeBar", "#reportToolbar",
