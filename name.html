@@ -4282,6 +4282,32 @@ const state = {
 
 function $(id) { return document.getElementById(id); }
 function getActiveApiEndpoint() { return (CONFIG.API_ENDPOINT || "").trim().replace(/\/$/, ""); }
+
+/* 일시적 오류(HTTP 502·504·429 또는 네트워크/중단 오류) 시 0.8초 대기 후 한 번만 조용히 재시도.
+   400·401·403·404·409 등 의미 있는 오류(잘못된 코드·이미 사용된 코드 등)는 재시도하지 않는다. */
+function isTransientHttpStatus(status) { return status === 502 || status === 504 || status === 429; }
+function isTransientFetchError(err) {
+  if (!err) return false;
+  const name = err.name || "";
+  if (name === "AbortError" || name === "TimeoutError") return true;
+  if (typeof TypeError !== "undefined" && err instanceof TypeError) return true;
+  return /network|fetch|timeout|timed out|aborted|load failed|connection/i.test(String(err.message || ""));
+}
+async function fetchWithTransientRetry(url, options) {
+  const waitRetry = () => new Promise(resolve => setTimeout(resolve, 800));
+  let res;
+  try {
+    res = await fetch(url, options);
+  } catch (err) {
+    if (!isTransientFetchError(err)) throw err;
+    await waitRetry();
+    return fetch(url, options);
+  }
+  if (!isTransientHttpStatus(res.status)) return res;
+  try { if (res.body && typeof res.body.cancel === "function") res.body.cancel().catch(() => {}); } catch (e) {}
+  await waitRetry();
+  return fetch(url, options);
+}
 function scrollToEl(id) { const el = $(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
 function scrollToTop() { window.scrollTo({ top: 0, behavior: "smooth" }); }
 function hasBatchim(str) {
@@ -4573,7 +4599,7 @@ async function handleAnalyze(e) {
   if (apiUrl) {
     let liveErr = "";
     try {
-      const res = await fetch(`${apiUrl}/api/preview`, {
+      const res = await fetchWithTransientRetry(`${apiUrl}/api/preview`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ product: "name", birthSig: getBirthSig(data), sajuPayload: buildNamePayload(data) })
@@ -5053,7 +5079,7 @@ async function tryUnlock() {
     const ch1El = $("freeChapterContainer");
     const chapter1Summary = ch1El ? ch1El.innerText.replace(/\s+/g, " ").trim().slice(0, 650) : "";
     try {
-      const res = await fetch(`${apiUrl}/api/unlock`, {
+      const res = await fetchWithTransientRetry(`${apiUrl}/api/unlock`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ product: "name", code: rawCode, birthSig: getBirthSig(data), sajuPayload: buildNamePayload(data), chapter1Summary })
