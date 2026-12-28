@@ -1310,7 +1310,7 @@
   }
 
   .refund-notice-box {
-    max-width: 450px; margin: 0 auto 14px; text-align: left;
+    max-width: 450px; margin: 0 auto 10px; text-align: left;
     background: #FFF9EC; border: 1px solid #DFB967; border-radius: 10px;
     padding: 12px 14px; font-size: 12.2px; color: #524229; line-height: 1.6;
   }
@@ -1327,6 +1327,9 @@
     border-color: #DC2626; background: #FEF2F2;
     box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
   }
+  /* [v18] 환불 동의 안내를 열람 코드 입력칸 바로 위에 붙여 배치 */
+  .refund-notice-box + .code-unlock-box { margin-top: 0; padding-top: 0; border-top: none; }
+  .refund-notice-box + .code-unlock-box p { margin-bottom: 8px; }
 
   .vault-storage-tip {
     background: #FAF6EC; border: 1px dashed #C29B48; border-radius: 10px;
@@ -2921,15 +2924,6 @@
           <div class="pw-step"><b>③ 즉시 열람</b>결제 완료 후 웹 화면에서 바로 열람</div>
         </div>
 
-        <div class="refund-notice-box" id="refundNoticeBox">
-          <b>[필수 고지 · 디지털 콘텐츠 청약철회 안내]</b><br>
-          전자상거래법 제17조 제2항 제5호에 따라, 열람 코드를 입력하여 <b>제2장~제5장 본문이 개봉된 이후에는 디지털 콘텐츠 특성상 환불(청약철회)이 불가</b>합니다. (미사용 코드는 구매 후 7일 이내 전액 환불 가능)
-          <label class="refund-agree-label">
-            <input type="checkbox" id="refundAgreeCheck">
-            <span>위 디지털 콘텐츠 개봉 후 환불 불가 안내를 확인하고 동의합니다. (필수)</span>
-          </label>
-        </div>
-
         <div class="checkout-title">결제 수단 선택</div>
         <div class="checkout-grid">
           <!-- ① 토스페이먼츠 공식 결제창 (가맹점 심사 대비 · 테스트 모드) -->
@@ -2988,6 +2982,15 @@
         <p class="npay-assure-line" id="npayAssureLine" role="note">
           <span class="npay-assure-icon" aria-hidden="true">✓</span>결제 후 톡톡으로 코드 수신 · 오류 시 코드 절대 미차감 · 동일 이름·생년월일 평생 재열람
         </p>
+
+        <div class="refund-notice-box" id="refundNoticeBox">
+          <b>[필수 고지 · 디지털 콘텐츠 청약철회 안내]</b><br>
+          전자상거래법 제17조 제2항 제5호에 따라, 열람 코드를 입력하여 <b>제2장~제5장 본문이 개봉된 이후에는 디지털 콘텐츠 특성상 환불(청약철회)이 불가</b>합니다. (미사용 코드는 구매 후 7일 이내 전액 환불 가능)
+          <label class="refund-agree-label">
+            <input type="checkbox" id="refundAgreeCheck">
+            <span>위 디지털 콘텐츠 개봉 후 환불 불가 안내를 확인하고 동의합니다. (필수)</span>
+          </label>
+        </div>
 
         <div class="code-unlock-box">
           <p>스마트스토어 결제 후 톡톡/문자로 받으신 <strong>상품 전용 열람 코드</strong>를 입력해 주세요.</p>
