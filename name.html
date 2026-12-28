@@ -822,6 +822,9 @@
     .chapter-prose, .chapter-prose p, .result-hero-meta h3, .chapter-header h4, .daeun-gz { color: #111 !important; }
     .chapter-prose strong, .chapter-num, .pillars-title, .ms-box .val { color: #7A1A1A !important; }
     .highlight-quote { background: #F8F5EE !important; color: #222 !important; border-left-color: #8C6D1F !important; }
+    .chapter-prose h4 { color: #7A1A1A !important; break-after: avoid; page-break-after: avoid; }
+    .chapter-prose .ch-quote { background: #F8F5EE !important; color: #222 !important; border-color: #999 !important; break-inside: avoid; page-break-inside: avoid; }
+    .chapter-prose .ch-quote::before { color: #777 !important; }
     /* [패치] 미결제 상태(.is-locked)에서는 인쇄·PDF 저장 시에도 제2~6장 본문을 절대 노출하지 않는다. 잠금 해제 후 .is-locked가 제거되면 정상 인쇄된다. */
     .locked-chapters-preview.is-locked { display: none !important; filter: none !important; opacity: 1 !important; max-height: none !important; }
   }
@@ -1113,6 +1116,30 @@
   .highlight-quote {
     background: #FAF4E4; border-left: 4px solid #A82424; color: #2B2118;
     font-weight: 500;
+  }
+  /* [v15] 챕터 읽는 리듬 — 소제목(h4) + 강조 인용구(.ch-quote) */
+  .chapter-prose h4{
+    display:flex; align-items:center; gap:8px;
+    font-family:var(--font-sans); font-size:17px; font-weight:800; color:#7D1717; line-height:1.45;
+    margin:26px 0 10px; padding:0 0 0 12px; border-left:4px solid #C2912B; letter-spacing:-0.01em;
+    word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .chapter-prose h4:first-child{ margin-top:0; }
+  .chapter-prose .ch-quote{
+    position:relative; margin:22px 0; padding:16px 20px 16px 46px; border-radius:0 14px 14px 0;
+    border-left:4px solid #A82424; background:linear-gradient(180deg,#FFF8EC 0%,#F5E9D0 100%);
+    font-family:var(--font-serif); font-size:16.5px; font-weight:600; color:#2B2118; line-height:1.82;
+    word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .chapter-prose .ch-quote::before{
+    content:"❝"; position:absolute; left:14px; top:10px; font-family:var(--font-serif);
+    font-size:26px; line-height:1; color:#B58A32; opacity:.85;
+  }
+  .chapter-prose .ch-quote p{ margin:0; }
+  @media (max-width:640px){
+    .chapter-prose h4{ font-size:15.5px; margin:22px 0 8px; }
+    .chapter-prose .ch-quote{ font-size:15.2px; padding:13px 14px 13px 36px; margin:18px 0; }
+    .chapter-prose .ch-quote::before{ left:10px; top:9px; font-size:22px; }
   }
   .past-verify-box {
     margin: 18px 0; padding: 16px 18px; border-radius: 12px;
