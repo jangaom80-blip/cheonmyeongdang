@@ -4880,8 +4880,8 @@ async function handleAnalyze(e) {
 
   const overlay = $("loadingOverlay");
   const apiUrl = getActiveApiEndpoint();
-  $("loadingTitle").textContent = `백운 선생가 ${data.name} 님의 이름을 감명하는 중...`;
-  $("loadingSub").textContent = "음령오행·81수리 원획 4격·사주 용신 보완도를 계산하고 제1장 이름풀이를 쓰고 있습니다 (약 4~7초).";
+  $("loadingTitle").textContent = `백운 선생이 ${data.name} 님의 이름을 살펴보는 중...`;
+  $("loadingSub").textContent = "이름 소리와 글자 기운, 이름 숫자 4격, 사주와의 보완도를 계산하고 제1장 이름풀이를 쓰고 있습니다 (약 4~7초).";
   overlay.classList.add("show");
 
   if (apiUrl) {
@@ -5517,7 +5517,7 @@ async function tryUnlock() {
   if (apiUrl) {
     btnEl.disabled = true;
     const overlay = $("loadingOverlay");
-    $("loadingTitle").textContent = "백운 선생가 4개 장의 심층 이름풀이를 내려적는 중...";
+    $("loadingTitle").textContent = "백운 선생이 4개 장의 심층 이름풀이를 쓰고 있어요...";
     $("loadingSub").textContent = "열람 코드 검증 및 제2~5장 실시간 집필 중입니다 (약 6~12초 · 오류 시 코드 미차감).";
     overlay.classList.add("show");
     const ch1El = $("freeChapterContainer");
