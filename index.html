@@ -2555,6 +2555,76 @@
 .depth-addon-done .da-head{font-size:13px;color:#D7CCBC;}
 .depth-addon-done a{color:#F5DF98;}
 .da-note{font-size:12px;color:#a99c87;margin:6px 0 0;}
+
+/* ===== [v16] 페이월 전환율·행운카드 업그레이드 ===== */
+/* ① 오픈 특가 카운트다운 (페이월 상단) */
+.pw-countdown{ display:flex; flex-direction:column; align-items:center; gap:2px; max-width:450px; margin:0 auto 16px; padding:9px 14px 8px; border-radius:12px;
+  background:linear-gradient(90deg,#7D1717 0%,#B52626 55%,#7D1717 100%); color:#FFF3D6; box-shadow:0 8px 20px rgba(140,26,26,.24); }
+.pw-cd-line{ display:inline-flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 6px; font-size:13.5px; font-weight:800; letter-spacing:.01em; word-break:keep-all; }
+.pw-cd-time{ font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace; font-size:19px; font-weight:900; letter-spacing:.05em; color:#FFE08A; font-variant-numeric:tabular-nums; }
+.pw-cd-sub{ font-size:11.5px; font-weight:700; color:#F3D9B0; word-break:keep-all; }
+
+/* ② 제2장 흐림 미리보기 */
+.ch2-preview-slot{ margin:0 0 12px; }
+.ch2-preview{ position:relative; overflow:hidden; margin:0; padding:18px 18px 14px; border-radius:16px;
+  background:linear-gradient(165deg,#FFFBF2 0%,#F6ECD8 100%); border:1.5px solid #C9962B; box-shadow:0 10px 26px rgba(45,34,18,.10); }
+.ch2-preview::before{ content:"命"; position:absolute; right:-6px; top:-26px; font-family:var(--font-serif); font-size:112px; color:rgba(168,36,36,.05); pointer-events:none; }
+.ch2-preview > *{ position:relative; z-index:1; }
+.c2-head{ margin-bottom:8px; }
+.c2-kicker{ display:inline-block; font-size:11px; font-weight:800; letter-spacing:.04em; color:#8C1A1A; background:#FFF3DA; border:1px solid #D8B45A; border-radius:999px; padding:2px 9px; margin-bottom:6px; }
+.c2-head h4{ font-family:var(--font-serif); font-size:18.5px; font-weight:800; color:#1F1B18; margin:0 0 4px; word-break:keep-all; }
+.c2-sub{ font-size:12px; color:#6B5B45; font-weight:700; margin:0; word-break:keep-all; }
+.c2-body{ background:#FFFFFF; border:1px solid rgba(166,124,36,.3); border-radius:12px; padding:12px 13px; margin:8px 0 10px; }
+.c2-body p{ margin:0; font-size:14px; line-height:1.72; color:#33291F; word-break:keep-all; overflow-wrap:anywhere; }
+.c2-blur{ display:block; margin-top:3px; filter:blur(4px); -webkit-filter:blur(4px); user-select:none; -webkit-user-select:none; pointer-events:none; }
+.c2-more{ display:flex; width:100%; align-items:center; justify-content:center; gap:6px; border:none; cursor:pointer; background:#A82424; color:#FFF3D6;
+  font-family:var(--font-sans); font-weight:800; font-size:14.5px; padding:12px 14px; border-radius:11px; box-shadow:0 8px 18px rgba(168,36,36,.22); }
+.c2-foot{ font-size:11.5px; color:#7a6a56; margin:8px 2px 0; text-align:center; word-break:keep-all; }
+.paywall-wrapper.has-ch2-preview .paywall-gate{ margin-top:14px; }
+.paywall-wrapper.has-ch2-preview .locked-chapters-preview.is-locked{ -webkit-mask-image:linear-gradient(#000 72%,transparent 100%); mask-image:linear-gradient(#000 72%,transparent 100%); }
+
+/* ③ 궁금한 질문 안내 (페이월 근처) */
+.pq-notice{ margin:0 0 10px; padding:12px 14px; border-radius:13px; background:#FFFFFF; border:1.5px solid #C9962B; box-shadow:0 8px 20px rgba(45,34,18,.08); }
+.pq-notice[hidden]{ display:none !important; }
+.pq-q{ display:block; font-size:13.5px; font-weight:800; color:#8C1A1A; margin-bottom:5px; word-break:keep-all; overflow-wrap:anywhere; }
+.pq-notice p{ margin:0; font-size:13px; line-height:1.62; color:#3D342C; font-weight:600; word-break:keep-all; }
+
+/* ④ 오늘의 행운 카드 (내 사주 대시보드 안) */
+.lucky-card{ margin:12px 0 0; padding:15px 16px 13px; border-radius:16px; background:linear-gradient(160deg,#FFFBF0 0%,#F8EEDB 100%); border:1.5px solid #D4A13E; box-shadow:0 8px 22px rgba(45,34,18,.07); }
+.lucky-head{ display:flex; align-items:center; gap:6px 10px; flex-wrap:wrap; margin-bottom:10px; }
+.lucky-eyebrow{ font-family:var(--font-serif); font-size:16.5px; font-weight:800; color:#7D1717; }
+.lucky-sub{ font-size:11.5px; color:#6B5B45; font-weight:700; }
+.lucky-grid{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+.lucky-item{ background:#FFFFFF; border:1px solid rgba(166,124,36,.3); border-radius:12px; padding:10px 6px 9px; text-align:center; min-width:0; }
+.lk-label{ display:block; font-size:10.8px; font-weight:800; color:#8C7A62; margin-bottom:3px; }
+.lk-val{ display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 5px; font-size:13.5px; font-weight:800; color:#1F1B18; line-height:1.3; word-break:keep-all; overflow-wrap:anywhere; }
+.lk-val.is-good{ color:#166534; }
+.lk-val.is-bad{ color:#A82424; }
+.lk-swatch{ display:inline-block; width:14px; height:14px; border-radius:50%; border:1px solid rgba(45,34,18,.28); flex:0 0 auto; }
+.lucky-foot{ font-size:11px; color:#7a6a56; margin:8px 2px 0; line-height:1.5; }
+
+/* ⑤ 실제 이용자 후기 — 결과 화면(페이월 위) 배치 */
+#resultSection .ur-section{ max-width:100%; margin:26px 0 26px; }
+@media (max-width:640px){
+  .lucky-card{ padding:13px 12px 11px; border-radius:14px; }
+  .lucky-eyebrow{ font-size:15px; }
+  .lucky-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .lucky-item.is-dir, .lucky-item.is-wide{ grid-column:1 / -1; }
+  .ch2-preview{ padding:14px 12px 12px; border-radius:14px; }
+  .c2-head h4{ font-size:16.5px; }
+  .c2-body{ padding:11px 11px 10px; }
+  .c2-body p{ font-size:13.4px; line-height:1.66; }
+  .c2-more{ font-size:14px; padding:11px 12px; }
+  .paywall-wrapper.has-ch2-preview .paywall-gate{ margin-top:12px; }
+  .pw-cd-line{ font-size:12.8px; }
+  .pw-cd-time{ font-size:18px; }
+  #resultSection .ur-section{ margin:22px 0 22px; }
+}
+@media print{
+  .ch2-preview, .pq-notice, .pw-countdown{ display:none !important; }
+  .lucky-card{ background:#FFF !important; border:1px solid #999 !important; box-shadow:none !important; }
+  .lucky-item{ background:#FFF !important; border-color:#CCC !important; }
+}
 </style>
 </head>
 <body>
@@ -2871,6 +2941,14 @@
           <label for="userIsLeap" id="userLeapLabel">윤달(閏月) 출생 체크</label>
         </div>
 
+        <!-- [v16] 가장 궁금한 질문 1줄 (선택) — 유료 풀이·심화 질문 안내에 활용 -->
+        <div class="form-row">
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="userQuestion">가장 궁금한 것 한 줄 (선택)</label>
+            <input type="text" id="userQuestion" maxlength="120" autocomplete="off" placeholder="가장 궁금한 것 한 줄 (선택) — 예: 올해 이직이나 투자 괜찮을까요?">
+          </div>
+        </div>
+
         <!-- 상대방 사주 정보 (궁합 선택 시) -->
         <div class="partner-box" id="partnerBox">
           <div class="form-group-title">
@@ -3019,8 +3097,87 @@
     <!-- 카톡·인스타 공유용 한 장 요약 카드 -->
     <div id="shareCardContainer"></div>
 
+    <!-- [v16] 실제 이용자 후기 — 결제(페이월) 카드 바로 위에서 신뢰 형성 -->
+    <div id="reviewsResultSlot">
+      <!-- 실제 이용자 후기 (하드코딩·더미 없음, Cloudflare Worker + KV 실데이터) -->
+      <section class="ur-section" id="reviewsSection" aria-labelledby="urTitle">
+        <div class="section-head">
+          <span class="section-kicker">REAL READER REVIEWS</span>
+          <h3 id="urTitle">실제 이용자 후기</h3>
+          <p>천명당 감명서를 직접 받아 본 분들이 남긴 솔직한 후기입니다. 지어낸 후기나 대필 후기는 올리지 않습니다.</p>
+        </div>
+
+        <div class="ur-summary">
+          <div class="ur-summary-score">
+            <div class="ur-score" id="urAvgScore">0.0</div>
+            <div>
+              <div class="ur-stars is-empty" id="urAvgStars" aria-hidden="true">☆☆☆☆☆</div>
+              <div class="ur-count" id="urSummaryCount">아직 등록된 후기가 없습니다</div>
+            </div>
+          </div>
+          <button type="button" class="ur-write-toggle" id="urWriteToggle" onclick="toggleReviewForm()">✍ 후기 작성하기</button>
+        </div>
+
+        <!-- 접이식 후기 작성 폼 -->
+        <div class="ur-form-wrap" id="urFormWrap" hidden>
+          <div class="ur-form-title">✍ 실제 이용 후기 남기기</div>
+          <div class="ur-form-sub">직접 경험하신 내용만 솔직하게 남겨 주세요. 등록된 후기는 바로 공개됩니다.</div>
+          <form id="urForm" novalidate onsubmit="submitReview(event)">
+            <div class="ur-form-row">
+              <div class="ur-field">
+                <label for="urNickname">닉네임 <span class="ur-req">*</span></label>
+                <input type="text" id="urNickname" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 부산에서 사주 본 직장인" />
+              </div>
+              <div class="ur-field">
+                <label for="urProduct">이용한 상품 <span class="ur-req">*</span></label>
+                <select id="urProduct" name="product">
+                  <option value="free">무료 감명</option>
+                  <option value="newyear">2027 신년운세</option>
+                  <option value="love">속마음·연애 궁합</option>
+                  <option value="lifetime">평생 사주 총운</option>
+                </select>
+              </div>
+            </div>
+            <div class="ur-field">
+              <label id="urRatingFieldLabel">별점 <span class="ur-req">*</span></label>
+              <div class="ur-rating-row" role="radiogroup" aria-labelledby="urRatingFieldLabel">
+                <div class="ur-star-picker" id="urStarPicker">
+                  <button type="button" class="ur-star-btn" data-score="1" role="radio" aria-checked="false" aria-label="1점">★</button>
+                  <button type="button" class="ur-star-btn" data-score="2" role="radio" aria-checked="false" aria-label="2점">★</button>
+                  <button type="button" class="ur-star-btn" data-score="3" role="radio" aria-checked="false" aria-label="3점">★</button>
+                  <button type="button" class="ur-star-btn" data-score="4" role="radio" aria-checked="false" aria-label="4점">★</button>
+                  <button type="button" class="ur-star-btn" data-score="5" role="radio" aria-checked="false" aria-label="5점">★</button>
+                </div>
+                <span class="ur-rating-label" id="urRatingLabel">5점 · 정말 도움이 됐어요</span>
+              </div>
+            </div>
+            <div class="ur-field">
+              <label for="urContent">후기 내용 <span class="ur-req">*</span></label>
+              <textarea id="urContent" name="content" maxlength="300" placeholder="어떤 점이 좋았는지, 실제로 도움이 된 내용을 5자 이상 적어 주세요. (최대 300자)"></textarea>
+              <div class="ur-char-row"><span>솔직한 후기는 다른 분들에게 큰 도움이 됩니다.</span><span id="urCharCount">0 / 300</span></div>
+            </div>
+            <div class="ur-form-error" id="urFormError" role="alert"></div>
+            <div class="ur-form-actions">
+              <button type="submit" class="ur-submit-btn" id="urSubmitBtn">후기 등록하기</button>
+              <button type="button" class="ur-cancel-btn" onclick="closeReviewForm()">닫기</button>
+            </div>
+            <p class="ur-form-note">※ 광고·비방·개인정보가 담긴 글은 운영자가 확인 후 숨김 처리할 수 있습니다. 작성한 후기는 닉네임·상품·별점·내용·날짜만 공개됩니다.</p>
+          </form>
+        </div>
+
+        <div class="ur-filters" id="urFilters" role="tablist" aria-label="상품별 후기 필터" hidden></div>
+
+        <div class="ur-list" id="urList" aria-live="polite">
+          <div class="ur-loading" id="urLoading">후기를 불러오는 중…</div>
+        </div>
+        <div class="ur-more-wrap"><button type="button" class="ur-more-btn" id="urMoreBtn" onclick="showMoreReviews()" hidden></button></div>
+        <p class="ur-note">* 실제로 풀이를 받아 보신 분들이 직접 작성한 후기를 그대로 게시합니다.<br>운영자는 후기 내용을 임의로 조작하거나 삭제하지 않으며, 실제 후기가 없을 때는 빈 상태로 표시됩니다.</p>
+      </section>
+
+    </div>
+
     <!-- 제2장~제6장 유료 영역 + 페이월 -->
-    <div class="paywall-wrapper">
+    <div class="paywall-wrapper" id="paywallWrapper">
       <!-- [v11] 유료 열람 완료 시에만 노출되는 저장·인쇄 툴바와 한눈에 요약표 -->
       <div class="report-toolbar" id="reportToolbar" aria-label="유료 리포트 저장 및 인쇄">
         <div class="report-toolbar-info">
@@ -3036,7 +3193,17 @@
       <div id="paidChaptersContainer" class="locked-chapters-preview is-locked"></div>
       <div class="depth-addon" id="depthAddonContainer"></div>
 
+      <!-- [v16] 제2장 흐림 미리보기 — 페이월 카드 바로 위에서 결제 동기 부여 -->
+      <div class="ch2-preview-slot" id="ch2PreviewWrap"></div>
+      <!-- [v16] 입력한 궁금한 질문 안내 — 페이월 근처 -->
+      <div class="pq-notice" id="paywallQuestionNotice" hidden></div>
+
       <div class="paywall-gate" id="paywallGate">
+        <!-- [v16] 오픈 특가 6시간 카운트다운 (localStorage 기준) -->
+        <div class="pw-countdown" id="paywallCountdown" role="timer" aria-label="오픈 특가 마감까지 남은 시간">
+          <span class="pw-cd-line"><span aria-hidden="true">⏰</span> 오픈 특가 마감까지 <strong class="pw-cd-time" id="paywallCountdownTime">05:59:59</strong></span>
+          <span class="pw-cd-sub" id="paywallCountdownSub">오픈 특가 한정 · 지금 결제 시 특가 유지</span>
+        </div>
         <div class="paywall-avatar">
           <img id="paywallMasterImg" src="masters/dosa-avatar.jpg" alt="선생님" loading="eager" decoding="sync" style="object-position: 50% 50%">
         </div>
@@ -3176,80 +3343,8 @@
     </div>
   </section>
 
-  <!-- 실제 이용자 후기 (하드코딩·더미 없음, Cloudflare Worker + KV 실데이터) -->
-  <section class="ur-section" id="reviewsSection" aria-labelledby="urTitle">
-    <div class="section-head">
-      <span class="section-kicker">REAL READER REVIEWS</span>
-      <h3 id="urTitle">실제 이용자 후기</h3>
-      <p>천명당 감명서를 직접 받아 본 분들이 남긴 솔직한 후기입니다. 지어낸 후기나 대필 후기는 올리지 않습니다.</p>
-    </div>
-
-    <div class="ur-summary">
-      <div class="ur-summary-score">
-        <div class="ur-score" id="urAvgScore">0.0</div>
-        <div>
-          <div class="ur-stars is-empty" id="urAvgStars" aria-hidden="true">☆☆☆☆☆</div>
-          <div class="ur-count" id="urSummaryCount">아직 등록된 후기가 없습니다</div>
-        </div>
-      </div>
-      <button type="button" class="ur-write-toggle" id="urWriteToggle" onclick="toggleReviewForm()">✍ 후기 작성하기</button>
-    </div>
-
-    <!-- 접이식 후기 작성 폼 -->
-    <div class="ur-form-wrap" id="urFormWrap" hidden>
-      <div class="ur-form-title">✍ 실제 이용 후기 남기기</div>
-      <div class="ur-form-sub">직접 경험하신 내용만 솔직하게 남겨 주세요. 등록된 후기는 바로 공개됩니다.</div>
-      <form id="urForm" novalidate onsubmit="submitReview(event)">
-        <div class="ur-form-row">
-          <div class="ur-field">
-            <label for="urNickname">닉네임 <span class="ur-req">*</span></label>
-            <input type="text" id="urNickname" name="nickname" maxlength="20" autocomplete="nickname" placeholder="예: 부산에서 사주 본 직장인" />
-          </div>
-          <div class="ur-field">
-            <label for="urProduct">이용한 상품 <span class="ur-req">*</span></label>
-            <select id="urProduct" name="product">
-              <option value="free">무료 감명</option>
-              <option value="newyear">2027 신년운세</option>
-              <option value="love">속마음·연애 궁합</option>
-              <option value="lifetime">평생 사주 총운</option>
-            </select>
-          </div>
-        </div>
-        <div class="ur-field">
-          <label id="urRatingFieldLabel">별점 <span class="ur-req">*</span></label>
-          <div class="ur-rating-row" role="radiogroup" aria-labelledby="urRatingFieldLabel">
-            <div class="ur-star-picker" id="urStarPicker">
-              <button type="button" class="ur-star-btn" data-score="1" role="radio" aria-checked="false" aria-label="1점">★</button>
-              <button type="button" class="ur-star-btn" data-score="2" role="radio" aria-checked="false" aria-label="2점">★</button>
-              <button type="button" class="ur-star-btn" data-score="3" role="radio" aria-checked="false" aria-label="3점">★</button>
-              <button type="button" class="ur-star-btn" data-score="4" role="radio" aria-checked="false" aria-label="4점">★</button>
-              <button type="button" class="ur-star-btn" data-score="5" role="radio" aria-checked="false" aria-label="5점">★</button>
-            </div>
-            <span class="ur-rating-label" id="urRatingLabel">5점 · 정말 도움이 됐어요</span>
-          </div>
-        </div>
-        <div class="ur-field">
-          <label for="urContent">후기 내용 <span class="ur-req">*</span></label>
-          <textarea id="urContent" name="content" maxlength="300" placeholder="어떤 점이 좋았는지, 실제로 도움이 된 내용을 5자 이상 적어 주세요. (최대 300자)"></textarea>
-          <div class="ur-char-row"><span>솔직한 후기는 다른 분들에게 큰 도움이 됩니다.</span><span id="urCharCount">0 / 300</span></div>
-        </div>
-        <div class="ur-form-error" id="urFormError" role="alert"></div>
-        <div class="ur-form-actions">
-          <button type="submit" class="ur-submit-btn" id="urSubmitBtn">후기 등록하기</button>
-          <button type="button" class="ur-cancel-btn" onclick="closeReviewForm()">닫기</button>
-        </div>
-        <p class="ur-form-note">※ 광고·비방·개인정보가 담긴 글은 운영자가 확인 후 숨김 처리할 수 있습니다. 작성한 후기는 닉네임·상품·별점·내용·날짜만 공개됩니다.</p>
-      </form>
-    </div>
-
-    <div class="ur-filters" id="urFilters" role="tablist" aria-label="상품별 후기 필터" hidden></div>
-
-    <div class="ur-list" id="urList" aria-live="polite">
-      <div class="ur-loading" id="urLoading">후기를 불러오는 중…</div>
-    </div>
-    <div class="ur-more-wrap"><button type="button" class="ur-more-btn" id="urMoreBtn" onclick="showMoreReviews()" hidden></button></div>
-    <p class="ur-note">* 실제로 풀이를 받아 보신 분들이 직접 작성한 후기를 그대로 게시합니다.<br>운영자는 후기 내용을 임의로 조작하거나 삭제하지 않으며, 실제 후기가 없을 때는 빈 상태로 표시됩니다.</p>
-  </section>
+  <!-- [v16] 결과 화면 밖(랜딩)에서는 실제 이용자 후기가 이 자리에 표시됩니다 -->
+  <div id="reviewsLandingSlot"></div>
 
   <!-- 자주 묻는 질문 (FAQ) -->
   <section class="faq-section" id="faqSection">
@@ -4073,7 +4168,7 @@ const POLICY_DOCS = {
     title: "개인정보처리방침",
     html: `
       <h5>1. 수집 및 처리 항목</h5>
-      <p>서비스 이용을 위해 이용자가 직접 입력하는 <strong>이름(또는 호칭), 성별, 생년월일, 출생시간(모름 선택 포함), 양력/음력·윤달 구분</strong>과 궁합 풀이의 경우 <strong>상대방의 이름·성별·생년월일·출생시간</strong>을 처리합니다.</p>
+      <p>서비스 이용을 위해 이용자가 직접 입력하는 <strong>이름(또는 호칭), 성별, 생년월일, 출생시간(모름 선택 포함), 양력/음력·윤달 구분</strong>, 선택 입력하는 <strong>가장 궁금한 질문 한 줄</strong>과 궁합 풀이의 경우 <strong>상대방의 이름·성별·생년월일·출생시간</strong>을 처리합니다.</p>
       <h5>2. 처리 목적</h5>
       <ul>
         <li>입력하신 정보는 만세력 사주원국 계산과 <strong>사주·궁합 리포트(무료 제1장 및 유료 제2~6장) 생성</strong> 목적으로만 사용됩니다.</li>
@@ -4180,9 +4275,13 @@ function initApp() {
   } catch (e) {}
   refreshVaultCount();
   setupFloatingObservers();
+  // [v16] 결과 화면 밖(랜딩)에서는 후기를 제자리(#reviewsLandingSlot)에 둔다. 결과가 열리면 renderResult가 페이월 위로 옮긴다.
+  placeReviews("landing");
   initReviews();
   restorePendingSessionIfAny();
   consumeBundlePass();
+  // [v16] 페이월 상단 오픈 특가 6시간 카운트다운 시작
+  startOfferCountdown();
   // [v10] 토스페이먼츠 테스트 결제창 복귀 배너
   handleTossReturn();
   // [v14] 포트원(PortOne) V2 테스트 결제창 복귀 처리
@@ -4384,6 +4483,9 @@ async function handleAnalyze(e) {
   const d = parseInt(document.getElementById("birthDay").value, 10);
   const hr = document.getElementById("birthTime").value;
   const isLeap = document.getElementById("userIsLeap").checked;
+  // [v16] 가장 궁금한 질문 1줄 (선택)
+  const qInput = document.getElementById("userQuestion");
+  const userQuestion = qInput ? qInput.value.replace(/\s+/g, " ").trim().slice(0, 120) : "";
 
   const saju = calcSajuFull(y, m, d, hr, state.gender, state.cal, isLeap);
 
@@ -4405,7 +4507,7 @@ async function handleAnalyze(e) {
   state.aiPreview = null;
   state.aiChapters = null;
   state.usedCode = "";
-  state.lastData = { name, gender: state.gender, cal: state.cal, isLeap, hr, saju, partner, product: state.product };
+  state.lastData = { name, gender: state.gender, cal: state.cal, isLeap, hr, saju, partner, product: state.product, userQuestion };
 
   const overlay = document.getElementById("loadingOverlay");
   const p = PRODUCTS[state.product];
@@ -4709,7 +4811,15 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
     document.getElementById("unlockCodeInput").placeholder = "이 상품 전용 코드 입력";
     document.getElementById("unlockCodeInput").value = "";
     document.getElementById("unlockError").textContent = "";
+    // [v16] 오픈 특가 카운트다운 상품별 문구
+    const cdSub = document.getElementById("paywallCountdownSub");
+    if (cdSub) cdSub.textContent = `오픈 특가 ${p.price} · 정가 ${p.origPrice}`;
+    updateOfferCountdown();
   }
+
+  // [v16] 제2장 흐림 미리보기 + 궁금한 질문 안내 (미잠금일 때만 표시)
+  renderChapter2Preview(data, localChapters, isUnlocked);
+  renderQuestionNotice(data, isUnlocked);
 
   // [v11] 유료 열람 완료 시에만: 한눈에 요약표(제2장 바로 위) + 저장·인쇄 툴바
   renderReportSummary(data, isUnlocked);
@@ -4731,11 +4841,139 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
   }
   const agreeEl = document.getElementById("refundAgreeCheck");
   if (!isUnlocked && agreeEl) agreeEl.checked = false;
+  // [v16] 후기 섹션: 미잠금 결과 화면에서는 페이월 바로 위, 잠금 해제 후에는 랜딩으로 되돌린다.
+  placeReviews(isUnlocked ? "landing" : "result");
   document.getElementById("resultSection").classList.add("show");
   updateFloatingUiVisibility();
   if (!showRestoreBanner) scrollToEl("resultSection");
 }
 
+
+/* =========================================================================
+   [v16] 페이월 전환율 업그레이드 — 후기 배치 · 제2장 흐림 미리보기 · 질문 안내 · 오픈특가 카운트다운
+   ========================================================================= */
+// ① 실제 이용자 후기 위치: 결과 화면(미잠금)에서는 페이월 바로 위, 랜딩/잠금해제 후에는 제자리
+function placeReviews(mode) {
+  const sec = document.getElementById("reviewsSection");
+  if (!sec) return;
+  const slot = document.getElementById(mode === "result" ? "reviewsResultSlot" : "reviewsLandingSlot");
+  if (slot && sec.parentNode !== slot) slot.appendChild(sec);
+}
+
+// ② 제2장 흐림 미리보기 — 실제 사주 데이터로 생성된 제2장 결정론적 도입부
+function chHtmlToPlainText(html) {
+  const d = document.createElement("div");
+  d.innerHTML = String(html || "").replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ");
+  return (d.textContent || "").replace(/\s+/g, " ").trim();
+}
+function splitKoreanSentences(text) {
+  const out = [];
+  let cur = "";
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    cur += ch;
+    if (ch === "." || ch === "!" || ch === "?") {
+      const nx = text[i + 1] || "";
+      if (!nx || /[\s"'”’)\]]/.test(nx)) {
+        if (cur.trim()) out.push(cur.trim());
+        cur = "";
+      }
+    }
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+function buildChapter2PreviewHtml(data, localChapters) {
+  const ch2 = localChapters && localChapters[1];
+  if (!ch2) return "";
+  const pTags = String(ch2.body || "").match(/<p[^>]*>[\s\S]*?<\/p>/gi) || [];
+  let sents = [];
+  for (let i = 0; i < pTags.length && sents.length < 4; i++) {
+    const t = chHtmlToPlainText(pTags[i]);
+    if (!t) continue;
+    sents = sents.concat(splitKoreanSentences(t));
+  }
+  if (!sents.length) sents = splitKoreanSentences(chHtmlToPlainText(ch2.body));
+  if (!sents.length) sents = ["제2장 본문은 아래 잠금 해제 후 바로 이어집니다."];
+  const visibleSent = sents.slice(0, 2).join(" ");
+  let hiddenSent = sents.slice(2).join(" ");
+  if (!hiddenSent) hiddenSent = "이어지는 제2장 본문에서 정확한 달과 날짜, 실행 순서까지 이어집니다.";
+  if (hiddenSent.length > 110) hiddenSent = hiddenSent.slice(0, 110).trim() + "…";
+  const who = (data && data.name) ? `${escHtml(data.name)} 님의 ` : "";
+  return `
+    <section class="ch2-preview" id="ch2Preview" aria-label="제2장 재물·기회 흐름 미리보기">
+      <div class="c2-head">
+        <span class="c2-kicker">✦ 미리보기 · ${escHtml(ch2.num || "제2장")}</span>
+        <h4>제2장 재물·기회 흐름 미리보기</h4>
+        <p class="c2-sub">${escHtml(ch2.title || "")}</p>
+      </div>
+      <div class="c2-body">
+        <p>${escHtml(visibleSent)}<span class="c2-blur" aria-hidden="true">${escHtml(hiddenSent)}</span></p>
+      </div>
+      <button type="button" class="c2-more" onclick="scrollToEl('paywallGate')">🔒 이어지는 전체 풀이 열기 →</button>
+      <p class="c2-foot">${who}실제 사주 데이터로 계산한 제2장 도입부예요.</p>
+    </section>`;
+}
+function renderChapter2Preview(data, localChapters, isUnlocked) {
+  const wrap = document.getElementById("ch2PreviewWrap");
+  const pw = document.getElementById("paywallWrapper");
+  if (!wrap) return;
+  if (isUnlocked) {
+    wrap.innerHTML = "";
+    if (pw) pw.classList.remove("has-ch2-preview");
+    return;
+  }
+  const html = buildChapter2PreviewHtml(data, localChapters);
+  wrap.innerHTML = html;
+  if (pw) pw.classList.toggle("has-ch2-preview", Boolean(html));
+}
+
+// ③ 입력한 궁금한 질문 안내 (미잠금 + 질문 입력 시에만)
+function renderQuestionNotice(data, isUnlocked) {
+  const el = document.getElementById("paywallQuestionNotice");
+  if (!el) return;
+  const q = String((data && data.userQuestion) || "").trim();
+  if (isUnlocked || !q) {
+    el.hidden = true;
+    el.innerHTML = "";
+    return;
+  }
+  el.hidden = false;
+  el.innerHTML = `<span class="pq-q">💬 입력하신 질문 · “${escHtml(q)}”</span>
+      <p>입력하신 질문에 대한 맞춤 답변은 아래 제6장 및 1:1 심화 질문(2,900원)에서 확인하실 수 있어요.</p>`;
+}
+
+// ④ 오픈 특가 6시간 카운트다운 — 방문자 브라우저 localStorage 기준, 만료 시 리셋
+const OFFER_CD_KEY = "CMD_OFFER_DEADLINE_V1";
+const OFFER_CD_MS = 6 * 60 * 60 * 1000;
+let offerCdTimer = null;
+function getOfferDeadline() {
+  const now = Date.now();
+  try {
+    let v = Number(localStorage.getItem(OFFER_CD_KEY) || "0");
+    if (!v || isNaN(v) || v <= now || v > now + OFFER_CD_MS + 60000) {
+      v = now + OFFER_CD_MS;
+      localStorage.setItem(OFFER_CD_KEY, String(v));
+    }
+    return v;
+  } catch (e) { return now + OFFER_CD_MS; }
+}
+function updateOfferCountdown() {
+  const el = document.getElementById("paywallCountdownTime");
+  if (!el) return;
+  const remain = getOfferDeadline() - Date.now();
+  if (remain <= 0) { el.textContent = "05:59:59"; return; }
+  const tot = Math.floor(remain / 1000);
+  const hh = Math.floor(tot / 3600);
+  const mm = Math.floor((tot % 3600) / 60);
+  const ss = tot % 60;
+  const p2 = n => String(n).padStart(2, "0");
+  el.textContent = `${p2(hh)}:${p2(mm)}:${p2(ss)}`;
+}
+function startOfferCountdown() {
+  updateOfferCountdown();
+  if (!offerCdTimer) offerCdTimer = setInterval(updateOfferCountdown, 1000);
+}
 
 function buildPillarsColsHtml(sajuObj) {
   const cols = [
@@ -5176,6 +5414,55 @@ const SHINSAL_MEAN = {
   "양인살": "칼 같은 결단력과 추진력",
   "문창·학당 기운": "글·공부·자격에서 빛나는 재능"
 };
+/* [v16] 오늘의 행운 카드 — 용신 오행 · 일지 합충으로 뽑는 무료 개운 미니 카드 */
+const LUCKY_EL_MAP = {
+  wood:  { colorName: "초록·청록", swatch: "#2E8B57", nums: "3 · 8", dir: "동쪽" },
+  fire:  { colorName: "빨강·주황", swatch: "#D24B47", nums: "2 · 7", dir: "남쪽" },
+  earth: { colorName: "노랑·황토", swatch: "#C08A16", nums: "5 · 0", dir: "남서·중앙" },
+  metal: { colorName: "흰색·실버", swatch: "#C7CFD9", nums: "4 · 9", dir: "서쪽" },
+  water: { colorName: "파랑·검정", swatch: "#3A72BC", nums: "1 · 6", dir: "북쪽" }
+};
+const LUCKY_YUKHAP = [1,0,11,10,9,8,7,6,5,4,3,2];
+const LUCKY_SAMHAP = [[2,6,10],[5,9,1],[8,0,4],[11,3,7]];
+function buildLuckyCardHtml(s) {
+  const db = BRANCHES[s.dp.b];
+  const lm = LUCKY_EL_MAP[s.yongsin] || LUCKY_EL_MAP.wood;
+  const yongM = EL_META[s.yongsin];
+  const samGroup = LUCKY_SAMHAP.find(g => g.includes(s.dp.b)) || [];
+  const goodIdx = Array.from(new Set([LUCKY_YUKHAP[s.dp.b]].concat(samGroup.filter(i => i !== s.dp.b))));
+  const goodAnimals = goodIdx.map(i => BRANCHES[i].animal + "띠");
+  const badAnimal = BRANCHES[(s.dp.b + 6) % 12].animal + "띠";
+  return `
+      <div class="lucky-card" id="luckyCard" aria-label="오늘의 행운 카드">
+        <div class="lucky-head">
+          <span class="lucky-eyebrow">🍀 오늘의 행운 카드</span>
+          <span class="lucky-sub">용신 ${yongM.name} · ${db.ch}${db.kr}(${db.animal})일지 기준</span>
+        </div>
+        <div class="lucky-grid">
+          <div class="lucky-item is-color">
+            <span class="lk-label">행운의 색</span>
+            <span class="lk-val"><i class="lk-swatch" style="background:${lm.swatch}"></i>${lm.colorName}</span>
+          </div>
+          <div class="lucky-item">
+            <span class="lk-label">행운 숫자</span>
+            <span class="lk-val">${lm.nums}</span>
+          </div>
+          <div class="lucky-item is-dir">
+            <span class="lk-label">행운 방향</span>
+            <span class="lk-val">${lm.dir}</span>
+          </div>
+          <div class="lucky-item is-wide">
+            <span class="lk-label">잘 맞는 띠</span>
+            <span class="lk-val is-good">${goodAnimals.join(" · ")}</span>
+          </div>
+          <div class="lucky-item is-wide">
+            <span class="lk-label">조심할 띠</span>
+            <span class="lk-val is-bad">${badAnimal}</span>
+          </div>
+        </div>
+        <p class="lucky-foot">* 용신 오행과 일지의 합·충 관계로 계산한 참고용 개운 포인트예요.</p>
+      </div>`;
+}
 function buildSajuDashboardHtml(data) {
   const s = data.saju;
   const dm = STEMS[s.dp.s];
@@ -5247,6 +5534,7 @@ function buildSajuDashboardHtml(data) {
           </div>
         </div>
       </div>
+      ${buildLuckyCardHtml(s)}
       <p class="dash-foot">같은 생년월일 · 같은 출생 시간이면 언제 넣어도 8글자와 오행 비율·핵심 기운 계산값은 똑같아요.</p>
     </section>`;
 }
@@ -7348,6 +7636,8 @@ function buildSajuPayloadForAI(data) {
       monthlyScores: s.months2027.map(m => `${m.m}월(${m.gz}):${m.score}점`).join(", ")
     }
   };
+  // [v16] 입력 폼에서 받은 가장 궁금한 질문 1줄 (선택) — 서버 프롬프트 참고용
+  if (data.userQuestion) base.userQuestion = data.userQuestion;
   if (data.partner) {
     const ps = data.partner.saju;
     const comp = calcRealCompatibility(s, ps);
@@ -7830,7 +8120,7 @@ function renderDepthAddon(data, isUnlocked) {
     <div class="da-topics">${topics.map(t => `<button type="button" class="da-chip" data-topic="${escHtml(t)}" onclick="selectDepthTopic(this)">${escHtml(t)}</button>`).join("")}</div>
     <a class="bo-cta da-store" href="${CONFIG.OFFERS.depth1.storeUrl}" target="_blank" rel="noopener">네이버 스마트스토어에서 심화 질문 추가권 구매 (2,900원) →</a>
     <div class="da-inputs">
-      <input type="text" id="depthQuestionInput" maxlength="120" placeholder="더 궁금한 점 한 줄 (선택 · 120자 이내)">
+      <input type="text" id="depthQuestionInput" maxlength="120" value="${escHtml((state.lastData && state.lastData.userQuestion) || "")}" placeholder="더 궁금한 점 한 줄 (선택 · 120자 이내)">
       <input type="text" id="depthCodeInput" placeholder="심화 질문 코드 (DEEP-XXXX-XXXX)" onkeydown="if(event.key==='Enter'){event.preventDefault();openDepthAddon();}">
       <button type="button" id="depthOpenBtn" onclick="openDepthAddon()">심화 풀이 열기</button>
     </div>
