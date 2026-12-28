@@ -2625,6 +2625,132 @@
   .lucky-card{ background:#FFF !important; border:1px solid #999 !important; box-shadow:none !important; }
   .lucky-item{ background:#FFF !important; border-color:#CCC !important; }
 }
+/* ===== [v17] 1단 — 내 사주 팩트폭행 포스터 카드 (다크 골드·주홍) ===== */
+.saju-poster{
+  position:relative; overflow:hidden; margin:0 0 18px; padding:26px 24px 20px; border-radius:20px;
+  background:
+    radial-gradient(120% 90% at 86% 0%, rgba(186,44,36,.40) 0%, rgba(186,44,36,0) 56%),
+    linear-gradient(160deg, #1B1310 0%, #2B1514 48%, #120D0B 100%);
+  border:1.5px solid #C9962B;
+  box-shadow:0 18px 44px rgba(20,10,8,.44), inset 0 0 0 1px rgba(245,223,152,.08);
+  color:#F5EFE4;
+}
+.saju-poster::before{ content:"命"; position:absolute; right:-18px; top:-42px; font-family:var(--font-serif);
+  font-size:200px; line-height:1; color:rgba(245,223,152,.06); pointer-events:none; }
+.saju-poster::after{ content:""; position:absolute; inset:9px; border-radius:14px; border:1px solid rgba(201,150,43,.30); pointer-events:none; }
+.saju-poster > *{ position:relative; z-index:1; }
+.sp-top{ display:flex; align-items:center; gap:7px 9px; flex-wrap:wrap; margin-bottom:14px; }
+.sp-badge{ display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; letter-spacing:.01em;
+  color:#FFF3D6; background:rgba(168,36,36,.92); border:1px solid rgba(245,223,152,.55); border-radius:999px; padding:5px 12px; }
+.sp-for{ font-size:12.5px; font-weight:800; color:#E8D6B0; }
+.sp-live{ margin-left:auto; font-size:10.5px; font-weight:800; color:#2B1A08;
+  background:linear-gradient(90deg,#F5DF98,#D4A13E); border-radius:999px; padding:3px 9px; white-space:nowrap; }
+.sp-nick{ font-family:var(--font-serif); font-size:clamp(30px,7.8vw,46px); font-weight:900; line-height:1.22;
+  letter-spacing:-0.02em; color:#FFE9A8; margin:0 0 11px; word-break:keep-all; overflow-wrap:anywhere;
+  text-shadow:0 3px 16px rgba(0,0,0,.5); }
+.sp-kw-row{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:15px; }
+.sp-kw{ display:inline-flex; align-items:center; gap:4px; font-size:13.5px; font-weight:800; color:#FFF3D6;
+  background:rgba(245,223,152,.10); border:1px solid rgba(212,175,55,.68); border-radius:999px; padding:5px 13px; }
+.sp-hits{ list-style:none; margin:0 0 15px; padding:0; display:flex; flex-direction:column; gap:9px; }
+.sp-hit{ display:flex; gap:10px; align-items:flex-start; padding:11px 12px; border-radius:12px;
+  background:rgba(255,255,255,.055); border:1px solid rgba(245,223,152,.18); }
+.sp-hit .sp-num{ flex:0 0 auto; width:24px; height:24px; border-radius:50%;
+  background:linear-gradient(180deg,#D4A13E,#A82424); color:#FFF8E6; font-weight:900; font-size:12.5px;
+  display:flex; align-items:center; justify-content:center; margin-top:2px; }
+.sp-hit p{ margin:0; font-size:14.8px; line-height:1.62; color:#FFF6E2; font-weight:700; word-break:keep-all; overflow-wrap:anywhere; }
+.sp-split{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:15px; }
+.sp-cell{ border-radius:13px; padding:12px 13px 11px; min-width:0; }
+.sp-cell.is-avoid{ background:linear-gradient(165deg, rgba(168,36,36,.34), rgba(110,18,18,.18)); border:1px solid rgba(239,120,110,.6); }
+.sp-cell.is-grab{ background:linear-gradient(165deg, rgba(26,127,67,.34), rgba(16,80,44,.18)); border:1px solid rgba(120,220,160,.55); }
+.sp-cell .sp-label{ display:block; font-size:12.5px; font-weight:900; margin-bottom:5px; letter-spacing:.01em; }
+.sp-cell.is-avoid .sp-label{ color:#FFB9B2; }
+.sp-cell.is-grab .sp-label{ color:#A9F0C6; }
+.sp-cell p{ margin:0; font-size:13.6px; line-height:1.55; font-weight:700; color:#FFF6E2; word-break:keep-all; overflow-wrap:anywhere; }
+.sp-actions{ display:flex; flex-direction:column; gap:8px; }
+.sp-btn{ display:flex; width:100%; align-items:center; justify-content:center; gap:7px; border:none; cursor:pointer;
+  padding:13px 14px; border-radius:12px; font-family:var(--font-sans); font-size:15px; font-weight:900; }
+.sp-btn.is-save{ background:linear-gradient(90deg,#F5DF98 0%,#D4A13E 100%); color:#2A1B08; box-shadow:0 10px 24px rgba(0,0,0,.35); }
+.sp-btn.is-share{ background:rgba(255,255,255,.08); color:#FFF3D6; border:1px solid rgba(245,223,152,.45); }
+.sp-btn.sp-share-alt{ display:none; }
+.sp-btn.sp-share-alt.show{ display:flex; }
+.sp-foot{ font-size:11px; color:#B9A98C; text-align:center; margin:10px 0 0; line-height:1.5; }
+@media (max-width:640px){
+  .saju-poster{ padding:20px 15px 16px; border-radius:18px; }
+  .saju-poster::after{ inset:6px; border-radius:13px; }
+  .sp-nick{ font-size:clamp(27px,7.6vw,36px); margin-bottom:9px; }
+  .sp-badge{ font-size:11px; padding:4px 10px; }
+  .sp-for{ font-size:11.5px; }
+  .sp-hit{ padding:9px 10px; gap:8px; }
+  .sp-hit p{ font-size:13.6px; line-height:1.58; }
+  .sp-split{ gap:7px; }
+  .sp-cell{ padding:10px 9px 9px; border-radius:11px; }
+  .sp-cell .sp-label{ font-size:11.2px; }
+  .sp-cell p{ font-size:12.3px; line-height:1.5; }
+  .sp-btn{ font-size:14.5px; padding:12px 12px; }
+}
+@media print{
+  .saju-poster{ background:#FFF !important; border:1px solid #999 !important; box-shadow:none !important; color:#111 !important; break-inside:avoid; page-break-inside:avoid; }
+  .saju-poster::before, .saju-poster::after{ display:none !important; }
+  .sp-nick{ color:#7A1A1A !important; text-shadow:none !important; }
+  .sp-badge{ background:#FFF !important; color:#7A1A1A !important; border-color:#999 !important; }
+  .sp-for, .sp-hit p, .sp-cell p, .sp-foot{ color:#111 !important; }
+  .sp-kw{ color:#111 !important; border-color:#999 !important; background:transparent !important; }
+  .sp-hit{ background:#FFF !important; border-color:#CCC !important; }
+  .sp-cell.is-avoid, .sp-cell.is-grab{ background:#FFF !important; border-color:#999 !important; }
+  .sp-cell.is-avoid .sp-label, .sp-cell.is-grab .sp-label{ color:#111 !important; }
+  .sp-actions, .sp-live{ display:none !important; }
+}
+
+/* ===== [v17] 2단 — 오행 비율 요약 (오늘의 행운 카드와 함께) ===== */
+.mini-summary{ margin:0 0 22px; }
+.mini-oh-card{ margin:0 0 12px; padding:15px 16px 13px; border-radius:16px; background:linear-gradient(160deg,#FFFBF0 0%,#F8EEDB 100%);
+  border:1.5px solid rgba(166,124,36,.45); box-shadow:0 8px 22px rgba(45,34,18,.07); }
+.mini-oh-head{ display:flex; align-items:center; gap:5px 10px; flex-wrap:wrap; margin-bottom:10px; }
+.mini-eyebrow{ font-family:var(--font-serif); font-size:16.5px; font-weight:800; color:#7D1717; }
+.mini-for{ font-size:11.8px; color:#6B5B45; font-weight:700; word-break:keep-all; }
+.mini-oh-bars{ display:flex; flex-direction:column; gap:7px; }
+.mso-row{ display:grid; grid-template-columns:46px 1fr auto; align-items:center; gap:8px; }
+.mso-name{ font-size:12.5px; font-weight:800; white-space:nowrap; }
+.mso-track{ height:10px; border-radius:999px; background:rgba(45,34,18,.1); overflow:hidden; }
+.mso-fill{ height:100%; border-radius:999px; min-width:6px; }
+.mso-val{ font-size:11.5px; font-weight:700; color:#544A40; white-space:nowrap; }
+.mini-summary .lucky-card{ margin:0; }
+@media (max-width:640px){
+  .mini-oh-card{ padding:13px 12px 11px; border-radius:14px; }
+  .mini-eyebrow{ font-size:15px; }
+  .mso-row{ grid-template-columns:42px 1fr auto; gap:6px; }
+  .mso-name{ font-size:12px; } .mso-val{ font-size:11px; }
+}
+@media print{
+  .mini-oh-card{ background:#FFF !important; border:1px solid #999 !important; box-shadow:none !important; }
+}
+
+/* ===== [v17] 3단 — 상세 풀이 접힘 아코디언 (기본 접힘) ===== */
+.deep-accordion{ margin:0 0 22px; border-radius:16px; background:#FFFFFF; border:1.5px solid rgba(166,124,36,.48);
+  box-shadow:0 8px 22px rgba(45,34,18,.07); overflow:hidden; }
+.deep-accordion > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; padding:15px 16px;
+  background:linear-gradient(180deg,#FFFBF0 0%,#F7ECD6 100%); }
+.deep-accordion > summary::-webkit-details-marker{ display:none; }
+.deep-accordion > summary::marker{ content:""; }
+.da-pill{ min-width:0; display:flex; flex-direction:column; gap:3px; }
+.da-title{ font-family:var(--font-serif); font-size:16px; font-weight:900; color:#7D1717; word-break:keep-all; }
+.da-sub{ font-size:11.5px; font-weight:700; color:#6B5B45; line-height:1.45; word-break:keep-all; }
+.da-caret{ margin-left:auto; flex:0 0 auto; font-size:12px; color:#8C1A1A; font-weight:900; transition:transform .18s ease; }
+.deep-accordion[open] .da-caret{ transform:rotate(180deg); }
+.deep-accordion-body{ padding:14px 12px 6px; border-top:1px dashed rgba(181,138,50,.45); }
+.deep-accordion-body > #sajuDashboard .dash-head{ margin-top:2px; }
+@media (max-width:640px){
+  .deep-accordion > summary{ padding:13px 13px; }
+  .da-title{ font-size:14.8px; }
+  .da-sub{ font-size:10.8px; }
+  .deep-accordion-body{ padding:12px 8px 4px; }
+}
+@media print{
+  .deep-accordion{ border-color:#CCC !important; box-shadow:none !important; }
+  .deep-accordion > summary{ display:none !important; }
+  .deep-accordion-body{ display:block !important; border-top:none !important; padding:0 !important; }
+}
+
 </style>
 </head>
 <body>
@@ -3050,11 +3176,26 @@
 
     <div id="bundleHubContainer"></div>
 
-    <!-- [v12] 3초 소름 적중 훅 (무료 미리보기 최상단) -->
+    <!-- [v17] 1단 — 내 사주 팩트폭행 포스터 카드 (무료 결과 최상단) -->
+    <div id="sajuPosterCard"></div>
+
+    <!-- [v12] 2단 — 3초 소름 적중 훅 (피할 구멍 vs 잡을 타이밍) -->
     <div id="hookCardContainer"></div>
 
-    <!-- [v15] 내 사주 한 문장 정의 시그니처 카드 + 내 사주 대시보드 4종 (무료 결과 상단, 기본 펼침) -->
-    <div id="sajuDashboard"></div>
+    <!-- [v17] 2단 — 오늘의 행운 카드 & 오행 비율 요약 -->
+    <div id="miniSummarySlot"></div>
+
+    <!-- [v17] 3단 — 상세 풀이 아코디언 (기본 접힘 · 한 문장 정의/신강·신약/핵심 기운/신살·귀인 · 원국 8글자 명식표 · 무료 제1장 상세) -->
+    <details class="deep-accordion" id="deepDiveAccordion">
+      <summary class="deep-accordion-summary">
+        <span class="da-pill">
+          <span class="da-title" id="deepDiveTitle">🔎 내 사주 원국·오행·상세 풀이 펼쳐보기 ▼</span>
+          <span class="da-sub" id="deepDiveSub">한 문장 정의 · 신강/신약 7단계 · 핵심 기운 3가지 · 신살·귀인 · 원국 8글자 명식표 · 무료 제1장 상세 글</span>
+        </span>
+      </summary>
+      <div class="deep-accordion-body" id="deepDiveBody">
+        <!-- [v15] 내 사주 한 문장 정의 시그니처 카드 + 신강/신약 7단계·핵심 기운 3가지·신살/귀인 -->
+        <div id="sajuDashboard"></div>
 
     <div class="result-hero-card">
       <div class="result-hero-top">
@@ -3085,17 +3226,19 @@
       </div>
     </div>
 
-    <!-- 궁합 선택 시 상대방 사주원국표 -->
-    <div class="partner-pillars-card" id="partnerPillarsCard"></div>
+        <!-- 궁합 선택 시 상대방 사주원국표 -->
+        <div class="partner-pillars-card" id="partnerPillarsCard"></div>
 
-    <!-- 10초 핵심 요약 카드 3장 -->
-    <div id="factBombContainer"></div>
+        <!-- 10초 핵심 요약 카드 3장 -->
+        <div id="factBombContainer"></div>
 
-    <!-- 제1장 무료 공개 -->
-    <div id="freeChapterContainer"></div>
+        <!-- 제1장 무료 공개 -->
+        <div id="freeChapterContainer"></div>
 
-    <!-- 카톡·인스타 공유용 한 장 요약 카드 -->
-    <div id="shareCardContainer"></div>
+        <!-- 카톡·인스타 공유용 한 장 요약 카드 -->
+        <div id="shareCardContainer"></div>
+      </div>
+    </details>
 
     <!-- [v16] 실제 이용자 후기 — 결제(페이월) 카드 바로 위에서 신뢰 형성 -->
     <div id="reviewsResultSlot">
@@ -4089,7 +4232,9 @@ let state = {
   usedCode: "",
   bundle: "",
   bundleUnlocked: [],
-  aiDepth: null
+  aiDepth: null,
+  personaCard: null,
+  lastPosterBlob: null
 };
 
 const VAULT_KEY = "CMD_SAVED_REPORTS_V2";
@@ -4567,12 +4712,30 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
   const s = data.saju;
   const dm = STEMS[s.dp.s], db = BRANCHES[s.dp.b];
 
-  // [v12] 3초 소름 적중 훅 — 배지·원국을 그리기 전에 최상단부터 배치 (AI 훅 우선, 없으면 로컬 폴백)
+  // [v17] 1단 — 내 사주 팩트폭행 포스터 카드 (무료 결과 최상단 · AI personaCard 우선, 없으면 로컬 폴백)
+  const posterEl = document.getElementById("sajuPosterCard");
+  if (posterEl) posterEl.innerHTML = buildSajuPosterHtml(data, preview);
+
+  // [v17] 2단 — 3초 소름 진단 훅 + 오늘의 행운 카드 & 오행 비율 요약
   const hookOn = isHookEnabled();
   const hookEl = document.getElementById("hookCardContainer");
   if (hookEl) hookEl.innerHTML = hookOn ? buildHookCardHtml(data, preview, isUnlocked) : "";
 
-  // [v15] 내 사주 대시보드(시그니처 카드 + 무료 핵심 데이터 4종) — 기본 펼침, 무료 결과 상단 노출
+  // [v17] 2단 — 오늘의 행운 카드 & 오행 비율 요약
+  const miniEl = document.getElementById("miniSummarySlot");
+  if (miniEl) miniEl.innerHTML = buildMiniSummaryHtml(data);
+
+  // [v17] 3단 — 상세 풀이 아코디언 (기본 접힘 · 잠금 해제 후에는 자동으로 펼쳐 유료 제2~6장이 바로 보이게)
+  const accEl = document.getElementById("deepDiveAccordion");
+  if (accEl) {
+    accEl.open = Boolean(isUnlocked);
+    const subEl = document.getElementById("deepDiveSub");
+    if (subEl) subEl.textContent = isUnlocked
+      ? "유료 리포트 전체가 펼쳐져 있어요 — 한 문장 정의 · 원국 명식표 · 제1장~제6장 상세 글"
+      : "한 문장 정의 · 신강/신약 7단계 · 핵심 기운 3가지 · 신살·귀인 · 원국 8글자 명식표 · 무료 제1장 상세 글";
+  }
+
+  // [v15] 내 사주 대시보드(시그니처 카드 + 신강/신약 7단계·핵심 기운 3가지·신살/귀인) — 3단 아코디언 안
   const dashEl = document.getElementById("sajuDashboard");
   if (dashEl) dashEl.innerHTML = buildSajuDashboardHtml(data);
 
@@ -4678,30 +4841,12 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
     </div>
   `).join("");
 
-  // [v12] 만세력 접기 — 미잠금(무료 미리보기)에서는 원국·오행·대운 차트를 접고 1줄 요약 토글로 펼치게 한다.
-  //        ?hook=0 킬 스위치면 접지 않고 기존 화면 그대로(토글 버튼도 없음). 인쇄/복사에서는 항상 펼침(아래 getCopyableReportText·@media print 보정).
+  // [v17] 원국 접기는 3단 아코디언(#deepDiveAccordion)이 전담한다 — 기존 히어로 카드 내부 접힘/토글은 제거.
   const heroCard = document.querySelector("#resultSection .result-hero-card");
   if (heroCard) {
-    heroCard.classList.toggle("is-manseryeok-collapsed", Boolean(hookOn && !isUnlocked));
-    let tg = document.getElementById("manseryeokToggle");
-    if (hookOn) {
-      if (!tg) {
-        tg = document.createElement("button");
-        tg.type = "button"; tg.id = "manseryeokToggle"; tg.className = "manseryeok-toggle";
-        tg.onclick = () => {
-          const c = heroCard.classList.toggle("is-manseryeok-collapsed");
-          tg.setAttribute("aria-expanded", String(!c));
-          const lbl = document.getElementById("manseryeokToggleLabel");
-          if (lbl) lbl.textContent = c ? "펼쳐보기 ▼" : "접기 ▲";
-        };
-        heroCard.querySelector(".pillars-wrap").before(tg);
-      }
-      tg.setAttribute("aria-expanded", String(Boolean(isUnlocked)));
-      const shinsalShort = (s.shinsal || []).slice(0, 2).join(", ");
-      tg.innerHTML = `<span class="mt-main">✦ 내 사주 원국 8글자 · 용신 ${EL_META[s.yongsin].name} · 10년 대운 차트<span class="mt-sub">${dm.ch}${db.ch}일주 · ${s.strengthLabel} ${s.strengthScore}점${shinsalShort ? " · " + escHtml(shinsalShort) : ""}</span></span><em id="manseryeokToggleLabel">${isUnlocked ? "접기 ▲" : "펼쳐보기 ▼"}</em>`;
-    } else if (tg) {
-      tg.remove();
-    }
+    heroCard.classList.remove("is-manseryeok-collapsed");
+    const oldTg = document.getElementById("manseryeokToggle");
+    if (oldTg) oldTg.remove();
   }
 
   // 궁합 모드일 때 상대방 사주원국표 + 핵심 요약 별도 렌더링
@@ -5302,8 +5447,517 @@ function isHookEnabled() {
 try {
   window.addEventListener("beforeprint", function () {
     document.querySelectorAll(".hook-card details").forEach(function (d) { d.open = true; });
+    var acc = document.getElementById("deepDiveAccordion");
+    if (acc) acc.open = true;
   });
 } catch (e) {}
+
+/* =========================================================================
+   [v17] 1단 — 내 사주 팩트폭행 포스터 카드 (다크 골드·주홍 · 1080×1350 PNG 저장/공유)
+   2단 — 오늘의 행운 카드 & 오행 비율 요약
+   ========================================================================= */
+const POSTER_PRODUCT_LABEL = {
+  newyear:  { who: "의 2027 사주 정체", avoid: "🚨 올해 피할 달", grab: "🔥 올해 잡을 달" },
+  lifetime: { who: "의 평생 사주 정체", avoid: "🚨 평생 피할 시기", grab: "🔥 평생 잡을 시기" },
+  love:     { who: "의 인연 정체",     avoid: "🚨 조심할 달",     grab: "🔥 좋은 달" },
+  name:     { who: "의 이름 정체",     avoid: "🚨 피할 달",       grab: "🔥 잡을 달" }
+};
+const POSTER_FALLBACK_PREFIX = ["겉바속촉", "속계산", "팩폭러", "조용한", "뒤끝없는", "눈치빠른", "한우물", "정면돌파", "새벽감성", "유연한"];
+const POSTER_FALLBACK_ROLES = ["승부사", "전략가", "불도저", "수호자", "모험가", "감성러", "현실주의자", "고집쟁이"];
+const POSTER_FALLBACK_KEYWORDS = ["선택과 집중", "지갑 단속", "관계 정리", "말조심", "한 우물", "몸 관리", "문서 챙기기", "새 판 짜기", "속도 조절", "계약 점검"];
+// 폴백 카드용 짧은 현실 행동 사전 (명리 용어 없이 단정한 한 줄)
+const POSTER_TEN_GUARD = {
+  "비견": "동업·보증 부탁은 그 자리에서 거절", "겁재": "지인 돈 거래·공동명의 절대 금지",
+  "식신": "구두 약속은 문자로 남기기", "상관": "윗사람·고객에 말실수 조심",
+  "편재": "큰 지출은 견적 2곳 비교 후 결정", "정재": "체면치레 지출은 예산선 안에서만",
+  "편관": "감정적 정면충돌·과로 금지", "정관": "구두 계약·서명 전 재확인",
+  "편인": "밤샘 고민·과소비 차단", "정인": "결정 미루지 않기"
+};
+const POSTER_TEN_GRAB = {
+  "비견": "내 몫은 문서로 못 박기", "겁재": "가격 비교로 판 키우기",
+  "식신": "결과물·콘텐츠 공개하기", "상관": "발표·협상 승부수 던지기",
+  "편재": "단가 인상·새 매출처 뚫기", "정재": "정산·계약·고정 수입 확정",
+  "편관": "이직·승진 면접 밀어붙이기", "정관": "문서·계약·인허가 끝내기",
+  "편인": "자격증·기획서 마감 잡기", "정인": "멘토 조언·휴식 예약 잡기"
+};
+const POSTER_STEM_FACTS = [
+  "남 좋은 일 다 해주다 내 몫은 못 챙기는 게 최대 약점이에요.",
+  "거절 못 해 끌어안은 일이 커지면 밤새 혼자 감당하다 지쳐요.",
+  "분위기 띄우다 뒷정리·카드값은 혼자 감당하는 습관이 있어요.",
+  "상대 말투 하나에 밤새 시나리오 돌리다 결정 타이밍을 놓쳐요.",
+  "지인 부탁·보증 한 번에 거절 못 하고 목돈이 묶이는 타입이에요.",
+  "큰 모험은 피하고 가까운 사람 챙기다 통장이 자꾸 쪼개져요.",
+  "옳고 그름 따지다 정면충돌해 불필요한 적을 만드는 습관이에요.",
+  "완벽해질 때까지 미루거나 자존심 건 소비로 예산을 넘겨요.",
+  "새 판이 자꾸 눈에 들어와 하나를 끝까지 수확 못 하는 타입이에요.",
+  "남 기분 다 읽고 정작 내 몫의 대가를 요구하지 못해요."
+];
+
+function posterFirstClause(text, maxLen) {
+  let t = String(text == null ? "" : text).split(/[,.;(—]/)[0].replace(/\s+/g, " ").trim();
+  if (t.length > maxLen) {
+    const cut = t.slice(0, maxLen);
+    const sp = cut.lastIndexOf(" ");
+    t = (sp > maxLen * 0.55 ? cut.slice(0, sp) : cut).trim();
+  }
+  return t;
+}
+function posterClampRaw(text, maxLen) {
+  let t = String(text == null ? "" : text).replace(/\s+/g, " ").trim();
+  if (t.length > maxLen) {
+    const cut = t.slice(0, maxLen);
+    const sp = cut.lastIndexOf(" ");
+    t = (sp > maxLen * 0.55 ? cut.slice(0, sp) : cut).trim();
+  }
+  return t;
+}
+function posterClampLine(text, maxLen) {
+  let t = posterClampRaw(text, maxLen);
+  if (t && !/[.!?…]$/.test(t)) t += ".";
+  return t;
+}
+
+// 오프라인/폴백용 결정론적 personaCard 생성기 — 같은 사주·상품이면 항상 같은 카드가 나온다.
+function buildFallbackPersonaCard(saju, product, data) {
+  const s = saju;
+  const band = getStrengthStepIdx(s.strengthScore);
+  const animal = BRANCHES[s.dp.b].animal;
+  const seed = (s.dp.s * 7 + s.dp.b * 3 + s.mp.s * 5 + band) % POSTER_FALLBACK_PREFIX.length;
+  const prefix = POSTER_FALLBACK_PREFIX[seed];
+  const useRole = (band >= 5 || s.dp.s % 2 === 0);
+  const tail = useRole ? POSTER_FALLBACK_ROLES[(band + s.dp.s + s.dp.b) % POSTER_FALLBACK_ROLES.length] : animal;
+  const nickname = `${prefix} ${tail}`;
+  const keyword = POSTER_FALLBACK_KEYWORDS[(s.dp.s * 3 + s.dp.b * 5 + s.yongsin.charCodeAt(0) + band) % POSTER_FALLBACK_KEYWORDS.length];
+  const scene = (typeof DAY_STEM_SCENES !== "undefined" && DAY_STEM_SCENES[s.dp.s]) || { moneyLeak: "", newyearRisk: "", lifeMask: "", loveStyle: "" };
+  const moneyHabit = posterClampLine(posterFirstClause(scene.moneyLeak, 36) || "작은 지출이 쌓여 통장이 조용히 비는 습관", 42);
+
+  if (product === "lifetime") {
+    const bp = buildLifetimeBlueprint(s);
+    const track = posterFirstClause(bp.track, 20) || "내 간판을 단 길";
+    const field = posterFirstClause((bp.fields && bp.fields[0]) || "내 적성 분야", 16) || "내 적성 분야";
+    return {
+      nickname, keyword,
+      factHits: [
+        moneyHabit,
+        posterClampLine(`${bp.low.ageStart}~${bp.low.ageEnd}세 — 모아둔 돈과 체력이 한꺼번에 새는 때예요`, 42),
+        posterClampLine(`${track} 쪽이 맞아요. ${field}에서 승부를 보세요`, 42)
+      ],
+      avoidSummary: posterClampRaw(`${bp.low.ageStart}~${bp.low.ageEnd}세 · 큰 지출·보증·확장 금지`, 55),
+      grabSummary: posterClampRaw(`${bp.peak.ageStart}~${bp.peak.ageEnd}세 · ${field} 승부수 밀어붙이기`, 55)
+    };
+  }
+  if (product === "love" && data && data.partner) {
+    const lb = buildLoveBlueprint(data);
+    const pat = String(lb.patternTitle || "속도차형").replace(/\([^)]*\)/g, "").trim() || "속도차형";
+    const fm = String(lb.firstMover || "").split("(")[0].trim() || "먼저 연락하는 쪽";
+    const trigger = posterFirstClause(lb.trigger, 14) || "서운함을 삼키는 순간";
+    const forbid = (lb.forbidden && lb.forbidden[0]) ? posterFirstClause(lb.forbidden[0], 12) : "그 말 한마디";
+    const g0 = lb.goodMonths[0], b0 = lb.badMonths[0];
+    return {
+      nickname, keyword,
+      factHits: [
+        posterClampLine(`${pat} — '${trigger}'에서 터지는 싸움`, 42),
+        posterClampLine(`먼저 문을 여는 쪽은 ${fm}. 침묵으로 버티면 더 굳어요`, 42),
+        posterClampLine(`'${forbid}' 한마디가 화해의 문을 잠가요`, 42)
+      ],
+      avoidSummary: posterClampRaw(`${b0.m}월 · 다툼·재회 압박·긴 문자 금지`, 55),
+      grabSummary: posterClampRaw(`${g0.m}월 · 미뤄둔 이야기(여행·결혼·큰 결정) 꺼내기`, 55)
+    };
+  }
+  const b = buildNewyearBoard(s);
+  const w = b.worst, wTen = w.ten || w.tenGod;
+  const leak = b.moneyLeak[0], leakTen = leak.ten || leak.tenGod;
+  const mi = b.moneyIn[0], miTen = mi.ten || mi.tenGod;
+  const hole = TEN_GOD_HOLE[wTen] || "흐름이 가장 꺾이는 달";
+  const guard = POSTER_TEN_GUARD[leakTen] || posterFirstClause(TEN_GOD_GUARD[leakTen] || "큰 지출 금지", 22) || "큰 지출 금지";
+  const wGuard = POSTER_TEN_GUARD[wTen] || posterFirstClause(TEN_GOD_GUARD[wTen] || "큰 결제·보증 금지", 26) || "큰 결제·보증 금지";
+  const grabAct = POSTER_TEN_GRAB[miTen] || posterFirstClause(TEN_GOD_TIMING_ACT[miTen] || "미뤄둔 일 밀어붙이기", 26) || "미뤄둔 일 밀어붙이기";
+  const stemFact = POSTER_STEM_FACTS[s.dp.s] || moneyHabit;
+  return {
+    nickname, keyword,
+    factHits: [
+      posterClampLine(`${w.m}월 — ${hole}`, 42),
+      posterClampLine(`${leak.m}월엔 돈이 새요. ${guard}`, 42),
+      posterClampLine(stemFact, 42)
+    ],
+    avoidSummary: posterClampRaw(`${w.m}월 · ${wGuard}`, 55),
+    grabSummary: posterClampRaw(`${mi.m}월 · ${grabAct}`, 55)
+  };
+}
+
+// AI personaCard(Worker가 이스케이프 완료) 우선, 없거나 형식이 어긋나면 로컬 폴백
+function resolvePersonaCard(data, preview) {
+  const pc = preview && preview.personaCard;
+  if (pc && typeof pc === "object" &&
+      typeof pc.nickname === "string" && pc.nickname.trim() &&
+      typeof pc.keyword === "string" && pc.keyword.trim() &&
+      Array.isArray(pc.factHits) && pc.factHits.filter(x => String(x || "").trim()).length >= 3 &&
+      typeof pc.avoidSummary === "string" && pc.avoidSummary.trim() &&
+      typeof pc.grabSummary === "string" && pc.grabSummary.trim()) {
+    return {
+      nickname: urUnescape(pc.nickname),
+      keyword: urUnescape(pc.keyword).replace(/^#+/, ""),
+      factHits: pc.factHits.slice(0, 3).map(x => urUnescape(String(x))),
+      avoidSummary: urUnescape(pc.avoidSummary),
+      grabSummary: urUnescape(pc.grabSummary),
+      source: "ai"
+    };
+  }
+  return Object.assign(buildFallbackPersonaCard(data.saju, data.product, data), { source: "local" });
+}
+
+function buildSajuPosterHtml(data, preview) {
+  const persona = resolvePersonaCard(data, preview);
+  state.personaCard = persona;
+  state.lastPosterBlob = null;
+  const labels = POSTER_PRODUCT_LABEL[data.product] || POSTER_PRODUCT_LABEL.newyear;
+  const p = PRODUCTS[data.product] || { name: "사주 풀이" };
+  const name = data.partner ? `${data.name} ♥ ${data.partner.name} 님` : `${data.name} 님`;
+  const hits = persona.factHits.map((h, i) => `
+        <li class="sp-hit"><span class="sp-num">${i + 1}</span><p>${escHtml(h)}</p></li>`).join("");
+  return `
+      <section class="saju-poster" id="sajuPoster" aria-label="내 사주 팩트폭행 포스터 카드" data-persona-source="${persona.source}">
+        <div class="sp-top">
+          <span class="sp-badge">✦ ${escHtml(p.name)}</span>
+          <span class="sp-for" id="posterFor">${escHtml(name)}${labels.who}</span>
+          ${persona.source === "ai" ? '<span class="sp-live">AI 실시간 맞춤</span>' : '<span class="sp-live">내장 엔진</span>'}
+        </div>
+        <h3 class="sp-nick" id="posterNickname">${escHtml(persona.nickname)}</h3>
+        <div class="sp-kw-row"><span class="sp-kw" id="posterKeyword">#${escHtml(persona.keyword)}</span></div>
+        <ol class="sp-hits" id="posterFactHits">${hits}
+        </ol>
+        <div class="sp-split">
+          <div class="sp-cell is-avoid" id="posterAvoid"><span class="sp-label">${labels.avoid}</span><p>${escHtml(persona.avoidSummary)}</p></div>
+          <div class="sp-cell is-grab" id="posterGrab"><span class="sp-label">${labels.grab}</span><p>${escHtml(persona.grabSummary)}</p></div>
+        </div>
+        <div class="sp-actions">
+          <button type="button" class="sp-btn is-save" id="posterSaveBtn" onclick="saveSajuPosterPng()">📸 내 사주 카드 이미지 저장</button>
+          <button type="button" class="sp-btn sp-share-alt" id="posterShareFileBtn" onclick="shareSajuPosterFile()">📤 저장한 사주 카드 이미지로 공유하기</button>
+          <button type="button" class="sp-btn is-share" id="posterShareBtn" onclick="shareSajuPoster()">🔗 카톡·링크 공유</button>
+        </div>
+        <p class="sp-foot">천명당(天命堂) · cheonmyeongdang.kr — 1080×1350 고화질 PNG로 저장해 카톡·인스타에 자랑해 보세요.</p>
+      </section>`;
+}
+
+// 2단 — 오행 비율 요약 (+ buildLuckyCardHtml 오늘의 행운 카드)
+function buildMiniSummaryHtml(data) {
+  const s = data.saju;
+  const total = EL_ORDER.reduce((a, e) => a + (s.counts[e] || 0), 0) || 8;
+  const pcts = EL_ORDER.map(el => ({ el, cnt: s.counts[el] || 0, pct: Math.round(((s.counts[el] || 0) / total) * 100) }));
+  const maxP = pcts.reduce((a, b) => b.pct > a.pct ? b : a, pcts[0]);
+  const minP = pcts.reduce((a, b) => b.pct < a.pct ? b : a, pcts[0]);
+  const bars = pcts.map(p => `
+          <div class="mso-row">
+            <span class="mso-name" style="color:${DASH_EL_COLOR[p.el]}">${EL_META[p.el].name}</span>
+            <div class="mso-track"><div class="mso-fill" style="width:${Math.max(p.pct, 4)}%; background:${DASH_EL_COLOR[p.el]}"></div></div>
+            <span class="mso-val">${p.cnt}개 · ${p.pct}%</span>
+          </div>`).join("");
+  return `
+      <div class="mini-oh-card" id="miniOhaengCard">
+        <div class="mini-oh-head">
+          <span class="mini-eyebrow">✦ 오행 비율 요약</span>
+          <span class="mini-for">${escHtml(data.name)} 님 · 가장 강한 기운 ${EL_META[maxP.el].name} ${maxP.pct}% · 부족한 기운 ${EL_META[minP.el].name} ${minP.pct}%</span>
+        </div>
+        <div class="mini-oh-bars">${bars}</div>
+      </div>
+      ${buildLuckyCardHtml(s)}`;
+}
+
+// ---------- 1080×1350 PNG 포스터 렌더러 ----------
+function posterRoundRect(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+function posterWrapLines(ctx, text, maxWidth) {
+  // 단어(공백) 단위로 줄바꿈 — 한 단어가 폭을 넘으면 글자 단위로 쪼갠다.
+  const lines = [];
+  const paras = String(text == null ? "" : text).split("\n");
+  for (const para of paras) {
+    const words = para.split(/\s+/).filter(Boolean);
+    let cur = "";
+    const flush = () => { if (cur.trim()) lines.push(cur.trim()); cur = ""; };
+    for (const w of words) {
+      const test = cur ? cur + " " + w : w;
+      if (ctx.measureText(test).width <= maxWidth) { cur = test; continue; }
+      if (cur) flush();
+      let piece = "";
+      for (const ch of Array.from(w)) {
+        if (piece && ctx.measureText(piece + ch).width > maxWidth) { lines.push(piece); piece = ch; }
+        else piece += ch;
+      }
+      cur = piece;
+    }
+    flush();
+  }
+  return lines;
+}
+
+function drawPosterCanvas(persona, data) {
+  const W = 1080, H = 1350;
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  if (!ctx) return cv;
+  const SERIF = "'Noto Serif KR','Noto Serif CJK KR',Georgia,serif";
+  const SANS = "'Noto Sans KR','Noto Sans CJK KR',-apple-system,sans-serif";
+  const labels = POSTER_PRODUCT_LABEL[data.product] || POSTER_PRODUCT_LABEL.newyear;
+  const p = PRODUCTS[data.product] || { name: "사주 풀이" };
+  const name = data.partner ? `${data.name} ♥ ${data.partner.name} 님` : `${data.name} 님`;
+
+  // 배경 (다크 브라운 → 와인 → 블랙 그라데이션 + 주홍 글로우)
+  let g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "#1B1310"); g.addColorStop(0.46, "#2B1514"); g.addColorStop(1, "#120D0B");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  let rg = ctx.createRadialGradient(W * 0.88, -40, 30, W * 0.88, -40, 760);
+  rg.addColorStop(0, "rgba(190,50,42,0.45)"); rg.addColorStop(1, "rgba(190,50,42,0)");
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+
+  // 워터마크 命
+  ctx.save();
+  ctx.fillStyle = "rgba(245,223,152,0.055)";
+  ctx.font = `900 430px ${SERIF}`;
+  ctx.textAlign = "right"; ctx.textBaseline = "top";
+  ctx.fillText("命", W + 34, -40);
+  ctx.restore();
+
+  // 이중 금테
+  ctx.strokeStyle = "#C9962B"; ctx.lineWidth = 5; ctx.strokeRect(32, 32, W - 64, H - 64);
+  ctx.strokeStyle = "rgba(245,223,152,0.32)"; ctx.lineWidth = 1.6; ctx.strokeRect(50, 50, W - 100, H - 100);
+
+  const padX = 90, contentW = W - padX * 2;
+  let y = 104;
+
+  // 상단 배지: 상품명 + 이름
+  ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  ctx.font = `800 26px ${SANS}`;
+  const badgeTxt = `✦ ${p.name}`;
+  const bw = ctx.measureText(badgeTxt).width + 46;
+  ctx.fillStyle = "rgba(168,36,36,0.94)";
+  posterRoundRect(ctx, padX, y, bw, 50, 25); ctx.fill();
+  ctx.strokeStyle = "rgba(245,223,152,0.6)"; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = "#FFF3D6"; ctx.fillText(badgeTxt, padX + 23, y + 27);
+  ctx.textAlign = "right";
+  ctx.font = `700 25px ${SANS}`; ctx.fillStyle = "#E8D6B0";
+  ctx.fillText(`${name}${labels.who}`, W - padX, y + 27);
+
+  y += 78;
+  ctx.strokeStyle = "rgba(201,150,43,0.5)"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(W - padX, y); ctx.stroke();
+  ctx.textAlign = "left"; ctx.font = `700 20px ${SANS}`; ctx.fillStyle = "#C9A55C";
+  ctx.fillText("내 사주 팩트폭행 카드", padX, y + 24);
+  ctx.textAlign = "right";
+  ctx.fillText("CHEONMYEONGDANG", W - padX, y + 24);
+
+  // 메인 타이틀: 사주 별명 (폭 안에 맞게 자동 축소)
+  y += 66;
+  const nick = String(persona.nickname || "");
+  let nickPx = 112;
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  do { ctx.font = `900 ${nickPx}px ${SERIF}`; nickPx -= 4; } while (ctx.measureText(nick).width > contentW && nickPx > 56);
+  const nickY = y + nickPx * 0.82;
+  ctx.fillStyle = "#FFE9A8";
+  ctx.fillText(nick, padX, nickY);
+  const nickW = Math.min(ctx.measureText(nick).width, contentW);
+  let ug = ctx.createLinearGradient(padX, 0, padX + nickW, 0);
+  ug.addColorStop(0, "#D4A13E"); ug.addColorStop(1, "rgba(212,161,62,0)");
+  ctx.fillStyle = ug; ctx.fillRect(padX, nickY + 18, nickW, 4);
+  y = nickY + 44;
+
+  // 키워드 배지
+  ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  ctx.font = `800 34px ${SANS}`;
+  const kwTxt = `#${String(persona.keyword || "").replace(/^#+/, "")}`;
+  const kwW = Math.min(ctx.measureText(kwTxt).width + 46, contentW);
+  ctx.fillStyle = "rgba(245,223,152,0.12)";
+  posterRoundRect(ctx, padX, y, kwW, 58, 29); ctx.fill();
+  ctx.strokeStyle = "rgba(212,175,55,0.82)"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = "#FFF3D6"; ctx.fillText(kwTxt, padX + 23, y + 30);
+
+  // 팩트폭행 3줄 (남는 높이에 맞게 폰트 자동 조절)
+  y += 88;
+  const splitTop = H - 302; // 하단 2칸 요약 시작 y
+  const hitGap = 16;
+  const hitTextW = contentW - 78 - 22;
+  let hitFont = 36, hitLH = 50, hitPadY = 20;
+  const layoutHits = () => {
+    ctx.font = `700 ${hitFont}px ${SANS}`;
+    return persona.factHits.slice(0, 3).map(h => posterWrapLines(ctx, h, hitTextW));
+  };
+  let hitLines = layoutHits();
+  const totalHitsH = () => hitLines.reduce((a, ln) => a + Math.max(ln.length * hitLH + hitPadY * 2, 74), 0) + hitGap * 2;
+  let guard = 0;
+  while (y + totalHitsH() > splitTop - 22 && hitFont > 24 && guard < 14) {
+    hitFont -= 2; hitLH -= 3; hitPadY -= 1;
+    hitLines = layoutHits(); guard++;
+  }
+  let hy = y;
+  hitLines.forEach((lines, i) => {
+    const boxH = Math.max(lines.length * hitLH + hitPadY * 2, 74);
+    ctx.fillStyle = "rgba(255,255,255,0.06)";
+    posterRoundRect(ctx, padX, hy, contentW, boxH, 20); ctx.fill();
+    ctx.strokeStyle = "rgba(245,223,152,0.22)"; ctx.lineWidth = 1.5; ctx.stroke();
+    // 번호 원
+    const cx = padX + 40, cy = hy + boxH / 2;
+    const cg = ctx.createLinearGradient(cx, cy - 22, cx, cy + 22);
+    cg.addColorStop(0, "#E0B152"); cg.addColorStop(1, "#A82424");
+    ctx.fillStyle = cg;
+    ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#FFF8E6"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = `900 24px ${SANS}`;
+    ctx.fillText(String(i + 1), cx, cy + 1);
+    // 본문
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.font = `700 ${hitFont}px ${SANS}`; ctx.fillStyle = "#FFF6E2";
+    const blockH = lines.length * hitLH;
+    const firstY = hy + boxH / 2 - blockH / 2 + hitLH / 2;
+    lines.forEach((ln, li) => ctx.fillText(ln, padX + 78, firstY + li * hitLH));
+    hy += boxH + hitGap;
+  });
+
+  // 하단 2칸 요약 — 🚨 피할 달 vs 🔥 잡을 달
+  const cellGap = 18, cellW = (contentW - cellGap) / 2, cellH = 170;
+  const drawCell = (x, label, body, accent, border, bg1, bg2) => {
+    const cg = ctx.createLinearGradient(x, splitTop, x + cellW, splitTop + cellH);
+    cg.addColorStop(0, bg1); cg.addColorStop(1, bg2);
+    ctx.fillStyle = cg;
+    posterRoundRect(ctx, x, splitTop, cellW, cellH, 20); ctx.fill();
+    ctx.strokeStyle = border; ctx.lineWidth = 2; ctx.stroke();
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.font = `900 25px ${SANS}`; ctx.fillStyle = accent;
+    ctx.fillText(label, x + 22, splitTop + 36);
+    ctx.fillStyle = "#FFF6E2"; ctx.font = `700 26px ${SANS}`;
+    const lines = posterWrapLines(ctx, body, cellW - 44);
+    const lh = 33, maxLines = 3;
+    lines.slice(0, maxLines).forEach((ln, i) => {
+      const out = (i === maxLines - 1 && lines.length > maxLines) ? ln.replace(/.$/, "…") : ln;
+      ctx.fillText(out, x + 22, splitTop + 82 + i * lh);
+    });
+  };
+  drawCell(padX, labels.avoid, persona.avoidSummary, "#FFB9B2", "rgba(239,120,110,0.72)", "rgba(168,36,36,0.44)", "rgba(104,16,16,0.30)");
+  drawCell(padX + cellW + cellGap, labels.grab, persona.grabSummary, "#A9F0C6", "rgba(120,220,160,0.66)", "rgba(26,127,67,0.44)", "rgba(14,78,42,0.30)");
+
+  // 푸터
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = `800 25px ${SERIF}`; ctx.fillStyle = "#F5DF98";
+  ctx.fillText("천명당 天命堂 · cheonmyeongdang.kr", W / 2, H - 96);
+  ctx.font = `600 19px ${SANS}`; ctx.fillStyle = "rgba(232,214,176,0.72)";
+  ctx.fillText("정통 만세력 사주 감명 — 내 팩트폭행 카드 저장하고 자랑하기", W / 2, H - 62);
+
+  return cv;
+}
+
+function getPosterSaveName() {
+  const d = state.lastData;
+  const nm = d ? String(d.name || "사주").replace(/[\\/:*?"<>|\s]/g, "") : "사주";
+  return `cheonmyeongdang_${nm}_사주카드.png`;
+}
+function posterShareTitle() {
+  const d = state.lastData;
+  if (!d) return "천명당 내 사주 팩트폭행 카드";
+  const labels = POSTER_PRODUCT_LABEL[d.product] || POSTER_PRODUCT_LABEL.newyear;
+  const nm = d.partner ? `${d.name} ♥ ${d.partner.name} 님` : `${d.name} 님`;
+  return `${nm}${labels.who} · ${state.personaCard ? state.personaCard.nickname : "내 사주"}`;
+}
+function posterShareText() {
+  const d = state.lastData, p = state.personaCard;
+  if (!d || !p) return "";
+  return `[천명당] ${posterShareTitle()}\n` +
+    `#${String(p.keyword).replace(/^#+/, "")}\n` +
+    p.factHits.map((h, i) => `${i + 1}. ${h}`).join("\n") + "\n" +
+    `${p.avoidSummary}\n${p.grabSummary}\n` +
+    `👉 내 사주도 무료로 보기: https://cheonmyeongdang.kr/`;
+}
+function supportsPosterFileShare() {
+  try {
+    return typeof navigator !== "undefined" && typeof navigator.canShare === "function" && typeof File === "function";
+  } catch (e) { return false; }
+}
+function canvasToPngBlob(cv) {
+  return new Promise(resolve => {
+    try {
+      if (cv.toBlob) cv.toBlob(b => resolve(b), "image/png");
+      else resolve(null);
+    } catch (e) { resolve(null); }
+  });
+}
+async function saveSajuPosterPng() {
+  if (!state.lastData || !state.personaCard) { showFeedback("먼저 사주 풀이를 받아 주세요."); return null; }
+  try {
+    if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
+    const cv = drawPosterCanvas(state.personaCard, state.lastData);
+    state.lastPosterCanvas = cv;
+    const blob = await canvasToPngBlob(cv);
+    const fname = getPosterSaveName();
+    if (blob) {
+      state.lastPosterBlob = blob;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+    } else {
+      const a = document.createElement("a");
+      a.href = cv.toDataURL("image/png"); a.download = fname;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+    const altBtn = document.getElementById("posterShareFileBtn");
+    if (altBtn && supportsPosterFileShare()) altBtn.classList.add("show");
+    showFeedback("✦ 내 사주 카드(1080×1350 PNG)가 저장되었습니다. 카톡으로도 보내 보세요!");
+    return cv;
+  } catch (e) {
+    showFeedback("이미지 저장이 제한된 환경입니다. 아래 '카톡·링크 공유'를 이용해 주세요.");
+    return null;
+  }
+}
+async function shareSajuPosterFile() {
+  if (!state.lastData || !state.personaCard) return;
+  try {
+    let blob = state.lastPosterBlob;
+    if (!blob) {
+      const cv = drawPosterCanvas(state.personaCard, state.lastData);
+      blob = await canvasToPngBlob(cv);
+      state.lastPosterBlob = blob;
+    }
+    if (!blob) {
+      showFeedback("이미지를 먼저 저장한 뒤 카톡에서 보내 주세요.");
+      return;
+    }
+    const file = new File([blob], getPosterSaveName(), { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: posterShareTitle(), text: posterShareText() });
+    } else {
+      await shareSajuPoster();
+    }
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+    showFeedback("공유 시트를 열지 못했어요. 이미지를 저장해 카톡에서 보내 주세요.");
+  }
+}
+async function shareSajuPoster() {
+  const text = posterShareText();
+  if (!text) return;
+  const title = posterShareTitle();
+  const url = "https://cheonmyeongdang.kr/";
+  try {
+    if (navigator.share) {
+      await navigator.share({ title, text, url });
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === "AbortError") return;
+  }
+  const done = () => showFeedback("✦ 카톡 공유용 문구가 복사되었습니다. 카톡에 붙여넣어 보내세요!");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => { if (fallbackCopyText(text)) done(); else showFeedback("공유가 제한된 환경입니다. 주소창의 링크를 복사해 공유해 주세요."); });
+  } else if (fallbackCopyText(text)) done();
+  else showFeedback("공유가 제한된 환경입니다. 주소창의 링크를 복사해 공유해 주세요.");
+}
 
 function buildHookCardHtml(data, preview, isUnlocked) {
   const aiHook = preview && preview.hook && preview.hook.hole && preview.hook.timing ? preview.hook : null;
@@ -5348,18 +6002,18 @@ function buildHookCardHtml(data, preview, isUnlocked) {
      ④ 신살·귀인 칩 + 한 줄 뜻
    ========================================================================= */
 const SIGNATURE_STEMS = [
-  { title: "거목", base: "바위산에서도 곧게 뻗는 책임감 강한 나무" },
-  { title: "덩굴", base: "바위 틈에서도 꽃을 피우는 끈질긴 덩굴" },
-  { title: "태양", base: "어느 자리든 환하게 비추는 한낮의 태양" },
-  { title: "촛불", base: "어둠 속 작은 불씨로 마음을 녹이는 촛불" },
-  { title: "태산", base: "흔들림 없이 사람을 품어내는 우직한 태산" },
-  { title: "논밭", base: "조용히 만물을 길러내는 비옥한 논밭" },
-  { title: "무쇠", base: "정면으로 난관을 뚫고 나가는 단단한 무쇠" },
-  { title: "보석", base: "디테일 하나까지 빛내는 정교한 보석" },
-  { title: "큰 강", base: "막힘을 뚫고 바다로 흐르는 큰 강" },
-  { title: "단비", base: "마른 땅을 조용히 적시는 영민한 단비" }
+  { title: "거목", base: "책임감 세서 남 일까지 끌어안는 고집 있는 리더" },
+  { title: "덩굴", base: "부드럽게 웃으면서 속으로 계산 다 끝내는 끈질긴 승부사" },
+  { title: "태양", base: "분위기 띄우다 혼자 남으면 허무해지는 열정 폭발러" },
+  { title: "촛불", base: "디테일 하나까지 밤새 곱씹는 눈치 100단" },
+  { title: "태산", base: "남의 고민은 다 받아주다 내 속은 닫아버리는 버팀목" },
+  { title: "논밭", base: "겉은 둥글둥글, 속은 최악의 시나리오 다 굴리는 실속파" },
+  { title: "무쇠", base: "옳고 그름 칼같이 따지다 손해 보는 의리파" },
+  { title: "보석", base: "눈은 높고 상처엔 예민한 깐깐한 완벽주의" },
+  { title: "큰 강", base: "판 크게 벌이고 새 아이디어에 계속 시선 가는 큰물" },
+  { title: "단비", base: "남 기분 다 읽고 정작 내 몫은 못 챙기는 섬세한 눈치" }
 ];
-const SIG_SEASON_WORD = { spring: "봄 햇살 아래", summer: "뜨거운 여름 볕 아래", autumn: "가을 바람을 맞으며", winter: "겨울 눈보라를 뚫고" };
+const SIG_SEASON_WORD = { spring: "봄 기운", summer: "여름 기운", autumn: "가을 기운", winter: "겨울 기운" };
 const SIG_SEASON_SHORT = { spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" };
 function getSeasonGroup(branchIdx) {
   return (branchIdx >= 2 && branchIdx <= 4) ? "spring" : (branchIdx >= 5 && branchIdx <= 7) ? "summer" : (branchIdx >= 8 && branchIdx <= 10) ? "autumn" : "winter";
@@ -5375,7 +6029,7 @@ function getSajuSignature(s) {
   else if (s.strengthScore <= 55) strengthNote = `균형 잡힌 기운으로 어떤 판에도 유연하게 맞서요`;
   else if (s.strengthScore <= 73) strengthNote = `넘치는 기운을 재능과 표현으로 흘려보낼 때 크게 빛나요`;
   else strengthNote = `아주 강한 추진력을 밖으로 풀어낼 때 균형이 잡혀요`;
-  const line = `${SIG_SEASON_WORD[g]} ${t.base}`;
+  const line = `${SIG_SEASON_SHORT[g]}생 · ${t.base}`;
   return {
     title: t.title,
     line,
@@ -5467,10 +6121,6 @@ function buildSajuDashboardHtml(data) {
   const s = data.saju;
   const dm = STEMS[s.dp.s];
   const sig = getSajuSignature(s);
-  const total = EL_ORDER.reduce((a, e) => a + (s.counts[e] || 0), 0) || 8;
-  const pcts = EL_ORDER.map(el => ({ el, cnt: s.counts[el] || 0, pct: Math.round(((s.counts[el] || 0) / total) * 100) }));
-  const maxP = pcts.reduce((a, b) => b.pct > a.pct ? b : a, pcts[0]);
-  const minP = pcts.reduce((a, b) => b.pct < a.pct ? b : a, pcts[0]);
   const stepIdx = getStrengthStepIdx(s.strengthScore);
   const step = STRENGTH_STEPS[stepIdx];
   const yongM = EL_META[s.yongsin], heeM = EL_META[s.heesin], giM = EL_META[s.gisin];
@@ -5478,12 +6128,6 @@ function buildSajuDashboardHtml(data) {
     const key = String(raw).split("(")[0].trim();
     return { key, mean: SHINSAL_MEAN[key] || SHINSAL_MEAN[raw] || "" };
   });
-  const ohRows = pcts.map(p => `
-      <div class="doh-row">
-        <span class="doh-name" style="color:${DASH_EL_COLOR[p.el]}">${EL_META[p.el].name}</span>
-        <div class="doh-track"><div class="doh-fill" style="width:${Math.max(p.pct, 4)}%; background:${DASH_EL_COLOR[p.el]}"></div></div>
-        <span class="doh-val">${p.cnt}개 · ${p.pct}%</span>
-      </div>`).join("");
   const gaugeSteps = STRENGTH_STEPS.map((st, i) => `
       <div class="sg-step${i === stepIdx ? " is-cur" : ""}"${i === stepIdx ? ' aria-current="true"' : ""}>
         <em>${i + 1}</em><span>${st.name}</span>
@@ -5498,7 +6142,7 @@ function buildSajuDashboardHtml(data) {
   return `
     <section class="saju-dash" id="sajuDashSection" aria-label="내 사주 대시보드">
       <div class="dash-head">
-        <span class="dash-eyebrow">✦ 내 사주 대시보드</span>
+        <span class="dash-eyebrow">✦ 내 사주 상세 대시보드</span>
         <span class="dash-for">${escHtml(data.name)} 님 · ${sig.iljuTag} · ${sig.seasonTag}</span>
       </div>
       <div class="sig-card">
@@ -5508,19 +6152,14 @@ function buildSajuDashboardHtml(data) {
         <div class="sig-tags"><span>${dm.ch}${dm.elKr} 본원</span><span>${s.strengthLabel} ${s.strengthScore}점</span><span>${sig.iljuTag}</span></div>
       </div>
       <div class="dash-grid">
-        <div class="dash-card">
-          <h5><span class="dc-num">①</span>오행 비율</h5>
-          <div class="dash-oh-bars">${ohRows}</div>
-          <div class="dash-badges"><span class="dbadge is-max">가장 강한 기운 · ${EL_META[maxP.el].name} ${maxP.pct}%</span><span class="dbadge is-min">부족한 기운 · ${EL_META[minP.el].name} ${minP.pct}%</span></div>
-        </div>
-        <div class="dash-card">
-          <h5><span class="dc-num">②</span>신강 · 신약 7단계</h5>
+        <div class="dash-card dash-card-wide">
+          <h5><span class="dc-num">①</span>신강 · 신약 7단계</h5>
           <div class="strength-gauge">${gaugeSteps}</div>
           <p class="strength-now"><strong>${step.name}</strong> · ${s.strengthScore}점 <small>(${s.strengthLabel})</small></p>
           <p class="dash-note">${step.desc}</p>
         </div>
         <div class="dash-card dash-card-wide">
-          <h5><span class="dc-num">③</span>핵심 기운 3가지</h5>
+          <h5><span class="dc-num">②</span>핵심 기운 3가지</h5>
           <div class="energy-grid">
             ${energyBox("is-yong", "나를 살리는 기운", "용신(用神)", s.yongsin, yongM.meaning, `${yongM.remedy}로 채워 주세요.`)}
             ${energyBox("is-hee", "도와주는 기운", "희신(喜神)", s.heesin, heeM.meaning, `힘이 부칠 때 ${heeM.remedy}를 곁들이면 좋아요.`)}
@@ -5528,13 +6167,12 @@ function buildSajuDashboardHtml(data) {
           </div>
         </div>
         <div class="dash-card dash-card-wide">
-          <h5><span class="dc-num">④</span>내 사주 신살 · 귀인</h5>
+          <h5><span class="dc-num">③</span>내 사주 신살 · 귀인</h5>
           <div class="shin-chips">
             ${chips.map(c => `<span class="shin-chip"><b>${escHtml(c.key)}</b>${c.mean ? `<i>${escHtml(c.mean)}</i>` : ""}</span>`).join("")}
           </div>
         </div>
       </div>
-      ${buildLuckyCardHtml(s)}
       <p class="dash-foot">같은 생년월일 · 같은 출생 시간이면 언제 넣어도 8글자와 오행 비율·핵심 기운 계산값은 똑같아요.</p>
     </section>`;
 }
@@ -7787,7 +8425,8 @@ async function tryUnlock() {
           code: rawCode,
           birthSig: getBirthSig(data),
           sajuPayload: buildSajuPayloadForAI(data),
-          chapter1Summary
+          chapter1Summary,
+          userQuestion: data.userQuestion || ""
         })
       });
       const json = await res.json();
@@ -8245,6 +8884,7 @@ function getCopyableReportText() {
   clone.querySelectorAll(".is-manseryeok-collapsed").forEach(el => el.classList.remove("is-manseryeok-collapsed"));
   clone.querySelectorAll(".hook-cta, .manseryeok-toggle").forEach(el => el.remove());
   clone.querySelectorAll(".hook-card details").forEach(d => d.setAttribute("open", ""));
+  clone.querySelectorAll("details.deep-accordion").forEach(d => { d.setAttribute("open", ""); const sm = d.querySelector("summary"); if (sm) sm.remove(); });
   // UI 껍데기(툴바·버튼·배너·리뷰 유도·공유 카드)는 빼고 리포트 본문만 남긴다.
   const dropSelectors = [
     ".result-top-bar", "#restoreBanner", "#inappWarnBar", "#unlockedCodeBar", "#reportToolbar",
@@ -8301,6 +8941,8 @@ function copyReport() {
 
 function printReport() {
   try {
+    var acc = document.getElementById("deepDiveAccordion");
+    if (acc) acc.open = true;
     window.print();
     showFeedback("✦ 인쇄 창이 안 뜨면 Safari 브라우저로 열어 PDF 저장해 주세요.");
   } catch (e) {
