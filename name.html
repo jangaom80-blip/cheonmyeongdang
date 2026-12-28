@@ -32,6 +32,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <!-- 토스페이먼츠 공식 결제창 SDK v2 (가맹점 심사 대비 테스트 결제창 연동) -->
 <script src="https://js.tosspayments.com/v2/standard" async data-toss-sdk="1"></script>
+<!-- 포트원(PortOne) V2 브라우저 SDK (PG 입점심사 · 테스트모드 결제창 연동) -->
+<script src="https://cdn.portone.io/v2/browser-sdk.js" async data-portone-sdk="1"></script>
 <link rel="canonical" href="https://cheonmyeongdang.kr/name.html">
 <style>
   :root {
@@ -2072,6 +2074,24 @@
     background: #FFFBEB; border: 1px dashed #E0B34A; color: #6B4C0E;
     font-size: 12.8px; line-height: 1.65; word-break: keep-all; font-weight: 600;
   }
+  /* 포트원(PortOne) V2 테스트 결제 버튼 */
+  .portone-btn-row { display: flex; flex-direction: column; gap: 8px; }
+  .portone-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 13px 16px; border-radius: 10px; border: 1.5px solid #E4B84A;
+    background: #FFF7E0; color: #4A3608; font-family: var(--font-sans);
+    font-size: 14.8px; font-weight: 800; line-height: 1.35; cursor: pointer;
+    transition: background .2s, transform .2s;
+  }
+  .portone-btn:hover { background: #FFEFC2; transform: translateY(-1px); }
+  .portone-btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+  .portone-btn.is-primary { background: #2B4C7E; border-color: #2B4C7E; color: #FFFFFF; box-shadow: 0 8px 20px rgba(43, 76, 126, 0.22); }
+  .portone-btn.is-primary:hover { background: #1F3A63; }
+  .portone-result { display: none; margin-top: 2px; padding: 12px 14px; border-radius: 10px; font-size: 13px; line-height: 1.6; word-break: keep-all; }
+  .portone-result.show { display: block; }
+  .portone-result.is-success { background: #ECFDF3; border: 1.5px solid #34D399; color: #064E3B; }
+  .portone-result.is-fail { background: #FEF2F2; border: 1.5px solid #F87171; color: #7F1D1D; }
+  .portone-result strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
   .checkout-policy-links {
     display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 8px;
     margin: 2px auto 14px; font-size: 12.8px; color: #6E6256; font-weight: 600;
@@ -2198,6 +2218,9 @@
 
     .paywall-gate { padding: 36px 34px 34px; }
     .checkout-grid { grid-template-columns: 1fr 1fr; max-width: 880px; gap: 14px; }
+    .pay-option-portone { grid-column: 1 / -1; }
+    .portone-btn-row { flex-direction: row; flex-wrap: wrap; }
+    .portone-btn { flex: 1 1 220px; }
     .checkout-title { max-width: 880px; font-size: 14.5px; }
     .toss-test-note { max-width: 880px; font-size: 13.2px; }
     .paywall-product-facts { max-width: 880px; }
@@ -2909,6 +2932,20 @@
               <span class="npay-logo">N pay</span>
               <span id="npayBtnLabel">네이버 스마트스토어에서 이름풀이 열람권 구매하기 (4,900원)</span>
             </a>
+          </div>
+          <!-- ③ 포트원(PortOne) V2 테스트 결제창 (PG 입점 심사 · 테스트 모드) -->
+          <div class="pay-option pay-option-portone" id="portonePayOption">
+            <div class="pay-option-head">
+              <span class="pay-option-name">카드 · 간편결제 (포트원)</span>
+              <span class="pay-badge is-test" id="portoneModeBadge">포트원 V2 · 테스트 결제창</span>
+            </div>
+            <p class="pay-option-desc">포트원(PortOne V2) 결제모듈로 <strong>이지페이(KICC) 신용·체크카드</strong>, <strong>토스페이</strong>, <strong>카카오페이</strong> 결제창을 호출합니다. <span class="pay-option-price" id="portonePriceLabel">4,900원</span></p>
+            <div class="portone-btn-row">
+              <button type="button" class="portone-btn is-primary" id="portoneKiccBtn" onclick="requestPortonePayment('kicc')">💳 카드·간편결제 (테스트모드) · 이지페이(KICC)</button>
+              <button type="button" class="portone-btn" id="portoneTosspayBtn" onclick="requestPortonePayment('tosspay')">토스페이 (테스트모드)</button>
+              <button type="button" class="portone-btn" id="portoneKakaopayBtn" onclick="requestPortonePayment('kakaopay')">카카오페이 (테스트모드)</button>
+            </div>
+            <div class="portone-result" id="portoneResultBox" role="status" aria-live="polite"></div>
           </div>
         </div>
         <p class="toss-test-note" id="tossTestNote">
@@ -4389,6 +4426,19 @@ const CONFIG = {
     METHODS_SELECTOR: "#tossWidgetMethods",
     AGREEMENT_SELECTOR: "#tossWidgetAgreement"
   },
+  // ── 포트원(PortOne) V2 테스트모드 결제창 (PG 입점심사 · 테스트 결제) ──
+  // · 포트원 콘솔 > 결제 연동 > 연동 정보 > 채널 관리의 '테스트' 채널 키입니다.
+  // · 테스트 채널: 이지페이(KICC) · 토스페이 · 카카오페이 (실연동 채널 발급 시 channelKey와 TEST_MODE를 교체)
+  // · 테스트 결제는 절대 유료 본문을 잠금 해제하지 않습니다. 실제 열람은 스마트스토어 열람 코드로만 가능합니다.
+  PORTONE: {
+    STORE_ID: "store-189ce2cd-c0f6-4da7-b4ea-08d898e4b355",
+    TEST_MODE: true,
+    CHANNELS: {
+      kicc: { channelKey: "channel-key-a94e4b80-438d-409f-a80c-2c5307987b43", label: "이지페이(KICC)", payMethod: "CARD" },
+      tosspay: { channelKey: "channel-key-1fbb1b22-2fe6-4338-8dde-20e67df690f5", label: "토스페이", payMethod: "EASY_PAY" },
+      kakaopay: { channelKey: "channel-key-897e0136-d096-4728-952e-63acd3657faa", label: "카카오페이", payMethod: "EASY_PAY" }
+    }
+  },
   PRICE: { sale: 4900, orig: 9900, discount: "51%" },
   SCOPED_CODE_HASHES: {
     name: ["019c99d1bdf795af", "83e6633869851112", "5512ac852692bae3", "9b78b00292301a93"]
@@ -4469,7 +4519,7 @@ const POLICY_DOCS = {
       <h5>5. 개인정보 처리 위탁</h5>
       <p>회사는 전자결제(PG) 대행 업무를 다음과 같이 외부에 위탁하고 있으며, 위탁 업무 수행에 필요한 범위에서만 개인정보가 처리됩니다.</p>
       <ul>
-        <li><strong>수탁자: 주식회사 코리아포트원(PortOne)</strong> — 전자결제(PG) 대행: 결제 수단 선택, 결제 승인·취소, 결제 정보 처리</li>
+        <li><strong>수탁자: (주)코리아포트원(주식회사 코리아포트원, PortOne)</strong> — 전자결제(PG) 대행: 결제 수단 선택, 결제 승인·취소, 결제 정보 처리</li>
         <li>위탁 업무의 처리 목적 달성 시까지 보관하며, 관련 법령에 따른 보관 기간 경과 후 지체 없이 파기합니다.</li>
       </ul>
       <h5>6. 개인정보 보호 책임자</h5>
@@ -5041,6 +5091,11 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
   const tossBtnLabel = $("tossBtnLabel");
   if (tossBtnLabel) tossBtnLabel.textContent = (tossLive ? "토스페이먼츠 결제하기" : "토스페이먼츠 테스트 결제하기") + ` (${tossPriceText})`;
   const tossNoteEl = $("tossTestNote"); if (tossNoteEl) tossNoteEl.style.display = tossLive ? "none" : "";
+  // [v14] 포트원(PortOne) V2 테스트 결제 카드 가격·모드 표기
+  const portonePriceEl = $("portonePriceLabel"); if (portonePriceEl) portonePriceEl.textContent = tossPriceText;
+  const portoneBadgeEl = $("portoneModeBadge");
+  if (portoneBadgeEl) portoneBadgeEl.textContent = (CONFIG.PORTONE && CONFIG.PORTONE.TEST_MODE === false) ? "포트원 V2 · LIVE 결제" : "포트원 V2 · 테스트 결제창";
+  setPortoneResult(null, "");
   // [v10] 토스페이먼츠 공식 결제위젯 렌더링 (미결제 상태 페이월 노출 시)
   if (!isUnlocked) initTossWidget(CONFIG.PRICE.sale);
 
@@ -5295,6 +5350,148 @@ function handleTossReturn() {
 function dismissTossBanner() {
   const b = $("tossReturnBanner");
   if (b) b.classList.remove("show");
+}
+
+/* =========================================================================
+   [v14] 포트원(PortOne) V2 테스트모드 결제창 연동 — PG 입점심사 · 테스트 결제
+   - KICC 이지페이(신용·체크카드) · 토스페이 · 카카오페이 테스트 채널을 호출합니다.
+   - 테스트 결제가 완료되어도 절대 유료 본문 잠금을 해제하지 않습니다.
+   - 실제 열람은 스마트스토어 열람 코드(기존 검증 로직)로만 가능합니다.
+   ========================================================================= */
+let portoneSdkPromise = null;
+function ensurePortoneSdk() {
+  if (window.PortOne) return Promise.resolve(window.PortOne);
+  if (portoneSdkPromise) return portoneSdkPromise;
+  portoneSdkPromise = new Promise((resolve, reject) => {
+    let s = document.querySelector("script[data-portone-sdk]");
+    if (!s) {
+      s = document.createElement("script");
+      s.src = "https://cdn.portone.io/v2/browser-sdk.js";
+      s.async = true;
+      s.setAttribute("data-portone-sdk", "1");
+      document.head.appendChild(s);
+    }
+    s.addEventListener("load", () => window.PortOne ? resolve(window.PortOne) : reject(new Error("PortOne unavailable")));
+    s.addEventListener("error", () => reject(new Error("portone-sdk-load-failed")));
+  });
+  return portoneSdkPromise;
+}
+function makePortonePaymentId(prod) {
+  const rnd = Math.random().toString(36).slice(2, 8).toUpperCase();
+  return `CMD-${String(prod || "CM").toUpperCase().slice(0, 10)}-${Date.now()}-${rnd}`;
+}
+function setPortoneResult(kind, html) {
+  const box = $("portoneResultBox");
+  if (!box) return;
+  box.classList.remove("is-success", "is-fail", "show");
+  if (!kind) { box.innerHTML = ""; return; }
+  box.classList.add(kind === "success" ? "is-success" : "is-fail", "show");
+  box.innerHTML = html;
+}
+function portoneSuccessHtml(info) {
+  return `<strong>✅ 테스트 결제가 정상 호출되었습니다. 실제 결제는 스마트스토어를 이용해 주세요.</strong>
+    포트원 V2 테스트 결제창(${escHtml(info.label || "포트원")}) 호출이 완료되었습니다. 현재 <b>테스트 모드</b>이므로 실제 카드 청구·유료 본문 열람은 이루어지지 않습니다.
+    <div class="toss-return-meta">paymentId: ${escHtml(info.paymentId || "")}${info.txId ? " · txId: " + escHtml(info.txId) : ""}${info.amount ? " · amount: " + escHtml(String(info.amount)) + "원" : ""}</div>
+    <button type="button" class="toss-return-close" style="margin-top:8px;" onclick="focusUnlockInput()">실제 열람 코드 입력하러 가기 ↓</button>`;
+}
+function portoneFailHtml(info) {
+  return `<strong>결제가 완료되지 않았습니다.</strong>
+    포트원 테스트 결제창에서 취소되었거나 실패했습니다. 아래 사유를 확인하시고 다시 시도해 주세요. (실제 카드 금액은 청구되지 않았습니다.)
+    <div class="toss-return-meta">${escHtml(info.code || "PAY_FAILED")}${info.message ? " · " + escHtml(info.message) : ""}${info.paymentId ? " · paymentId: " + escHtml(info.paymentId) : ""}</div>`;
+}
+
+async function requestPortonePayment(provider) {
+  const errEl = $("unlockError");
+  if (errEl) errEl.textContent = "";
+  setPortoneResult(null, "");
+  const agreeEl = $("refundAgreeCheck");
+  const noticeBox = $("refundNoticeBox");
+  if (agreeEl && !agreeEl.checked) {
+    if (errEl) errEl.textContent = "위 [디지털 콘텐츠 개봉 후 환불 불가 안내]에 먼저 동의 체크해 주세요.";
+    if (noticeBox) {
+      noticeBox.classList.add("shake");
+      noticeBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => noticeBox.classList.remove("shake"), 1500);
+    }
+    return;
+  }
+  const data = state.lastData;
+  if (!data) {
+    if (errEl) errEl.textContent = "먼저 이름과 생년월일을 입력하고 제1장 무료 이름풀이를 확인해 주세요.";
+    return;
+  }
+  const po = CONFIG.PORTONE || {};
+  const ch = (po.CHANNELS || {})[provider];
+  if (!po.STORE_ID || !ch || !ch.channelKey) {
+    setPortoneResult("fail", portoneFailHtml({ code: "PORTONE_CHANNEL_MISSING", message: "포트원 테스트 채널이 설정되지 않았습니다." }));
+    return;
+  }
+  const amount = CONFIG.PRICE.sale;
+  const btns = ["portoneKiccBtn", "portoneTosspayBtn", "portoneKakaopayBtn"].map(id => document.getElementById(id)).filter(Boolean);
+  try {
+    btns.forEach(b => { b.disabled = true; });
+    const PortOne = await ensurePortoneSdk();
+    if (!PortOne || typeof PortOne.requestPayment !== "function") throw new Error("portone-sdk-unavailable");
+    const base = window.location.origin + window.location.pathname;
+    const paymentId = makePortonePaymentId("NAME");
+    const req = {
+      storeId: po.STORE_ID,
+      channelKey: ch.channelKey,
+      paymentId,
+      orderName: "천명당 정통 성명학 이름풀이 열람권",
+      totalAmount: amount,
+      currency: "KRW",
+      payMethod: ch.payMethod || "CARD",
+      locale: "KO_KR",
+      redirectUrl: `${base}?portone=return`
+    };
+    const fullName = (data.name || "").trim().slice(0, 20);
+    if (fullName) req.customer = { fullName };
+    // 결제 후 복귀 시 방금 보던 이름풀이가 자동 복원되도록 세션 저장
+    savePendingSession(data, true, state.aiPreview);
+    const res = await PortOne.requestPayment(req);
+    if (res && res.code) {
+      setPortoneResult("fail", portoneFailHtml({ code: res.code, message: res.message || "", paymentId: res.paymentId || paymentId }));
+    } else {
+      setPortoneResult("success", portoneSuccessHtml({ label: ch.label, paymentId: (res && res.paymentId) || paymentId, txId: res && res.txId, amount }));
+    }
+  } catch (err) {
+    const code = err && (err.code || err.errorCode) ? (err.code || err.errorCode) : "";
+    const msg = (err && err.message) || "";
+    if (code === "USER_CANCEL" || code === "PAY_PROCESS_CANCELED") {
+      setPortoneResult("fail", portoneFailHtml({ code: "USER_CANCEL", message: "결제창을 닫아 결제가 취소되었습니다. 언제든 다시 시도하실 수 있습니다." }));
+    } else {
+      setPortoneResult("fail", portoneFailHtml({ code: code || "PORTONE_ERROR", message: msg || "포트원 테스트 결제창을 여는 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요." }));
+    }
+  } finally {
+    btns.forEach(b => { b.disabled = false; });
+  }
+}
+
+/* 포트원 테스트 결제창 복귀 처리 (모바일 리디렉션 복귀 등) — 테스트 결제는 절대 유료 잠금을 해제하지 않습니다. */
+function handlePortoneReturn() {
+  let qp;
+  try { qp = new URLSearchParams(window.location.search); } catch (e) { return; }
+  if (qp.get("portone") !== "return") return;
+  const banner = $("tossReturnBanner");
+  const body = $("tossReturnBody");
+  if (!banner || !body) return;
+  const code = qp.get("code") || "";
+  const message = qp.get("message") || "";
+  const paymentId = qp.get("paymentId") || "";
+  const txId = qp.get("txId") || "";
+  banner.classList.remove("is-success", "is-fail");
+  if (!code) {
+    banner.classList.add("is-success", "show");
+    body.innerHTML = portoneSuccessHtml({ label: "포트원 테스트 결제", paymentId, txId, amount: CONFIG.PRICE.sale });
+  } else {
+    banner.classList.add("is-fail", "show");
+    body.innerHTML = portoneFailHtml({ code, message, paymentId });
+  }
+  try {
+    window.history.replaceState({}, document.title, window.location.pathname + (window.location.hash || ""));
+  } catch (e) {}
+  setTimeout(() => { banner.scrollIntoView({ behavior: "smooth", block: "center" }); }, 300);
 }
 
 function focusUnlockInput() {
@@ -5797,6 +5994,8 @@ function initApp() {
   consumeBundlePassName();
   // [v10] 토스페이먼츠 테스트 결제창 복귀 배너
   handleTossReturn();
+  // [v14] 포트원(PortOne) V2 테스트 결제창 복귀 처리
+  handlePortoneReturn();
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initApp);
