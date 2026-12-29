@@ -2559,6 +2559,64 @@
 .depth-addon-done a{color:#F5DF98;}
 .da-note{font-size:12px;color:#a99c87;margin:6px 0 0;}
 </style>
+<style id="navReadabilityV21">
+/* =====================================================================
+   [v21] 상단 메뉴 가독성 개선 (2026-12-29)
+   - 모바일: 가로 스크롤 → 그리드(3+2)로 메뉴 전부 한눈에
+   - 글자 크기·굵기·대비 상향, 활성 탭 확실히 구분
+   ===================================================================== */
+  .header-nav .nav-pill { font-weight: 600; color: #3A312A; }
+  .header-nav .nav-pill:hover, .header-nav .nav-pill.active {
+    color: #7A1212; border-color: #A82424; background: rgba(168, 36, 36, 0.10); font-weight: 800;
+  }
+  @media (max-width: 959px) {
+    .mobile-nav-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px 6px;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 6px 12px 8px;
+      overflow-x: visible;
+    }
+    .mobile-nav-strip.mnav-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .mobile-nav-strip.mnav-5 .mnav-pill { grid-column: span 2; }
+    .mobile-nav-strip.mnav-5 .mnav-pill:nth-child(n+4) { grid-column: span 3; }
+    .mobile-nav-strip .mnav-pill {
+      flex: 1 1 auto; width: 100%; min-width: 0; min-height: 38px;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 5px 3px; margin: 0;
+      white-space: nowrap;
+      font-size: 14px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em;
+      color: #2B231C; background: #FFFDF7;
+      border: 1.5px solid rgba(158, 120, 40, 0.55);
+      border-radius: 11px;
+    }
+    .mobile-nav-strip .mnav-pill.active {
+      background: #231C17; border-color: #231C17; color: #F7E3A0; font-weight: 800;
+      box-shadow: 0 3px 10px rgba(35, 28, 23, 0.30), inset 0 0 0 1px rgba(245, 223, 152, 0.25);
+    }
+    .mobile-nav-strip .mnav-short { display: none; }
+    #guideSection, #formSection, #resultSection, #paidChaptersContainer, #paywallGate { scroll-margin-top: 156px; }
+  }
+  @media (max-width: 599px) {
+    .mobile-nav-strip .mnav-long { display: none; }
+    .mobile-nav-strip .mnav-short { display: inline; }
+  }
+  @media (max-width: 379px) {
+    .mobile-nav-strip .mnav-pill { font-size: 13px; }
+  }
+  @media (max-width: 680px) {
+    .header-inner { padding: 5px 12px; gap: 6px; }
+    .brand { gap: 8px; min-width: 0; }
+  }
+  @media (max-width: 480px) {
+    .brand-text span { display: none; }
+    .header-nav .vault-btn { padding: 7px 9px; font-size: 12.5px; white-space: nowrap; }
+    .header-nav .nav-cta { padding: 8px 10px; font-size: 12.5px; white-space: nowrap; }
+    .hero { margin-top: 8px; }
+  }
+</style>
 </head>
 <body>
 <div class="iljin-bar">
@@ -2587,11 +2645,11 @@
     </nav>
   </div>
   <!-- 모바일·태블릿 전용 서비스 이동 스트립 (960px 이상 데스크톱에서는 상단 내비게이션이 노출됩니다) -->
-  <nav class="mobile-nav-strip" aria-label="서비스 바로가기">
+  <nav class="mobile-nav-strip mnav-5" aria-label="서비스 바로가기">
     <a class="mnav-pill" href="index.html?product=newyear#formSection">2027 신년운세</a>
     <a class="mnav-pill" href="index.html?product=lifetime#formSection">평생 사주 총운</a>
-    <a class="mnav-pill" href="index.html?product=love#formSection">연애·속마음 궁합</a>
-    <a class="mnav-pill active" href="name.html">백운 선생 이름풀이</a>
+    <a class="mnav-pill" href="index.html?product=love#formSection"><span class="mnav-long">연애·속마음 궁합</span><span class="mnav-short">연애·궁합</span></a>
+    <a class="mnav-pill active" href="name.html"><span class="mnav-long">백운 선생 이름풀이</span><span class="mnav-short">이름풀이</span></a>
     <a class="mnav-pill" href="index.html#reviewsSection">이용후기</a>
   </nav>
 </header>
