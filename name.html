@@ -2055,6 +2055,14 @@
     font-size: 12.5px; font-weight: 800; padding: 5px 11px; border-radius: 999px;
     background: #FDF7E7; border: 1px solid rgba(166, 124, 36, 0.34); color: #5A4716;
   }
+  /* [v19] 카카오페이 연동 심사 보완 — 사이트 내 서비스 제공 기간 명시 */
+  .service-period-notice {
+    max-width: 640px; margin: 0 auto 16px; padding: 10px 14px;
+    background: #FFF8E6; border: 1.5px solid #C29B48; border-radius: 10px;
+    font-size: 13.5px; font-weight: 700; color: #4A3810; line-height: 1.6;
+    text-align: center; word-break: keep-all;
+  }
+  .service-period-notice strong { color: #8C1A1A; font-weight: 800; margin-right: 4px; }
   .checkout-title {
     display: flex; align-items: center; justify-content: center; gap: 10px;
     font-family: var(--font-sans); font-size: 13.5px; font-weight: 800; letter-spacing: 0.06em;
@@ -2917,6 +2925,10 @@
           <span>✦ 결제 완료 후 웹 화면에서 즉시 열람</span>
           <span>✦ PDF 저장 · 내 보관함 평생 소장</span>
         </div>
+        <!-- [v19] 카카오페이 연동 심사 보완 — 사이트 내 서비스 제공 기간 명시 -->
+        <div class="service-period-notice" id="servicePeriodNotice" role="note">
+          <strong>서비스 제공 기간</strong> 결제 완료 후 즉시 열람 가능 (1일 이내 사용 가능 · 미사용 시 구매 후 7일 이내 전액 환불)
+        </div>
 
         <div class="paywall-steps">
           <div class="pw-step"><b>① 결제 수단 선택</b>카드·간편결제(토스페이먼츠) 또는 네이버페이</div>
@@ -3050,6 +3062,7 @@
     <p><strong id="footBizName">천명당 (운영: 스탯랩)</strong> | 대표자: <span id="footCeo">장원석</span> | 사업자등록번호: <span id="footBizNo">501-14-72213</span></p>
     <p>사업장 소재지: <span id="footAddress">부산광역시 해운대구 구남로18번길 24, 803-S36호(우동, 해운대비치오피스텔)</span></p>
     <p>통신판매업 신고번호: <span id="footMailOrder">제 2026-부산해운대-1443 호</span> | 고객센터: <span id="footContact">070-8080-1727 · aom100@kakao.com (또는 네이버 톡톡)</span></p>
+    <p id="footServicePeriod"><strong>서비스 제공 기간</strong>: 결제 완료 후 즉시 열람 가능 (1일 이내 사용 가능 · 미사용 시 구매 후 7일 이내 전액 환불)</p>
     <p style="margin-top:8px; opacity:0.78;">본 서비스는 전통 성명학(음령오행·수리 4격·자원오행)과 한국 표준시(KST) 기반 정밀 만세력을 결합한 참고용 성향·운세 콘텐츠이며, 의료·법률·투자 자문을 대체하지 않습니다.</p>
   </div>
 </footer>
@@ -4516,6 +4529,7 @@ const POLICY_DOCS = {
       <ul>
         <li>본 서비스의 유료 상품은 실물 상품이 아닌 <strong>디지털 콘텐츠(열람권)</strong>입니다.</li>
         <li>결제 완료 즉시 웹 화면 또는 발급된 열람 코드를 통해 서비스 제공이 개시되며, <strong>실물 배송은 없습니다(배송비 0원)</strong>.</li>
+        <li><strong>서비스 제공 기간: 결제 완료 후 즉시 열람 가능(1일 이내 사용 가능)</strong>이며, 미사용 열람 코드는 구매 후 7일 이내 전액 환불 가능합니다.</li>
         <li>서비스의 최대 제공 기간은 결제일로부터 1년 이내입니다.</li>
       </ul>
       <h5>제5조 (청약철회 및 환불 규정)</h5>
