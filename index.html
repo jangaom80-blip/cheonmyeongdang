@@ -1648,6 +1648,7 @@
   .hero-rating-stars { color: #D4AF37; letter-spacing: 0.12em; font-size: 13.5px; }
   .hero-rating.is-empty .hero-rating-stars { color: rgba(212, 175, 55, 0.45); }
   .hero-rating-arrow { color: #D4AF37; font-size: 15px; line-height: 1; }
+  .hero-rating #heroRatingText { word-break: keep-all; overflow-wrap: anywhere; }
 
   .ur-section { max-width: 920px; margin: 8px auto 64px; }
   .ur-summary {
@@ -2288,7 +2289,7 @@
     body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 11pt; }
     .iljin-bar, .site-header, .mobile-nav-strip, .hero, #catalogSection, #formSection,
     .editorial-why-section, .ur-section, .faq-section, .site-footer, .live-toast, .feedback-toast, .mobile-sticky-cta,
-    .modal-backdrop, .loading-overlay, .result-top-bar, .restore-banner, .inapp-warn-bar, .unlocked-code-bar,
+    .modal-backdrop, .loading-overlay, .result-top-bar, .result-rating-badge, .restore-banner, .inapp-warn-bar, .unlocked-code-bar,
     #paywallGate, .paywall-gate, #upsellContainer, #urResultPrompt, #reportToolbar, #factBombContainer,
     #shareCardContainer, .toss-return-banner { display: none !important; }
     .result-section { display: block !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
@@ -2754,6 +2755,155 @@
   .deep-accordion-body{ display:block !important; border-top:none !important; padding:0 !important; }
 }
 
+/* ===== [v18] TOP1 — 내 사주 미리보기 (실측 점수 2칸 공개 · 추가 AI 호출 없음) ===== */
+.msp-slot{ margin:0 0 12px; }
+.msp-card{ position:relative; overflow:hidden; margin:0; padding:18px 18px 14px; border-radius:16px;
+  background:linear-gradient(165deg,#2A1512 0%,#1A100E 100%); border:1.5px solid #C9962B;
+  box-shadow:0 12px 30px rgba(20,10,8,.34); color:#F5EFE4; }
+.msp-card::before{ content:"命"; position:absolute; right:-6px; top:-26px; font-family:var(--font-serif); font-size:112px; color:rgba(212,175,55,.07); pointer-events:none; }
+.msp-card > *{ position:relative; z-index:1; }
+.msp-kicker{ display:inline-block; font-size:11px; font-weight:800; letter-spacing:.04em; color:#FFE08A; background:rgba(168,36,36,.55); border:1px solid #D8B45A; border-radius:999px; padding:2px 9px; margin-bottom:6px; }
+.msp-head h4{ font-family:var(--font-serif); font-size:18.5px; font-weight:800; color:#FFF6E2; margin:0 0 4px; word-break:keep-all; }
+.msp-head h4 em{ font-style:normal; color:#FFE08A; }
+.msp-sub{ font-size:12px; color:#D7C3A0; font-weight:700; margin:0; word-break:keep-all; }
+.msp-score-row{ display:flex; align-items:center; gap:14px; margin:12px 0 12px; padding:12px 13px; border-radius:12px; background:rgba(255,255,255,.05); border:1px solid rgba(212,175,55,.32); }
+.msp-score-box{ flex:0 0 auto; display:flex; flex-direction:column; align-items:center; min-width:96px; }
+.msp-score-label{ font-size:11px; font-weight:800; color:#D7C3A0; white-space:nowrap; }
+.msp-score-val{ font-family:var(--font-serif); line-height:1; color:#FFE08A; }
+.msp-score-val strong{ font-size:40px; font-weight:900; letter-spacing:-.02em; }
+.msp-score-val small{ font-size:14px; font-weight:800; margin-left:2px; }
+.msp-gauge-wrap{ flex:1; min-width:0; }
+.msp-gauge{ position:relative; height:12px; border-radius:999px; background:rgba(255,255,255,.10); border:1px solid rgba(212,175,55,.35); }
+.msp-gauge-fill{ height:100%; border-radius:999px; background:linear-gradient(90deg,#9E1E1E 0%,#D4AF37 62%,#F5DF98 100%); }
+.msp-gauge-mark{ position:absolute; top:-4px; width:4px; height:20px; margin-left:-2px; border-radius:2px; background:#FFF6E2; box-shadow:0 0 0 1px rgba(0,0,0,.35); }
+.msp-gauge-scale{ display:flex; justify-content:space-between; margin-top:6px; font-size:9.5px; color:#B9A98F; font-weight:700; }
+.msp-band{ margin:6px 0 0; font-size:12px; color:#EDE3D2; font-weight:700; word-break:keep-all; }
+.msp-band b{ color:#FFE08A; }
+.msp-chart{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin:4px 0 10px; }
+.msp-chart.cols-5{ grid-template-columns:repeat(5,minmax(0,1fr)); }
+.msp-cell{ min-width:0; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 2px 5px; border-radius:10px; background:rgba(255,255,255,.04); border:1px solid rgba(212,175,55,.16); }
+.msp-cell.is-best{ background:linear-gradient(170deg,rgba(212,175,55,.28),rgba(212,175,55,.08)); border-color:#D4AF37; }
+.msp-cell.is-worst{ background:linear-gradient(170deg,rgba(190,44,44,.34),rgba(120,20,20,.14)); border-color:#D9534F; }
+.msp-tag{ font-size:9.8px; font-weight:800; line-height:1.2; white-space:nowrap; color:#FFE08A; min-height:12px; }
+.msp-cell.is-worst .msp-tag{ color:#FFC9C2; }
+.msp-cell.is-locked .msp-tag{ color:#8E8272; }
+.msp-bar-box{ width:100%; height:38px; display:flex; align-items:flex-end; justify-content:center; }
+.msp-bar{ display:block; width:14px; border-radius:5px 5px 2px 2px; background:linear-gradient(180deg,#F5DF98,#C9962B); }
+.msp-cell.is-worst .msp-bar{ background:linear-gradient(180deg,#F28B82,#A82424); }
+.msp-cell.is-locked .msp-bar{ background:linear-gradient(180deg,#6E6252,#4A4136); filter:blur(2.5px); -webkit-filter:blur(2.5px); }
+.msp-m{ display:flex; flex-direction:column; align-items:center; font-size:10.8px; font-weight:800; color:#F5EFE4; white-space:nowrap; line-height:1.15; }
+.msp-m i{ font-style:normal; font-size:9.5px; font-weight:700; color:#D7C3A0; }
+.msp-v{ font-size:10.5px; font-weight:800; color:#FFE08A; white-space:nowrap; line-height:1.15; }
+.msp-cell.is-worst .msp-v{ color:#FFC9C2; }
+.msp-cell.is-locked .msp-v{ color:#9A8D7A; font-weight:700; }
+.msp-cell.is-locked .msp-m{ color:#B9A98F; }
+.msp-reveal-row{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:0 0 10px; }
+.msp-reveal{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 7px; min-width:0; padding:9px 10px; border-radius:11px; background:rgba(255,255,255,.05); border:1px solid rgba(212,175,55,.30); font-size:12.5px; color:#EDE3D2; word-break:keep-all; }
+.msp-reveal.is-best{ border-color:#D4AF37; }
+.msp-reveal.is-worst{ border-color:#D9534F; }
+.msp-rv-tag{ font-size:10.5px; font-weight:900; padding:2px 7px; border-radius:999px; background:#D4AF37; color:#241A0C; white-space:nowrap; }
+.msp-reveal.is-worst .msp-rv-tag{ background:#A82424; color:#FFF3D6; }
+.msp-reveal b{ font-size:13px; color:#FFF6E2; }
+.msp-reveal > span:last-child{ font-weight:900; color:#FFE08A; margin-left:auto; white-space:nowrap; }
+.msp-reveal.is-worst > span:last-child{ color:#FFC9C2; }
+.msp-more{ display:flex; width:100%; align-items:center; justify-content:center; gap:6px; border:none; cursor:pointer; background:#A82424; color:#FFF3D6;
+  font-family:var(--font-sans); font-weight:800; font-size:14.5px; padding:12px 14px; border-radius:11px; box-shadow:0 8px 18px rgba(168,36,36,.28); }
+.msp-foot{ font-size:11px; color:#B9A98F; margin:8px 2px 0; text-align:center; word-break:keep-all; }
+@media (min-width:640px){
+  .msp-chart{ grid-template-columns:repeat(12,minmax(0,1fr)); }
+  .msp-chart.cols-5{ grid-template-columns:repeat(10,minmax(0,1fr)); }
+  .msp-chart.cols-5 .msp-bar{ width:10px; }
+}
+@media (max-width:640px){
+  .msp-card{ padding:14px 12px 12px; border-radius:14px; }
+  .msp-head h4{ font-size:16px; }
+  .msp-score-row{ gap:10px; padding:10px 10px; }
+  .msp-score-box{ min-width:82px; }
+  .msp-score-val strong{ font-size:34px; }
+  .msp-more{ font-size:13.5px; padding:11px 10px; }
+}
+@media print{ .msp-slot, .msp-card{ display:none !important; } }
+
+/* ===== [v18] TOP2 — 후기 ↔ 1:1 심화 질문 무료 교환 안내 ===== */
+.ur-reward-banner{ display:flex; align-items:flex-start; gap:10px; margin:0 0 14px; padding:13px 15px; border-radius:14px;
+  background:linear-gradient(135deg, #2A1913 0%, #3A1916 100%); border:1.5px solid #C9962B; color:#F5EFE4; box-shadow:0 8px 20px rgba(45,34,18,.14); }
+.ur-reward-ic{ font-size:20px; line-height:1.1; flex:0 0 auto; }
+.ur-reward-tx{ min-width:0; }
+.ur-reward-tx strong{ display:block; font-size:14px; font-weight:800; color:#FFE08A; margin-bottom:3px; word-break:keep-all; }
+.ur-reward-tx span{ display:block; font-size:12px; line-height:1.55; color:#D7C8AE; word-break:keep-all; }
+.ur-form-reward{ margin:-8px 0 16px; padding:10px 12px; border-radius:10px; background:#FFF8E7; border:1px dashed #C9962B; color:#5A4310; font-size:12.2px; line-height:1.55; font-weight:600; word-break:keep-all; }
+.ur-form-reward strong{ color:#8C1A1A; }
+.ur-reward-result{ margin:14px 0 0; padding:16px 16px 14px; border-radius:16px; background:linear-gradient(165deg,#FFFBF0 0%,#F8EEDB 100%); border:1.5px solid #C9962B; color:#2B2118; box-shadow:0 10px 26px rgba(20,10,8,.22); }
+.ur-reward-result[hidden]{ display:none !important; }
+.urr-head{ font-family:var(--font-serif); font-size:17px; font-weight:900; color:#7D1717; margin-bottom:6px; word-break:keep-all; }
+.urr-main{ font-size:13.8px; line-height:1.6; margin:0 0 8px; color:#2B2118; word-break:keep-all; }
+.urr-main strong{ color:#8C1A1A; }
+.urr-steps{ margin:0 0 8px; padding-left:18px; font-size:12.8px; line-height:1.65; color:#3D342C; word-break:keep-all; }
+.urr-steps li{ margin-bottom:4px; }
+.urr-steps b{ color:#8C1A1A; }
+.urr-note{ font-size:11.5px; color:#6B5B45; margin:0; line-height:1.5; word-break:keep-all; }
+.urr-store{ display:inline-block; margin-top:8px; font-size:12.5px; font-weight:800; color:#8C1A1A; text-decoration:underline; }
+
+/* [v18] 무료 결과 상단 실제 후기 배지 */
+.result-rating-badge{ display:inline-flex; align-items:center; gap:8px; max-width:100%; margin:0 0 14px; padding:9px 15px; border-radius:999px;
+  background:#FFF8E7; border:1.5px solid #C9962B; color:#5A4210; font-family:var(--font-sans); font-size:12.6px; font-weight:700;
+  cursor:pointer; text-align:left; word-break:keep-all; box-shadow:0 4px 12px rgba(45,34,18,.08); }
+.result-rating-badge .rrb-stars{ color:#C08A1E; letter-spacing:.06em; font-size:12.5px; flex:0 0 auto; }
+.result-rating-badge .rrb-arrow{ color:#B8892B; font-size:15px; line-height:1; flex:0 0 auto; }
+.result-rating-badge.is-loading{ opacity:.7; }
+.hero-rating.is-loading .hero-rating-stars{ color: rgba(212,175,55,0.45); }
+
+/* ===== [v18] TOP3 — 가격 앵커 3열 비교표 ===== */
+.cmp-section{ max-width:920px; margin:0 auto 56px; }
+.cmp-table{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; align-items:stretch; }
+.cmp-cell{ display:flex; flex-direction:column; gap:4px; min-width:0; padding:12px 11px; border-radius:12px;
+  background:#1B1512; border:1px solid rgba(212,175,55,.22); color:#EDE3D2; font-size:13px; line-height:1.5;
+  word-break:keep-all; overflow-wrap:anywhere; }
+.cmp-head{ align-items:center; text-align:center; background:#2B231D; padding:10px 6px; }
+.cmp-who{ font-family:var(--font-serif); font-size:15.5px; font-weight:800; color:#F5DF98; }
+.cmp-sub{ font-size:11px; font-weight:600; color:#BFAE93; }
+.cmp-k{ font-size:10.5px; font-weight:800; color:#C8A85A; letter-spacing:.01em; }
+.cmp-price{ font-size:15.5px; font-weight:800; color:#FFF3D6; line-height:1.35; }
+.cmp-cell b{ color:#FFF3D6; }
+.cmp-cell.cmp-us{ background:linear-gradient(165deg,#3A1916 0%,#24120F 100%); border-color:#D4AF37; box-shadow:0 8px 22px rgba(120,30,20,.26); }
+.cmp-cell.cmp-us .cmp-who{ color:#FFE08A; }
+.cmp-mini{ font-size:10.5px; color:#D7C3A0 !important; font-weight:600; line-height:1.4; }
+.cmp-note{ font-size:11.5px; color:var(--text-muted); margin:10px 4px 0; line-height:1.55; word-break:keep-all; }
+@media (max-width:680px){
+  .cmp-section{ margin:0 auto 44px; }
+  .cmp-table{ gap:6px; }
+  .cmp-cell{ padding:9px 7px; font-size:11.5px; line-height:1.45; border-radius:10px; gap:3px; }
+  .cmp-who{ font-size:13px; }
+  .cmp-sub{ font-size:10px; }
+  .cmp-k{ font-size:9.5px; }
+  .cmp-price{ font-size:12.5px; }
+  .cmp-mini{ font-size:9.5px; }
+  .cmp-note{ font-size:10.8px; }
+}
+@media print{ .cmp-section{ display:none !important; } }
+
+/* ===== [v18] TOP3 — 1:1 심화 질문 2,900원 상품 카드 ===== */
+.card-media-depth{ background:radial-gradient(120% 100% at 50% 18%, #8C1A1A 0%, #3A1916 52%, #120D0B 100%); }
+.depth-seal{ position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding-bottom:8px; }
+.depth-seal .ds-ch{ font-family:var(--font-serif); font-size:58px; font-weight:900; line-height:1; color:#F5DF98; text-shadow:0 6px 22px rgba(0,0,0,.6); }
+.depth-seal .ds-sub{ font-size:10.5px; letter-spacing:.14em; font-weight:800; color:#E8C55C; }
+@media (min-width:960px){
+  .product-card-depth{ grid-column:1 / -1; flex-direction:row; }
+  .product-card-depth .card-media{ width:260px; flex:0 0 260px; padding-bottom:0; min-height:224px; }
+  .product-card-depth .depth-seal{ padding-bottom:54px; gap:2px; }
+  .product-card-depth .depth-seal .ds-ch{ font-size:44px; }
+  .product-card-depth .depth-seal .ds-sub{ font-size:8.5px; letter-spacing:.08em; }
+  .product-card-depth .card-master-tag{ left:12px; right:12px; bottom:10px; }
+  .product-card-depth .card-master-tag .master-name{ font-size:13.5px; }
+  .product-card-depth .card-master-tag .master-role{ font-size:10.5px; }
+  .product-card-depth .card-body{ justify-content:center; padding:16px 22px; }
+  .product-card-depth .card-title{ font-size:19px; margin-bottom:6px; }
+  .product-card-depth .card-hook{ flex:0 0 auto; margin-bottom:10px; }
+  .product-card-depth .card-tags{ margin-bottom:10px; }
+  .product-card-depth .card-price-row{ padding-top:10px; margin-bottom:10px; }
+  .product-card-depth .card-btn{ width:auto; align-self:flex-start; padding:11px 24px; }
+}
+
 </style>
 </head>
 <body>
@@ -2819,9 +2969,9 @@
         <span>고급 명리 <strong>지장간 통근 · 조후용신 · 원국합충</strong></span>
         <span>선공개 <strong>제1장 무료 열람</strong></span>
       </div>
-      <button type="button" class="hero-rating is-empty" id="heroRating" onclick="scrollToEl('reviewsSection')" aria-label="실제 이용자 후기 보기">
-        <span class="hero-rating-stars" id="heroRatingStars" aria-hidden="true">☆☆☆☆☆</span>
-        <span id="heroRatingText">아직 등록된 후기가 없습니다 · 첫 번째 감명 후기를 남겨 주세요</span>
+      <button type="button" class="hero-rating is-loading" id="heroRating" onclick="scrollToEl('reviewsSection')" aria-label="실제 이용자 후기 불러오는 중">
+        <span class="hero-rating-stars" id="heroRatingStars" aria-hidden="true">···</span>
+        <span id="heroRatingText">실제 이용자 후기 불러오는 중…</span>
         <span class="hero-rating-arrow" aria-hidden="true">›</span>
       </button>
     </div>
@@ -2845,7 +2995,7 @@
     <div class="section-head">
       <span class="section-kicker">FOUR MASTER READINGS</span>
       <h3>천명당 4대 대표 풀이</h3>
-      <p>사주 3종과 백운 선생의 정통 성명학 이름풀이 — 4가지 풀이 모두 제1장 핵심 진단을 무료로 먼저 확인하실 수 있습니다.</p>
+      <p>사주 3종과 백운 선생의 정통 성명학 이름풀이 — 4가지 풀이 모두 제1장 핵심 진단을 무료로 먼저 확인하실 수 있습니다. 유료 풀이 뒤 궁금한 주제 하나를 깊게 묻는 <strong>1:1 심화 질문(2,900원)</strong>도 함께 이용하실 수 있어요.</p>
     </div>
 
     <div class="product-grid">
@@ -2964,7 +3114,66 @@
           <span class="card-btn" style="display:block;text-align:center;">백운 선생 이름풀이 무료 1장 보기</span>
         </div>
       </a>
+
+      <!-- [v18] TOP3 — 1:1 심화 질문 2,900원 저가 진입 상품 카드 -->
+      <a class="product-card product-card-depth" id="card-depth1" href="https://smartstore.naver.com/statlab/products/13977025868" target="_blank" rel="noopener" onclick="markPendingBeforePay()" aria-label="1:1 심화 질문 추가권 — 스마트스토어에서 2,900원으로 구매">
+        <div class="card-media card-media-depth">
+          <span class="depth-seal" aria-hidden="true"><span class="ds-ch">問</span><span class="ds-sub">1:1 DEEP QUESTION</span></span>
+          <span class="card-badge-top">1:1 심화 질문</span>
+          <span class="card-badge-hot">저가 진입 · 2,900원</span>
+          <div class="card-master-tag">
+            <span class="master-name">가장 궁금한 것 하나, 깊게</span>
+            <span class="master-role">유료 풀이 열람 후 · 주제 1개 약 1,500자 심화 장</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h4 class="card-title">1:1 심화 질문 추가권</h4>
+          <p class="card-hook">유료 풀이를 본 뒤 가장 궁금한 주제 딱 하나(재물·이직·연애·건강 등)를 골라 약 1,500자로 더 깊게 풀어드립니다. 입력 폼에 적은 ‘가장 궁금한 것 한 줄’이 심화 질문 칸에 자동으로 채워져요.</p>
+          <div class="card-tags">
+            <span>#주제하나집중</span><span>#약1500자</span><span>#DEEP코드즉시열람</span>
+          </div>
+          <div class="card-price-row">
+            <div class="price-left">
+              <span class="sale-price">2,900원</span>
+            </div>
+            <span class="free-pill">저가 진입</span>
+          </div>
+          <div class="card-delivery"><span class="cd-dot" aria-hidden="true"></span><span>디지털 콘텐츠 · 스마트스토어 구매 후 받은 DEEP 코드로 웹에서 즉시 열람</span></div>
+          <span class="card-btn" style="display:block;text-align:center;">스마트스토어에서 2,900원으로 구매 →</span>
+        </div>
+      </a>
     </div>
+  </section>
+
+  <!-- [v18] TOP3 — 가격 앵커 3열 가치 비교표 -->
+  <section class="cmp-section" id="compareSection" aria-labelledby="cmpTitle">
+    <div class="section-head">
+      <span class="section-kicker">VALUE COMPARISON</span>
+      <h3 id="cmpTitle">같은 사주, 세 가지 방법으로 본다면</h3>
+      <p>오프라인 상담·유명 앱·천명당을 가격과 받는 것으로 정직하게 비교했습니다.</p>
+    </div>
+    <div class="cmp-table" role="table" aria-label="오프라인 상담·유명 앱·천명당 가치 비교">
+      <div class="cmp-cell cmp-head" role="columnheader"><span class="cmp-who">오프라인 상담</span><span class="cmp-sub">30분 기준</span></div>
+      <div class="cmp-cell cmp-head" role="columnheader"><span class="cmp-who">유명 사주 앱</span><span class="cmp-sub">유료 리포트</span></div>
+      <div class="cmp-cell cmp-head cmp-us" role="columnheader"><span class="cmp-who">천명당</span><span class="cmp-sub">2027 신년운세</span></div>
+
+      <div class="cmp-cell" role="cell"><span class="cmp-k">가격</span><b class="cmp-price">30분 7~10만원</b></div>
+      <div class="cmp-cell" role="cell"><span class="cmp-k">가격</span><b class="cmp-price">29,800원~</b></div>
+      <div class="cmp-cell cmp-us" role="cell"><span class="cmp-k">가격</span><b class="cmp-price">5,900원~</b><span class="cmp-mini">정가 29,000원 · 오픈 특가 · 무료 1장 먼저</span></div>
+
+      <div class="cmp-cell" role="cell"><span class="cmp-k">무료로 먼저 보는 것</span><span>유료 상담 후</span></div>
+      <div class="cmp-cell" role="cell"><span class="cmp-k">무료로 먼저 보는 것</span><span>앱별 상이</span></div>
+      <div class="cmp-cell cmp-us" role="cell"><span class="cmp-k">무료로 먼저 보는 것</span><span><b>제1장 무료 + 내 사주 12개월 중 2칸 미리보기</b></span></div>
+
+      <div class="cmp-cell" role="cell"><span class="cmp-k">사주 계산</span><span>상담사 수기 해석</span></div>
+      <div class="cmp-cell" role="cell"><span class="cmp-k">사주 계산</span><span>앱 자체 알고리즘</span></div>
+      <div class="cmp-cell cmp-us" role="cell"><span class="cmp-k">사주 계산</span><span><b>1940~2027 음력·윤달 + 24절기 절입 시각 + 대운·세운</b></span></div>
+
+      <div class="cmp-cell" role="cell"><span class="cmp-k">받는 형태</span><span>30분 대면·전화</span></div>
+      <div class="cmp-cell" role="cell"><span class="cmp-k">받는 형태</span><span>앱 화면 열람</span></div>
+      <div class="cmp-cell cmp-us" role="cell"><span class="cmp-k">받는 형태</span><span><b>웹 감명서 + PDF 저장 + 평생 재열람</b></span></div>
+    </div>
+    <p class="cmp-note">* 오프라인 상담 30분 7~10만원 · 유명 앱 29,800원~은 2026년 12월 시장 조사 기준 시세입니다. 천명당 2027 신년운세는 정가 29,000원 → 오픈 특가 5,900원이며 제1장은 무료입니다.</p>
   </section>
 
   <!-- 사주 입력 폼 -->
@@ -3162,6 +3371,13 @@
       </div>
     </div>
 
+    <!-- [v18] TOP2 — 무료 결과 상단 실제 이용자 후기 배지 -->
+    <button type="button" class="result-rating-badge is-loading" id="resultRatingBadge" onclick="scrollToEl('reviewsSection')" aria-label="실제 이용자 후기 보기">
+      <span class="rrb-stars" id="resultRatingStars" aria-hidden="true">···</span>
+      <span id="resultRatingText">실제 이용자 후기 불러오는 중…</span>
+      <span class="rrb-arrow" aria-hidden="true">›</span>
+    </button>
+
     <div class="restore-banner" id="restoreBanner">
       <span><strong>✦ 방금 보시던 풀이를 자동 복원했습니다.</strong> 네이버 톡톡으로 받으신 열람 코드를 바로 입력해 주세요.</span>
       <button type="button" class="restore-banner-btn" onclick="focusUnlockInput()">코드 입력하러 가기 ↓</button>
@@ -3253,12 +3469,20 @@
           <p>천명당 감명서를 직접 받아 본 분들이 남긴 솔직한 후기입니다. 지어낸 후기나 대필 후기는 올리지 않습니다.</p>
         </div>
 
+        <div class="ur-reward-banner" id="urRewardBanner">
+          <span class="ur-reward-ic" aria-hidden="true">🎁</span>
+          <div class="ur-reward-tx">
+            <strong>후기 남기면 1:1 심화 질문(2,900원 상당) 1회 무료 혜택</strong>
+            <span>실제 풀이를 받아 보신 분의 솔직한 후기 1건당 1회 · 후기 등록 후 톡톡으로 닉네임을 남겨 주시면 확인 후 무료 이용 코드(DEEP-…)를 보내드려요.</span>
+          </div>
+        </div>
+
         <div class="ur-summary">
           <div class="ur-summary-score">
-            <div class="ur-score" id="urAvgScore">0.0</div>
+            <div class="ur-score" id="urAvgScore">…</div>
             <div>
-              <div class="ur-stars is-empty" id="urAvgStars" aria-hidden="true">☆☆☆☆☆</div>
-              <div class="ur-count" id="urSummaryCount">아직 등록된 후기가 없습니다</div>
+              <div class="ur-stars is-empty" id="urAvgStars" aria-hidden="true">···</div>
+              <div class="ur-count" id="urSummaryCount">실제 이용자 후기 불러오는 중…</div>
             </div>
           </div>
           <button type="button" class="ur-write-toggle" id="urWriteToggle" onclick="toggleReviewForm()">✍ 후기 작성하기</button>
@@ -3268,6 +3492,7 @@
         <div class="ur-form-wrap" id="urFormWrap" hidden>
           <div class="ur-form-title">✍ 실제 이용 후기 남기기</div>
           <div class="ur-form-sub">직접 경험하신 내용만 솔직하게 남겨 주세요. 등록된 후기는 바로 공개됩니다.</div>
+          <div class="ur-form-reward">🎁 후기 등록 완료 시 <strong>1:1 심화 질문(2,900원 상당) 1회 무료 혜택</strong> 안내가 바로 표시됩니다. (자동 발급 아님 · 운영자 톡톡 확인 후 무료 코드 발송)</div>
           <form id="urForm" novalidate onsubmit="submitReview(event)">
             <div class="ur-form-row">
               <div class="ur-field">
@@ -3311,6 +3536,9 @@
           </form>
         </div>
 
+        <!-- [v18] TOP2 — 후기 등록 완료 후 표시되는 1:1 심화 질문 무료 혜택 안내 (자동 발급 아님) -->
+        <div class="ur-reward-result" id="urRewardResult" hidden role="status" aria-live="polite"></div>
+
         <div class="ur-filters" id="urFilters" role="tablist" aria-label="상품별 후기 필터" hidden></div>
 
         <div class="ur-list" id="urList" aria-live="polite">
@@ -3339,6 +3567,8 @@
       <div id="paidChaptersContainer" class="locked-chapters-preview is-locked"></div>
       <div class="depth-addon" id="depthAddonContainer"></div>
 
+      <!-- [v18] TOP1 — 내 사주 미리보기 (실측 점수 2칸 공개 · 추가 AI 호출 없음) -->
+      <div class="msp-slot" id="mySajuPreviewWrap"></div>
       <!-- [v16] 제2장 흐림 미리보기 — 페이월 카드 바로 위에서 결제 동기 부여 -->
       <div class="ch2-preview-slot" id="ch2PreviewWrap"></div>
       <!-- [v16] 입력한 궁금한 질문 안내 — 페이월 근처 -->
@@ -3457,7 +3687,7 @@
     <div class="ur-result-prompt" id="urResultPrompt">
       <div>
         <strong>이 감명서는 어떠셨나요?</strong>
-        <span id="urResultPromptMeta">아직 등록된 후기가 없습니다 · 첫 번째 후기를 남겨 주세요</span>
+        <span id="urResultPromptMeta">후기 불러오는 중…</span>
       </div>
       <button type="button" onclick="openReviewFormFromResult()">✍ 후기 남기기</button>
     </div>
@@ -3500,6 +3730,10 @@
       <p>결제 전 궁금하신 내용을 먼저 확인해 보세요.</p>
     </div>
     <div class="faq-list">
+      <div class="faq-item" id="faqChatgpt">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)">그냥 무료 챗GPT한테 물어보면 안 되나요?</button>
+        <div class="faq-a">챗GPT는 사주를 계산하지 않습니다. 생년월일을 주고 물어봐도 그럴듯한 일반론을 만들어 낼 뿐, 만세력으로 여덟 글자를 뽑지는 않아요. 천명당은 먼저 계산부터 합니다. ① 1940~2027년 한국 천문 표준 음력·윤달을 내장해 <strong>해당 연도의 실제 24절기 진입 시각</strong>으로 년주·월주를 정하고, ② 서울 기준 약 30분 경도 보정 시진으로 시주를 정하며(23:30~23:59는 야자시·조자시 유파가 갈려 천명당은 대중적으로 널리 쓰는 <strong>당일 일주 기준</strong>을 적용 — 산출 기준은 하단 [만세력 산출 기준]에 공개), ③ 지장간 통근·조후용신·원국 합충과 <strong>10년 대운·2027 세운·12개월 월운(辛丑~壬子)</strong>을 교차 대조해 월별 점수(46~97점)를 계산합니다. AI는 이 계산값 위에 문장을 입히는 역할만 해요. 같은 생년월일시면 여덟 글자·오행·대운·월별 점수는 다시 봐도 똑같습니다.</div>
+      </div>
       <div class="faq-item">
         <button type="button" class="faq-q" onclick="toggleFaq(this)">태어난 시간을 모르는데 사주 풀이가 정확한가요?</button>
         <div class="faq-a">네, 태어난 시간에서 <strong>[모름 (삼주 6자 정밀 분석)]</strong>을 선택하시면 년주·월주·일주 6글자와 지장간·대운·세운을 기준으로 가중치를 자동 보정하여 정밀 분석합니다. 다만 시간을 아시는 경우 말년운·자식운·용신 판정 정밀도가 더욱 높아집니다.</div>
@@ -4967,6 +5201,8 @@ function renderResult(data, isUnlocked, aiChapters, showRestoreBanner, aiPreview
 
   // [v16] 제2장 흐림 미리보기 + 궁금한 질문 안내 (미잠금일 때만 표시)
   renderChapter2Preview(data, localChapters, isUnlocked);
+  // [v18] TOP1 — 내 사주 미리보기(실측 점수 2칸 공개 · 추가 AI 호출 없음)
+  renderMySajuPreview(data, isUnlocked);
   renderQuestionNotice(data, isUnlocked);
 
   // [v11] 유료 열람 완료 시에만: 한눈에 요약표(제2장 바로 위) + 저장·인쇄 툴바
@@ -5074,6 +5310,115 @@ function renderChapter2Preview(data, localChapters, isUnlocked) {
   const html = buildChapter2PreviewHtml(data, localChapters);
   wrap.innerHTML = html;
   if (pw) pw.classList.toggle("has-ch2-preview", Boolean(html));
+}
+
+/* =========================================================================
+   [v18] TOP1 — 내 사주 미리보기: 이미 계산된 실제 사주 수치로 2칸만 공개
+   (추가 AI 호출 없음 · 생년월일시에 따라 점수와 월이 실제로 달라짐)
+   ========================================================================= */
+function mspBandLabel(score) {
+  if (score >= 85) return "최상 구간";
+  if (score >= 78) return "상승 구간";
+  if (score >= 70) return "안정 구간";
+  if (score >= 62) return "주의 구간";
+  return "방어 구간";
+}
+function buildMySajuPreviewModel(data) {
+  const s = data && data.saju;
+  if (!s) return null;
+  const product = data.product;
+  let bars = [], scoreTitle = "2027 종합 점수", titleTail = "12개월 중", revealWord = "개월", colsClass = "";
+  let avgNote = "12개월 월운 점수 평균";
+  let foot = "같은 생년월일시면 계산값은 언제 다시 봐도 같아요 · 잠금 해제 시 12개월 전체 공개";
+  if (product === "lifetime") {
+    const scored = (typeof getScoredDaeun === "function" ? getScoredDaeun(s) : []).filter(d => d.ageStart <= GOLDEN_AGE_MAX);
+    const list = scored.length ? scored : ((s.daeun && s.daeun.list) || []).slice(0, 10);
+    bars = list.map(d => ({ key: String(d.ageStart), label: `${d.ageStart}세~`, sub: d.gz, score: d.score }));
+    scoreTitle = "평생 종합 점수"; titleTail = `대운 ${bars.length}칸 중`; revealWord = "개"; colsClass = " cols-5";
+    avgNote = `20~84세 대운 ${bars.length}칸 점수 평균`;
+    foot = "같은 생년월일시면 계산값은 언제 다시 봐도 같아요 · 잠금 해제 시 대운 전체 해설 공개";
+  } else {
+    const ms = s.months2027 || [];
+    let merged = ms.map(m => ({ m: m.m, gz: m.gz, score: m.score }));
+    if (product === "love" && data.partner && data.partner.saju && Array.isArray(data.partner.saju.months2027)) {
+      const pm = data.partner.saju.months2027;
+      merged = merged.map((mo, i) => ({ ...mo, score: Math.round((mo.score + (pm[i] ? pm[i].score : mo.score)) / 2) }));
+      scoreTitle = "2027 궁합 흐름 점수";
+      avgNote = "두 사람 12개월 월운 점수 합산 평균";
+      foot = "두 사람 생년월일시로 계산한 값 그대로 · 잠금 해제 시 12개월 전체 공개";
+    }
+    bars = merged.map(mo => ({ key: String(mo.m), label: `${mo.m}월`, sub: mo.gz, score: mo.score }));
+  }
+  if (!bars.length) return null;
+  let bestIdx = 0, worstIdx = 0;
+  bars.forEach((b, i) => {
+    if (b.score > bars[bestIdx].score) bestIdx = i;
+    if (b.score < bars[worstIdx].score) worstIdx = i;
+  });
+  if (bestIdx === worstIdx && bars.length > 1) { bestIdx = 0; worstIdx = bars.length - 1; }
+  const overall = Math.round(bars.reduce((a, b) => a + b.score, 0) / bars.length);
+  return { bars, bestIdx, worstIdx, overall, scoreTitle, titleTail, revealWord, colsClass, avgNote, foot, band: mspBandLabel(overall) };
+}
+function buildMySajuPreviewHtml(data) {
+  const m = buildMySajuPreviewModel(data);
+  if (!m) return "";
+  const showN = Math.max(0, m.bars.length - 2);
+  const barPct = sc => Math.max(16, Math.min(100, Math.round(((sc - 38) / 59) * 100)));
+  const cells = m.bars.map((b, i) => {
+    const isBest = i === m.bestIdx, isWorst = i === m.worstIdx;
+    if (isBest || isWorst) {
+      return `<div class="msp-cell ${isBest ? "is-best" : "is-worst"}" data-m="${escHtml(b.label)}" data-score="${b.score}">
+        <span class="msp-tag">${isBest ? "▲ 최고" : "▼ 주의"}</span>
+        <div class="msp-bar-box"><span class="msp-bar" style="height:${barPct(b.score)}%"></span></div>
+        <span class="msp-m">${escHtml(b.label)}${b.sub ? `<i>${escHtml(b.sub)}</i>` : ""}</span>
+        <span class="msp-v">${b.score}점</span>
+      </div>`;
+    }
+    return `<div class="msp-cell is-locked" aria-hidden="true">
+      <span class="msp-tag">🔒</span>
+      <div class="msp-bar-box"><span class="msp-bar" style="height:${barPct(b.score)}%"></span></div>
+      <span class="msp-m">${escHtml(b.label)}</span>
+      <span class="msp-v">잠김</span>
+    </div>`;
+  }).join("");
+  const best = m.bars[m.bestIdx], worst = m.bars[m.worstIdx];
+  return `
+    <section class="msp-card" id="mySajuPreview" aria-label="내 사주 미리보기">
+      <div class="msp-head">
+        <span class="msp-kicker">✦ 내 실제 사주 수치 · 추가 AI 호출 없음</span>
+        <h4 id="mspTitle">내 사주 미리보기 · ${escHtml(m.titleTail)} <em>2칸만</em> 공개</h4>
+        <p class="msp-sub">생년월일시로 만세력 엔진이 직접 계산한 실제 점수예요. 계산값 그대로 보여드립니다.</p>
+      </div>
+      <div class="msp-score-row">
+        <div class="msp-score-box">
+          <span class="msp-score-label">${escHtml(m.scoreTitle)}</span>
+          <span class="msp-score-val"><strong id="mspOverallScore">${m.overall}</strong><small>점</small></span>
+        </div>
+        <div class="msp-gauge-wrap">
+          <div class="msp-gauge" role="img" aria-label="${escHtml(m.scoreTitle)} ${m.overall}점">
+            <div class="msp-gauge-fill" style="width:${m.overall}%"></div>
+            <div class="msp-gauge-mark" style="left:${m.overall}%"></div>
+          </div>
+          <div class="msp-gauge-scale"><span>50</span><span>70</span><span>85</span><span>100</span></div>
+          <p class="msp-band">${escHtml(m.avgNote)} <b>${m.overall}점</b> · <b>${escHtml(m.band)}</b></p>
+        </div>
+      </div>
+      <div class="msp-chart${m.colsClass}" role="img" aria-label="${escHtml(m.titleTail)} 최고·최저 2칸만 공개, 나머지 ${showN}칸 잠김">
+        ${cells}
+      </div>
+      <div class="msp-reveal-row">
+        <div class="msp-reveal is-best" id="mspBestReveal"><span class="msp-rv-tag">▲ 최고</span><b>${escHtml(best.label)}${best.sub ? ` (${escHtml(best.sub)})` : ""}</b><span>${best.score}점</span></div>
+        <div class="msp-reveal is-worst" id="mspWorstReveal"><span class="msp-rv-tag">▼ 주의</span><b>${escHtml(worst.label)}${worst.sub ? ` (${escHtml(worst.sub)})` : ""}</b><span>${worst.score}점</span></div>
+      </div>
+      <button type="button" class="msp-more" onclick="scrollToEl('paywallGate')">🔒 나머지 ${showN}${escHtml(m.revealWord)} 전체 열기 →</button>
+      <p class="msp-foot">${escHtml(m.foot)}</p>
+    </section>`;
+}
+function renderMySajuPreview(data, isUnlocked) {
+  const wrap = document.getElementById("mySajuPreviewWrap");
+  if (!wrap) return;
+  if (isUnlocked) { wrap.innerHTML = ""; return; }
+  wrap.innerHTML = buildMySajuPreviewHtml(data);
 }
 
 // ③ 입력한 궁금한 질문 안내 (미잠금 + 질문 입력 시에만)
@@ -8891,7 +9236,7 @@ function getCopyableReportText() {
   // UI 껍데기(툴바·버튼·배너·리뷰 유도·공유 카드)는 빼고 리포트 본문만 남긴다.
   const dropSelectors = [
     ".result-top-bar", "#restoreBanner", "#inappWarnBar", "#unlockedCodeBar", "#reportToolbar",
-    "#shareCardContainer", "#upsellContainer", "#upsellBanner", "#urResultPrompt",
+    "#shareCardContainer", "#upsellContainer", "#upsellBanner", "#urResultPrompt", "#resultRatingBadge",
     "#bundleHubContainer", "#bundleOfferBox", "#depthAddonContainer"
   ];
   // 미결제 상태에서는 유료 제2~6장 본문(과 페이월 안내)을 절대 복사 텍스트에 넣지 않는다(무료 제1장까지만 복사).
@@ -9032,32 +9377,75 @@ function renderReviewSummary() {
   const heroStars = document.getElementById("heroRatingStars");
   const heroText = document.getElementById("heroRatingText");
   const promptMeta = document.getElementById("urResultPromptMeta");
+  const resBadge = document.getElementById("resultRatingBadge");
+  const resStars = document.getElementById("resultRatingStars");
+  const resText = document.getElementById("resultRatingText");
   if (!avgEl || !starsEl || !countEl) return;
+  const setHero = (stars, text, isEmpty, loading) => {
+    if (!heroBtn) return;
+    heroBtn.classList.toggle("is-empty", Boolean(isEmpty));
+    heroBtn.classList.toggle("is-loading", Boolean(loading));
+    if (heroStars) heroStars.textContent = stars;
+    if (heroText) heroText.textContent = text;
+    heroBtn.setAttribute("aria-label", `${text} · 실제 이용자 후기 보기`);
+  };
+  const setRes = (stars, text, loading) => {
+    if (!resBadge) return;
+    resBadge.classList.toggle("is-loading", Boolean(loading));
+    if (resStars) resStars.textContent = stars;
+    if (resText) resText.textContent = text;
+  };
+  const failed = reviewState.error && s.count === 0;
 
   if (s.count > 0) {
     const avgStr = s.average.toFixed(1);
+    const badge = `실제 이용자 후기 ${s.count}건 · 평균 ★${avgStr} · 지어낸 후기 없음`;
     avgEl.textContent = avgStr;
     starsEl.textContent = urStarsText(s.average);
     starsEl.classList.remove("is-empty");
     countEl.textContent = "";
-    countEl.append("실제 이용자 후기 ", urEl("strong", "", `${s.count}건`), ` · 평균 ${avgStr}점 / 5`);
-    if (heroBtn) {
-      heroBtn.classList.remove("is-empty");
-      if (heroStars) heroStars.textContent = urStarsText(s.average);
-      if (heroText) heroText.textContent = `실제 이용자 후기 ${s.count}건 · 평균 ${avgStr}점`;
-    }
-    if (promptMeta) promptMeta.textContent = `실제 이용자 후기 ${s.count}건 · 평균 ${avgStr}점`;
+    countEl.append("실제 이용자 후기 ", urEl("strong", "", `${s.count}건`), ` · 평균 ★${avgStr} · 지어낸 후기 없음`);
+    setHero(urStarsText(s.average), badge, false, false);
+    if (promptMeta) promptMeta.textContent = badge;
+    setRes(urStarsText(s.average), badge, false);
+  } else if (failed) {
+    avgEl.textContent = "–";
+    starsEl.textContent = "☆☆☆☆☆";
+    starsEl.classList.add("is-empty");
+    countEl.textContent = "후기를 불러오지 못했습니다";
+    setHero("☆☆☆☆☆", "후기를 불러오지 못했습니다 · 잠시 후 다시 확인해 주세요", true, false);
+    if (promptMeta) promptMeta.textContent = "후기를 불러오지 못했습니다";
+    setRes("···", "후기를 불러오지 못했습니다", false);
   } else {
     avgEl.textContent = "0.0";
     starsEl.textContent = "☆☆☆☆☆";
     starsEl.classList.add("is-empty");
-    countEl.textContent = "아직 등록된 후기가 없습니다";
-    if (heroBtn) {
-      heroBtn.classList.add("is-empty");
-      if (heroStars) heroStars.textContent = "☆☆☆☆☆";
-      if (heroText) heroText.textContent = "아직 등록된 후기가 없습니다 · 첫 번째 감명 후기를 남겨 주세요";
-    }
+    countEl.textContent = "아직 등록된 후기가 없습니다 · 첫 번째 감명 후기를 남겨 주세요";
+    setHero("☆☆☆☆☆", "아직 등록된 후기가 없습니다 · 첫 번째 감명 후기를 남겨 주세요", true, false);
     if (promptMeta) promptMeta.textContent = "아직 등록된 후기가 없습니다 · 첫 번째 후기를 남겨 주세요";
+    setRes("···", "아직 등록된 후기가 없습니다 · 첫 번째 후기를 남겨 주세요", false);
+  }
+}
+
+/* [v18] TOP2 — 후기 등록 완료 후 1:1 심화 질문 무료 혜택 안내 (자동 발급 없음 · 톡톡 확인 후 코드 발송) */
+const UR_REWARD_KEY = "CMD_REVIEW_REWARD_V1";
+function showReviewRewardResult(saved, shouldScroll) {
+  const el = document.getElementById("urRewardResult");
+  if (!el) return;
+  const nick = saved && saved.nickname ? urUnescape(saved.nickname) : "";
+  el.innerHTML = `
+    <div class="urr-head">🎉 후기 등록 완료 — 감사합니다!</div>
+    <p class="urr-main"><strong>후기 남기면 1:1 심화 질문(2,900원 상당) 1회 무료 혜택</strong> 대상이 되셨어요.</p>
+    <ol class="urr-steps">
+      <li>네이버 스마트스토어 <b>천명당</b> 톡톡 또는 고객센터(070-8080-1727)로 <b>“후기 작성”</b>이라고 보내 주시고, 후기 닉네임${nick ? ` <b>‘${escHtml(nick)}’</b>` : ""}도 함께 적어 주세요.</li>
+      <li>운영자가 등록된 후기를 확인한 뒤 <b>1:1 심화 질문 무료 이용 코드(DEEP-…)</b>를 보내드려요. <b>자동 발급은 아니며</b> 순차 확인 후 발송됩니다.</li>
+      <li>유료 풀이를 열람한 화면 아래 <b>[1:1 심화 질문]</b> 칸에서 주제를 고르고 그 코드를 입력하면 약 1,500자 심화 풀이가 열려요.</li>
+    </ol>
+    <p class="urr-note">※ 후기 1건당 1회 · 무료 이용 코드는 유료 풀이(신년운세·평생총운·연애 궁합) 열람 화면에서 사용할 수 있어요.</p>
+    <a class="urr-store" href="https://smartstore.naver.com/statlab" target="_blank" rel="noopener">스마트스토어 ‘천명당’에서 톡톡 보내기 →</a>`;
+  el.hidden = false;
+  if (shouldScroll) {
+    try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
   }
 }
 
@@ -9357,7 +9745,9 @@ async function submitReview(e) {
     renderReviewSummary();
     renderReviewFilters();
     renderReviewList();
-    showFeedback("✦ 소중한 후기가 등록되었습니다. 감사합니다!");
+    showReviewRewardResult(saved, true);
+    try { localStorage.setItem(UR_REWARD_KEY, JSON.stringify({ nickname: saved.nickname || "", ts: Date.now() })); } catch (err) {}
+    showFeedback("✦ 소중한 후기가 등록되었습니다. 1:1 심화 질문 무료 혜택 안내를 확인해 주세요!");
   } catch (err) {
     urSetFormError("네트워크 문제로 후기를 등록하지 못했습니다. 연결을 확인하고 다시 시도해 주세요.");
   } finally {
@@ -9379,6 +9769,13 @@ function initReviews() {
   setReviewRating(5);
   urUpdateCharCount();
   loadReviews();
+  try {
+    const raw = localStorage.getItem(UR_REWARD_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved && typeof saved === "object") showReviewRewardResult(saved);
+    }
+  } catch (e) {}
 }
 
 if (document.readyState === "loading") {
